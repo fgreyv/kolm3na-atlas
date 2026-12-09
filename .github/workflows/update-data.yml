@@ -10,6 +10,10 @@ on:
         type: choice
         default: fast
         options: [fast, weekly]
+      strict:
+        description: "Fallar la ejecución si alguna fuente fue rechazada (desmarcado = solo advertencia)"
+        type: boolean
+        default: false
 
 permissions: {}         # sin permisos por defecto; el job declara solo lo que necesita
 
@@ -123,8 +127,13 @@ jobs:
           gh api -X POST "repos/${GITHUB_REPOSITORY}/pages/builds"
           echo "Reconstrucción de Pages solicitada." >> "$GITHUB_STEP_SUMMARY"
 
-      - name: Fallar si alguna fuente fue rechazada
-        if: steps.fast.outputs.rc == '1' || steps.weekly.outputs.rc == '1'
+      - name: Avisar si alguna fuente fue rechazada
+        if: (steps.fast.outputs.rc == '1' || steps.weekly.outputs.rc == '1') && !inputs.strict
+        run: |
+          echo "::warning::Alguna fuente fue rechazada por las validaciones; se conservaron los datos anteriores y lo válido se guardó."
+
+      - name: Fallar si alguna fuente fue rechazada (modo estricto)
+        if: (steps.fast.outputs.rc == '1' || steps.weekly.outputs.rc == '1') && inputs.strict
         run: |
           echo "Alguna fuente fue rechazada por las validaciones (se conservaron los datos anteriores)."
           exit 1

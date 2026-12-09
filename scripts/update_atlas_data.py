@@ -132,7 +132,7 @@ def update_ncsi_detail():
             t = get(url)
         except Exception as e:  # noqa: BLE001
             problems.append(f"{iso2}: {e}"); continue
-        t = html.unescape(re.sub(r"\s+", " ", re.sub(r"<[^>]+>", " ", re.sub(r"<[sS][cC][rR][iI][pP][tT]\b.*?</[sS][cC][rR][iI][pP][tT]\s*>", "", t, flags=re.S))))
+        t = html.unescape(re.sub(r"\s+", " ", re.sub(r"<[^>]+>", " ", re.sub(r"<[sS][cC][rR][iI][pP][tT]\b.*?</[sS][cC][rR][iI][pP][tT][^>]*>", "", t, flags=re.S))))
         cats = re.findall(r"(\d{1,2})\. ([A-Z][A-Z ,&\-]+?) (\d+)/(\d+) (\d+)%", t)
         head = re.search(r"(\d+)\. [^0-9]+? ([\d.]+) \d+ (?:st|nd|rd|th) National Cyber Security Index", t)
         upd = re.search(r"Version (\d{1,2} \w{3} \d{4})", t)

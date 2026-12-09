@@ -134,7 +134,7 @@ necesario porque globe.gl inyecta estilos en tiempo de ejecución (probado: sin 
 - **Validaciones:** cada fuente se rechaza (y se conserva el archivo anterior) si está vacía o rota, si tiene menos del 90 %
   de registros que el archivo previo (Cloudflare: 70 %), si KEV tiene menos de 1000 entradas o si el GCI tiene más de 5
   países cuya suma de pilares no coincide con el total. Después se comprueba que todos los `data/*.json` sean JSON válido.
-  Las fuentes rechazadas hacen fallar la ejecución (se ve en *Actions*), pero lo que sí se descargó bien se guarda.
+  Las fuentes rechazadas generan una **advertencia** en la ejecución (se ve en *Actions*) pero no la hacen fallar; lo que sí se descargó bien se guarda. Con la opción manual `strict` la ejecución sí falla.
 - **Commit solo si cambió el contenido:** los sellos de tiempo (`retrieved`, `snapshotRetrieved`, `generated`) no cuentan como
   cambio, En los archivos de Cloudflare también se ignoran los `updated_at` de la página y de los componentes, que cambian aunque ningún estado cambie; los cambios de estado sí cuentan. Así que un día sin novedades no genera commit. Por eso el sello indica cuándo cambió la fuente por última vez.
 - **Pages:** los commits hechos con el `GITHUB_TOKEN` no disparan la construcción de GitHub Pages, así que el workflow
