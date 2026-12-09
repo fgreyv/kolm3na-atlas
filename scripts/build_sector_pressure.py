@@ -23,19 +23,22 @@ SOURCES = {
         "name": "IBM X-Force Threat Intelligence Index 2026",
         "url": "https://www.ibm.com/reports/threat-intelligence",
         "data_period": "año calendario 2025 (casos de respuesta a incidentes de X-Force)",
+        "data_period_en": "calendar year 2025 (X-Force incident response cases)",
         "published": "2026-02-25",
         "metric": "% de incidentes por industria (secciones «Industry trends»)",
-        "scope": "global",
+        "metric_en": "% of incidents by industry («Industry trends» sections)",
+        "scope": "global", "scope_en": "global",
         "values": {"Manufacturing": 27.7, "Finance and insurance": 27, "Professional, business and consumer services": 9,
                    "Energy": 8, "Transportation": 8, "Retail": 6, "Wholesale": 6, "Healthcare": 4, "Government": 3},
     },
     "verizon_dbir_2026": {
         "name": "Verizon 2026 Data Breach Investigations Report (DBIR)",
         "url": "https://www.verizon.com/business/resources/T26/reports/2026-dbir-data-breach-investigations-report.pdf",
-        "data_period": "1 nov 2024 – 31 oct 2025",
+        "data_period": "1 nov 2024 – 31 oct 2025", "data_period_en": "1 Nov 2024 – 31 Oct 2025",
         "published": "2026",
         "metric": "Número de incidentes por industria NAICS (Tabla 3, columna Incidents/Total; se excluye «Unknown»)",
-        "scope": "global (corpus de contribuyentes de Verizon)",
+        "metric_en": "Number of incidents by NAICS industry (Table 3, Incidents/Total column; «Unknown» excluded)",
+        "scope": "global (corpus de contribuyentes de Verizon)", "scope_en": "global (Verizon contributor corpus)",
         "values": {"Accommodation (72)": 319, "Administrative (56)": 422, "Agriculture (11)": 223, "Construction (23)": 843,
                    "Education (61)": 1302, "Entertainment (71)": 587, "Finance (52)": 3809, "Healthcare (62)": 1492,
                    "Information (51)": 1703, "Management (55)": 103, "Manufacturing (31–33)": 3627, "Mining (21)": 72,
@@ -46,10 +49,11 @@ SOURCES = {
     "ransomware_live_2025": {
         "name": "ransomware.live — Ransomware Statistics 2025 (Sector Activity)",
         "url": "https://www.ransomware.live/stats/2025",
-        "data_period": "1 ene – 31 dic 2025",
+        "data_period": "1 ene – 31 dic 2025", "data_period_en": "1 Jan – 31 Dec 2025",
         "published": "consultado 2026-12-09",
         "metric": "Víctimas publicadas en sitios de filtración de ransomware por sector (12 sectores que muestra la página)",
-        "scope": "global (reclamos de grupos de ransomware; no verificados caso a caso)",
+        "metric_en": "Victims posted on ransomware leak sites by sector (the 12 sectors shown on the page)",
+        "scope": "global (reclamos de grupos de ransomware; no verificados caso a caso)", "scope_en": "global (ransomware group claims; not verified case by case)",
         "values": {"Manufacturing": 1570, "Professional Services": 1245, "Technology": 1230, "Retail & E-Commerce": 719,
                    "Healthcare": 644, "Financial Services": 516, "Transportation": 383, "Education": 353,
                    "Government & Defense": 348, "Agriculture and Food Production": 315, "Energy & Utilities": 235,
@@ -90,6 +94,26 @@ CROSSWALK = {
 }
 
 
+WHY_EN = {
+    "0": "Textiles, apparel, footwear and furniture = manufacturing (NAICS 313–316, 337).",
+    "1": "Agriculture, food, wood and paper ≈ agriculture and food production. IBM does not publish this industry (null). Approximation: part of the Harvard sector (processed food, paper) is manufacturing.",
+    "2": "Stone, plaster, cement, ceramics and glass (HS 68–70) = non-metallic mineral manufacturing (NAICS 327).",
+    "2p": "Gold, silver, diamonds and jewellery (HS 71): a mix of mining (NAICS 21) and refining/jewellery (NAICS 3314, 3399); mining/energy and manufacturing are averaged. IBM and ransomware.live do not separate mining: «Energy» is used.",
+    "3": "Fuels, metal ores and salts = mining and hydrocarbon extraction (NAICS 21) / energy.",
+    "4": "Metals (smelting, refining, metal products) = manufacturing (NAICS 331–332).",
+    "5": "Chemicals, pharmaceuticals and plastics = manufacturing (NAICS 325–326).",
+    "6": "Transport vehicles = transportation equipment manufacturing (NAICS 336), not the transportation sector.",
+    "7": "Machinery and instruments = manufacturing (NAICS 333, 3345).",
+    "8": "Electronics = computer and electronic product manufacturing (NAICS 334).",
+    "9": "«Other» is heterogeneous (includes trade-data discrepancies, XXXX): no defensible crosswalk → no data.",
+    "svc_travel": "Travel and tourism ≈ accommodation and hospitality. IBM does not publish it (null).",
+    "svc_transport": "Transport services = transportation and logistics.",
+    "svc_ict": "Business and ICT services (Harvard code «ict») = professional services + information/technology.",
+    "svc_financial": "Insurance and finance = finance and insurance.",
+    "svc_unspecified": "Unspecified services: no defensible crosswalk → no data.",
+}
+
+
 def main():
     norm = {}
     for k, s in SOURCES.items():
@@ -103,7 +127,8 @@ def main():
             per[k] = round(sum(norm[k][i] for i in inds) / len(inds), 4) if inds else None
         vals = [v for v in per.values() if v is not None]
         out[r] = {"pressure": round(sum(vals) / len(vals), 3) if vals else None, "n_sources": len(vals),
-                  "by_source": per, "crosswalk": {k: v for k, v in cw.items() if not k.startswith("_")}, "rationale": cw["_why"]}
+                  "by_source": per, "crosswalk": {k: v for k, v in cw.items() if not k.startswith("_")}, "rationale": cw["_why"],
+                  "rationale_en": WHY_EN[r]}
     doc = {
         "generated": dt.datetime.now(dt.timezone.utc).replace(microsecond=0).isoformat().replace("+00:00", "Z"),
         "status": "EXPLORATORIO / PROXY. Presión relativa de ataques por industria a nivel GLOBAL (no por país). No es una métrica oficial.",
@@ -118,6 +143,9 @@ def main():
             "why": "No entra al cálculo: cubre solo la UE y su ranking está dominado por DDoS hacktivista contra la administración "
                    "pública (38,2 %), que no es un rubro exportador; normalizar contra ese máximo distorsionaría el resto. "
                    "Le siguen transporte 7,5 %, infraestructura digital 4,8 %, finanzas 4,5 % y manufactura 2,9 %.",
+            "why_en": "Not used in the calculation: it covers only the EU and its ranking is dominated by hacktivist DDoS against "
+                      "public administration (38.2%), which is not an export sector; normalising against that maximum would distort the rest. "
+                      "It is followed by transport 7.5%, digital infrastructure 4.8%, finance 4.5% and manufacturing 2.9%.",
         },
         "sources": SOURCES, "normalized": norm, "sectors": out,
     }

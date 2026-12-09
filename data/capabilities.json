@@ -57,7 +57,11 @@
     "personal_data",
     "cybercrime"
    ],
-   "penalty": "kev"
+   "penalty": "kev",
+   "name_en": "Robustening",
+   "book_ref_en": "Ch. 4, «Cyber-resilient capacities» › Robustening",
+   "book_quote_en": "Capacity to resist external perturbations without collapsing, strengthening the internal structures (technological, human) in order to withstand initial impacts",
+   "rationale_en": "The book links robustness to the formalisation of structures (functions, roles and policies) and to defences against known threats. Legal framework, strategy, agency and standards are assigned; the pressure of known exploited vulnerabilities (KEV) is subtracted."
   },
   {
    "id": "ada",
@@ -75,7 +79,11 @@
     "threat_analysis",
     "incident_response"
    ],
-   "penalty": null
+   "penalty": null,
+   "name_en": "Adaptability",
+   "book_ref_en": "Ch. 4, «Cyber-resilient capacities» › Adaptability",
+   "book_quote_en": "Capacity to dynamically adjust internal responses in the face of changes in the environment, allowing flexibility and evolution",
+   "rationale_en": "The book grounds it in feedback (Gershenson) and in plans updated after incidents. Detection and response capabilities (national CSIRT, threat analysis, incident response) and coordination with other actors are assigned."
   },
   {
    "id": "con",
@@ -91,7 +99,11 @@
     "cii",
     "crisis_management"
    ],
-   "penalty": "platform"
+   "penalty": "platform",
+   "name_en": "Conservation",
+   "book_ref_en": "Ch. 4, «Cyber-resilient capacities» › Conservation",
+   "book_quote_en": "Capacity to maintain essential functions and critical structures in the face of perturbations, ensuring operational continuity",
+   "rationale_en": "The book relates it to critical assets and business continuity (ISO 22301, BIA, RTO) and treats it as the base of the model. Critical infrastructure and crisis management (NCSI), sectoral CSIRTs and cybersecurity regulation (GCI; per the ITU report, the legal pillar includes critical-infrastructure regulation) are assigned. Stress on critical platforms (Cloudflare) is subtracted."
   },
   {
    "id": "ant",
@@ -115,7 +127,11 @@
     "research",
     "global_contribution"
    ],
-   "penalty": null
+   "penalty": null,
+   "name_en": "Antifragility",
+   "book_ref_en": "Ch. 4, «Cyber-resilient capacities» › Antifragility",
+   "book_quote_en": "that capacity to improve and strengthen itself in the face of stress, uncertainty, and black swans",
+   "rationale_en": "The book describes it as learning from each incident to improve (e.g. a detected phishing trains people) and mentions factors that measure learning and growth. Education, training, R&D, awareness, industry, incentives, metrics and cooperation between countries are assigned."
   }
  ],
  "lenses": [
@@ -142,7 +158,11 @@
     "education",
     "research",
     "global_contribution"
-   ]
+   ],
+   "name_en": "Carbon (the human)",
+   "book_ref_en": "Front matter, «About this book»; Conclusions",
+   "book_quote_en": "Carbon refers to the human, to the living, to the sentient, to the reflective",
+   "rationale_en": "People, culture, training, research and cooperation: GCI capacity-development and cooperation pillars; NCSI education, R&D and global contribution."
   },
   {
    "id": "silicio",
@@ -159,7 +179,11 @@
     "cii",
     "digital_enablers",
     "incident_response"
-   ]
+   ],
+   "name_en": "Silicon (the technological)",
+   "book_ref_en": "Front matter, «About this book»; Conclusions",
+   "book_quote_en": "silicon, on the other hand, refers to technology, to the digital, to the artificial",
+   "rationale_en": "Technical capabilities: GCI technical pillar (CSIRT, standards); NCSI critical infrastructure, digital enablers and incident response."
   }
  ],
  "unmapped": {
@@ -167,5 +191,41 @@
    "military"
   ],
   "gci": []
+ },
+ "book_quote_en_note": "book_quote_en: wording of the book's English edition (https://fgreyv.github.io/mas-carbono-menos-silicio/en/), docs/en of fgreyv/mas-carbono-menos-silicio.",
+ "gci_labels_en": {
+  "LS1": "Substantive cybercrime law",
+  "LS2": "Cybersecurity/cybercrime regulation (incl. critical infrastructure)",
+  "TS1": "National CERT/CSIRT",
+  "TS2": "Sectoral CERTs/CSIRTs",
+  "TS3": "National standards framework",
+  "OS1": "National strategy",
+  "OS2": "Responsible agency",
+  "OS3": "Cybersecurity metrics",
+  "CDS1": "Awareness campaigns",
+  "CDS2": "Training of professionals",
+  "CDS3": "Academic programmes",
+  "CDS4": "R&D programmes",
+  "CDS5": "National cybersecurity industry",
+  "CDS6": "Government incentives",
+  "CS1": "Bilateral agreements",
+  "CS2": "Participation in international mechanisms",
+  "CS3": "Multilateral agreements",
+  "CS4": "Public-private partnerships",
+  "CS5": "Interagency cooperation"
+ },
+ "ncsi_labels_en": {
+  "policy": "1. Cybersecurity policy",
+  "global_contribution": "2. Global cybersecurity contribution",
+  "education": "3. Education and professional development",
+  "research": "4. Cybersecurity research and development",
+  "cii": "5. Cybersecurity of critical information infrastructure",
+  "digital_enablers": "6. Cybersecurity of digital enablers",
+  "threat_analysis": "7. Cyber threat analysis and awareness raising",
+  "personal_data": "8. Protection of personal data",
+  "incident_response": "9. Cyber incident response",
+  "crisis_management": "10. Cyber crisis management",
+  "cybercrime": "11. Fight against cybercrime",
+  "military": "12. Military cyber defence"
  }
 }

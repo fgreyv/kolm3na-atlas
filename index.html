@@ -1,87 +1,90 @@
 <!DOCTYPE html>
-<html lang="es">
+<html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'self' https://www.cisa.gov https://cdn.jsdelivr.net https://www.cloudflarestatus.com; object-src 'none'; base-uri 'self'; form-action 'none'">
 <meta name="referrer" content="strict-origin-when-cross-origin">
-<title>Atlas K de Complejidad Cibernética · KCRCI</title>
-<meta name="description" content="Atlas K de Complejidad Cibernética: Índice K de Resiliencia Cibernética Compleja (KCRCI) y capacidades ciber resilientes · Laboratorio 0rnitorrinco AI. Las cuatro capacidades del modelo Kolm3na con la mirada Más Carbono, Menos Silicio.">
+<title>K Atlas of Cyber Complexity · KCRCI</title>
+<meta name="description" content="K Atlas of Cyber Complexity: K Index of Complex Cyber Resilience (KCRCI) and cyber-resilient capacities · 0rnitorrinco AI Lab. The four capacities of the Kolm3na model through the More Carbon, Less Silicon lens.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://fgreyv.github.io/kolm3na-atlas/">
-<meta property="og:title" content="Atlas K de Complejidad Cibernética">
-<meta property="og:description" content="Índice K de Resiliencia Cibernética Compleja (KCRCI) y capacidades ciber resilientes · Laboratorio 0rnitorrinco AI">
+<meta property="og:title" content="K Atlas of Cyber Complexity · Atlas K de Complejidad Cibernética">
+<meta property="og:description" content="K Index of Complex Cyber Resilience (KCRCI) and cyber-resilient capacities · 0rnitorrinco AI Lab">
 <meta name="theme-color" content="#10120f">
 <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="assets/style.css">
 </head>
 <body>
-<a class="skip" href="#panel">Saltar al panel de países</a>
+<a class="skip" href="#panel" data-i18n="skip">Skip to the country panel</a>
 <header class="top">
   <div class="brand">
     <span class="mark" aria-hidden="true">K</span>
     <div>
-      <h1>Atlas K de Complejidad Cibernética</h1>
-      <p class="sub">Índice K de Resiliencia Cibernética Compleja (KCRCI) y capacidades ciber resilientes · Laboratorio 0rnitorrinco AI</p>
+      <h1 data-i18n="h1">K Atlas of Cyber Complexity</h1>
+      <p class="sub" data-i18n="sub">K Index of Complex Cyber Resilience (KCRCI) and cyber-resilient capacities · 0rnitorrinco AI Lab</p>
     </div>
   </div>
-  <nav class="links" aria-label="Enlaces">
-    <a href="https://fgreyv.github.io/mas-carbono-menos-silicio/04-modelo-kolm3na/">Modelo Kolm3na</a>
-    <a href="#metodologia">Metodología</a>
+  <nav class="links" aria-label="Links" data-i18n-attr="aria-label:nav.aria">
+    <a id="lnk-model" href="https://fgreyv.github.io/mas-carbono-menos-silicio/en/04-kolm3na-model/" data-i18n="nav.model">Kolm3na model</a>
+    <a href="#metodologia" data-i18n="nav.method">Methodology</a>
+    <span class="langtoggle" role="group" aria-label="Language" data-i18n-attr="aria-label:lang.aria">
+      <button type="button" id="lang-en" lang="en" aria-pressed="true" title="English">EN</button><span aria-hidden="true">|</span><button type="button" id="lang-es" lang="es" aria-pressed="false" title="Español">ES</button>
+    </span>
   </nav>
 </header>
 
 <main class="layout">
-  <section class="stage" aria-label="Globo">
-    <div id="globe" role="img" aria-label="Globo terráqueo con países coloreados según la capa seleccionada"></div>
+  <section class="stage" aria-label="Globe" data-i18n-attr="aria-label:stage.aria">
+    <div id="globe" role="img" aria-label="Globe with countries coloured by the selected layer" data-i18n-attr="aria-label:globe.aria"></div>
     <div id="map2d" hidden></div>
-    <div id="loading" class="loading">Cargando globo y datos…</div>
-    <noscript><p class="loading">Esta página necesita JavaScript para dibujar el globo. Los datos están en <a href="https://github.com/fgreyv/kolm3na-atlas/tree/main/data">data/</a>.</p></noscript>
+    <div id="loading" class="loading">Loading globe and data…</div>
+    <noscript><p class="loading">This page needs JavaScript to draw the globe. / Esta página necesita JavaScript para dibujar el globo. Data / datos: <a href="https://github.com/fgreyv/kolm3na-atlas/tree/main/data">data/</a>.</p></noscript>
     <div class="layerbox">
-      <label class="lbl" for="layer">Capa del globo</label>
+      <label class="lbl" for="layer" data-i18n="layer.lbl">Globe layer</label>
       <select id="layer">
-        <option value="kcrci">KCRCI (índice compuesto)</option>
-        <optgroup label="Capacidades Kolm3na">
-          <option value="rob">Robustecimiento</option>
-          <option value="ada">Adaptabilidad</option>
-          <option value="con">Conservación</option>
-          <option value="ant">Antifragilidad</option>
+        <option value="kcrci" data-i18n="layer.kcrci">KCRCI (composite index)</option>
+        <optgroup label="Kolm3na capacities" data-i18n-attr="label:layer.g.caps">
+          <option value="rob" data-i18n="layer.rob">Robustening</option>
+          <option value="ada" data-i18n="layer.ada">Adaptability</option>
+          <option value="con" data-i18n="layer.con">Conservation</option>
+          <option value="ant" data-i18n="layer.ant">Antifragility</option>
         </optgroup>
-        <optgroup label="Más Carbono, Menos Silicio">
-          <option value="carbono">Carbono (lo humano)</option>
-          <option value="silicio">Silicio (lo tecnológico)</option>
-          <option value="balance">Balance carbono − silicio</option>
-          <option value="criticalidad">Equilibrio adaptación − robustez</option>
+        <optgroup label="More Carbon, Less Silicon" data-i18n-attr="label:layer.g.mcms">
+          <option value="carbono" data-i18n="layer.carbono">Carbon (the human)</option>
+          <option value="silicio" data-i18n="layer.silicio">Silicon (the technological)</option>
+          <option value="balance" data-i18n="layer.balance">Carbon − silicon balance</option>
+          <option value="criticalidad" data-i18n="layer.criticalidad">Adaptation − robustness balance</option>
         </optgroup>
-        <optgroup label="Complejidad económica (exploratorio)">
-          <option value="eci">ECI · complejidad económica (Harvard)</option>
-          <option value="exposicion">Exposición sectorial a amenazas</option>
+        <optgroup label="Economic complexity (exploratory)" data-i18n-attr="label:layer.g.econ">
+          <option value="eci" data-i18n="layer.eci">ECI · economic complexity (Harvard)</option>
+          <option value="exposicion" data-i18n="layer.exposicion">Sector threat exposure</option>
         </optgroup>
       </select>
     </div>
     <div class="legend" id="legend" aria-live="polite"></div>
-    <div class="viewtoggle" role="group" aria-label="Región">
-      <button type="button" id="btn-sa" aria-pressed="false">América del Sur</button>
-      <button type="button" id="btn-world" aria-pressed="false">Mundo</button>
-      <button type="button" id="btn-rotate" aria-pressed="true">Rotación</button>
+    <div class="viewtoggle" role="group" aria-label="Region" data-i18n-attr="aria-label:region.aria">
+      <button type="button" id="btn-sa" aria-pressed="false" data-i18n="region.sa">South America</button>
+      <button type="button" id="btn-world" aria-pressed="false" data-i18n="region.world">World</button>
+      <button type="button" id="btn-rotate" aria-pressed="true" data-i18n="rotate">Rotation</button>
     </div>
   </section>
 
-  <aside class="panel" id="panel" aria-label="Panel de países" tabindex="-1">
-    <label class="lbl" for="country">País</label>
+  <aside class="panel" id="panel" aria-label="Country panel" data-i18n-attr="aria-label:panel.aria" tabindex="-1">
+    <label class="lbl" for="country" data-i18n="country.lbl">Country</label>
     <select id="country"></select>
 
     <div id="detail" class="card detail" aria-live="polite"></div>
 
     <div class="card">
-      <h2>Señales en línea <span class="muted small">(real vs. ruido)</span></h2>
+      <h2><span data-i18n="signals.h">Live signals</span> <span class="muted small" data-i18n="signals.sub">(real vs. noise)</span></h2>
       <div id="signals"></div>
     </div>
 
     <div class="card">
-      <div class="tabs" role="tablist" aria-label="Ranking">
-        <button type="button" role="tab" class="tab active" aria-selected="true" aria-controls="toppanel" id="tab-sa" data-scope="sa">Top América del Sur</button>
-        <button type="button" role="tab" class="tab" aria-selected="false" aria-controls="toppanel" id="tab-world" data-scope="world">Top mundial</button>
+      <div class="tabs" role="tablist" aria-label="Ranking" data-i18n-attr="aria-label:rank.aria">
+        <button type="button" role="tab" class="tab active" aria-selected="true" aria-controls="toppanel" id="tab-sa" data-scope="sa" data-i18n="tab.sa">Top South America</button>
+        <button type="button" role="tab" class="tab" aria-selected="false" aria-controls="toppanel" id="tab-world" data-scope="world" data-i18n="tab.world">Top world</button>
       </div>
       <p class="small muted" id="toplabel"></p>
       <div id="toppanel" role="tabpanel" aria-labelledby="tab-sa"><ol id="top" class="top-list"></ol></div>
@@ -90,30 +93,59 @@
 </main>
 
 <section class="tablewrap" aria-labelledby="tabla-h">
-  <h2 id="tabla-h">Tabla completa</h2>
-  <p class="muted small">Pulsa un encabezado para ordenar (en KCRCI los parciales van al final); pulsa una fila (o Enter) para ver el país. “sin dato” = no hay valor en la fuente oficial; no se estima. ECI y exposición sectorial: capa exploratoria (ver metodología, § 3); * = cobertura &lt; 75 %.</p>
-  <div class="scroll"><table id="table"><caption class="sr">Países con KCRCI, componentes y capacidades</caption><thead><tr>
-    <th scope="col" data-k="name"><button type="button">País</button></th>
+  <h2 id="tabla-h" data-i18n="table.h">Full table</h2>
+  <p class="muted small" data-i18n="table.note">Click a header to sort (in KCRCI, partial countries go last); click a row (or press Enter) to view the country. “no data” = no value in the official source; nothing is estimated. ECI and sector exposure: exploratory layer (see methodology, § 3); * = coverage &lt; 75%.</p>
+  <div class="scroll"><table id="table"><caption class="sr" data-i18n="table.cap">Countries with KCRCI, components and capacities</caption><thead><tr>
+    <th scope="col" data-k="name"><button type="button" data-i18n="th.name">Country</button></th>
     <th scope="col" data-k="kcrci"><button type="button">KCRCI</button></th>
     <th scope="col" data-k="ncsi"><button type="button">NCSI</button></th>
-    <th scope="col" data-k="ncsi_rank"><button type="button">Rank NCSI</button></th>
+    <th scope="col" data-k="ncsi_rank"><button type="button" data-i18n="th.ncsi_rank">NCSI rank</button></th>
     <th scope="col" data-k="gci"><button type="button">GCI 2024</button></th>
-    <th scope="col" data-k="gci_tier"><button type="button">Nivel</button></th>
-    <th scope="col" data-k="rob"><button type="button">Rob.</button></th>
-    <th scope="col" data-k="ada"><button type="button">Adap.</button></th>
-    <th scope="col" data-k="con"><button type="button">Cons.</button></th>
-    <th scope="col" data-k="ant"><button type="button">Antif.</button></th>
-    <th scope="col" data-k="carbono"><button type="button">Carbono</button></th>
-    <th scope="col" data-k="silicio"><button type="button">Silicio</button></th>
-    <th scope="col" data-k="pcf"><button type="button">Pen. plataf.</button></th>
+    <th scope="col" data-k="gci_tier"><button type="button" data-i18n="th.gci_tier">Tier</button></th>
+    <th scope="col" data-k="rob"><button type="button" data-i18n="th.rob">Rob.</button></th>
+    <th scope="col" data-k="ada"><button type="button" data-i18n="th.ada">Adap.</button></th>
+    <th scope="col" data-k="con"><button type="button" data-i18n="th.con">Cons.</button></th>
+    <th scope="col" data-k="ant"><button type="button" data-i18n="th.ant">Antif.</button></th>
+    <th scope="col" data-k="carbono"><button type="button" data-i18n="th.carbono">Carbon</button></th>
+    <th scope="col" data-k="silicio"><button type="button" data-i18n="th.silicio">Silicon</button></th>
+    <th scope="col" data-k="pcf"><button type="button" data-i18n="th.pcf">Platf. pen.</button></th>
     <th scope="col" data-k="eci"><button type="button">ECI</button></th>
-    <th scope="col" data-k="exposicion"><button type="button">Exp. sect.</button></th>
+    <th scope="col" data-k="exposicion"><button type="button" data-i18n="th.exposicion">Sect. exp.</button></th>
   </tr></thead><tbody></tbody></table></div>
 </section>
 
 <section id="metodologia" class="method" aria-labelledby="met-h">
-  <h2 id="met-h">Metodología</h2>
+  <h2 id="met-h" data-i18n="met.h">Methodology</h2>
 
+  <div data-l="en">
+  <h3>1. KCRCI</h3>
+  <pre class="formula">Base   = (0.55 · NCSI + 0.40 · GCI2024) / 0.95
+KCRCI  = max(0, Base − P_platform − P_threats)
+
+P_threats  = min(8, 0.15 · KEV₃₀ + 0.35 · KEVransom₃₀)                 (global, CISA KEV)
+P_platform = min(4, Σ impact of unresolved Cloudflare incidents)       (global)
+           + min(3, Σ status of the country's Cloudflare PoPs)          (local)
+  impact: none 0.5 · minor 1 · major 2 · critical 3
+  PoP: major_outage 1 · partial_outage 0.5 · degraded_performance 0.25 · under_maintenance 0</pre>
+  <ul class="small">
+    <li><strong>The remaining 5%</strong> is not assigned to any source: 55/40 is renormalised by dividing by 0.95 (= 57.9% NCSI and 42.1% GCI) so the base stays within 0–100.</li>
+    <li><strong>Partial:</strong> if NCSI or GCI is missing, only the available component is used and the country is marked “partial” (translucent tone; it does not enter the world top). If both are missing: “no data”.</li>
+    <li><strong>KEV is not geolocated:</strong> P_threats is the same for every country.</li>
+    <li><strong>Noise:</strong> the historical KEV total and Cloudflare maintenance windows are shown as context and do not penalise.</li>
+  </ul>
+
+  <h3>2. Kolm3na capacities and the More Carbon, Less Silicon lens</h3>
+  <p class="small">The book defines four cyber-resilient capacities and a model that <q>interconnects the personal (individuals), organizational (processes, structures), and state (regulatory frameworks, global environment) dimensions</q> (ch. 4, “Soul of the Kolm3na model”). It also proposes <q>shifting the focus, traditionally centered on technology (silicon), toward a vision that privileges the human (carbon)</q> (Conclusions).</p>
+  <p class="small notice"><strong>Important:</strong> the assignment of indicators to each capacity is an <strong>operationalisation proposed by this atlas</strong>, not a claim made by the book. National indicators (NCSI, GCI) measure state commitments and capacities, not the culture of each organisation.</p>
+  <pre class="formula">S_GCI(c)  = 100 · mean(GCI sub-indicators assigned to c)        (each 0–1)
+S_NCSI(c) = mean(% fulfilment of NCSI indicators assigned to c)
+Capacity(c) = mean(available S_GCI, S_NCSI) − penalty(c)
+  Robustening − P_threats · Conservation − P_platform · Adaptability and Antifragility without penalty
+Carbon, Silicon: same as a capacity, without penalty
+Carbon − silicon balance = Carbon − Silicon               (−100 … +100)
+Adaptation − robustness balance = Adaptability − Robustening</pre>
+  </div>
+  <div data-l="es" lang="es" hidden>
   <h3>1. KCRCI</h3>
   <pre class="formula">Base   = (0,55 · NCSI + 0,40 · GCI2024) / 0,95
 KCRCI  = max(0, Base − P_plataforma − P_amenazas)
@@ -140,12 +172,33 @@ Capacidad(c) = promedio(S_GCI, S_NCSI disponibles) − penalización(c)
 Carbono, Silicio: igual que una capacidad, sin penalización
 Balance carbono − silicio = Carbono − Silicio            (−100 … +100)
 Equilibrio adaptación − robustez = Adaptabilidad − Robustecimiento</pre>
-  <div class="scroll"><table class="maptable" id="maptable"><caption class="sr">Asignación de indicadores a capacidades</caption>
-    <thead><tr><th scope="col">Capacidad / lente</th><th scope="col">Definición en el libro (cita)</th><th scope="col">Subindicadores GCI 2024</th><th scope="col">Indicadores NCSI</th><th scope="col">Penalización</th></tr></thead><tbody></tbody></table></div>
+  </div>
+  <div class="scroll"><table class="maptable" id="maptable"><caption class="sr" data-i18n="met.maptable.cap">Assignment of indicators to capacities</caption>
+    <thead><tr><th scope="col" data-i18n="met.th.cap">Capacity / lens</th><th scope="col" data-i18n="met.th.quote">Definition in the book (quote)</th><th scope="col" data-i18n="met.th.gci">GCI 2024 sub-indicators</th><th scope="col" data-i18n="met.th.ncsi">NCSI indicators</th><th scope="col" data-i18n="met.th.pen">Penalty</th></tr></thead><tbody></tbody></table></div>
   <p class="small muted" id="unmapped"></p>
+  <div data-l="en">
+  <p class="small">The adaptation − robustness balance is inspired by the book's view that complex adaptive systems move between robustness and adaptation and <q>the equilibrium between these is known as criticality</q> (ch. 4, “Antifragility”). Values close to 0 indicate balance; negative values, more robustness (structure) than adaptation.</p>
+  </div>
+  <div data-l="es" lang="es" hidden>
   <p class="small">El equilibrio adaptación − robustez se inspira en que, según el libro, los sistemas adaptativos complejos se mueven entre la robustez y la adaptación y <q>al equilibrio entre estos se le conoce como criticalidad</q> (cap. 4, «Antifragilidad»). Valores cercanos a 0 indican equilibrio; negativos, más robustez (estructura) que adaptación.</p>
+  </div>
 
-  <h3 id="met-econ">3. Complejidad económica + amenazas por rubro (exploratorio)</h3>
+  <h3 id="met-econ" data-i18n="met.h3econ">3. Economic complexity + threats by sector (exploratory)</h3>
+  <div data-l="en">
+  <p class="small">Complementary layer: <strong>it does not modify the KCRCI or the capacities</strong>. It crosses what each country exports with how heavily, globally, the sectors those exports belong to are attacked.</p>
+  <ul class="small">
+    <li><strong>Economic complexity ≈ variety of productive capabilities (carbon).</strong> Harvard's ECI summarises how many and how sophisticated the productive capabilities revealed by the export basket are; the atlas reads it as a hint of accumulated human know-how (people, networks, organisations), close to what the book calls <q>the human (carbon)</q> (Conclusions).</li>
+    <li><strong>Dependence on heavily attacked sectors ≈ greater silicon exposure.</strong> If a country's exports are concentrated in industries that concentrate incidents, its productive base depends more on systems and platforms that are frequent targets.</li>
+    <li>Both equivalences are <strong>interpretations of the atlas</strong>, not claims made by the book.</li>
+  </ul>
+  <pre class="formula">Weight(product)    = product exports / country's total exports (goods + reported services)
+p_f(i)             = value_f(i) / max_j value_f(j)                  (source f, industry i; 0–1)
+Pressure(sector)   = mean of p_f over the sector → industry crosswalk (available sources; if none: no data)
+Sector exposure    = 100 · Σ sector_weight · Pressure(sector) / Σ sector_weight with data
+Coverage           = Σ sector_weight with data   (&lt; 75% → translucent / “*”)
+Reading: ECI by thirds of the official ranking (high/medium/low) · exposure by thirds among countries with coverage ≥ 75%</pre>
+  </div>
+  <div data-l="es" lang="es" hidden>
   <p class="small">Capa complementaria: <strong>no modifica el KCRCI ni las capacidades</strong>. Cruza qué exporta cada país con cuán atacados son, a nivel global, los rubros a los que pertenecen esas exportaciones.</p>
   <ul class="small">
     <li><strong>Complejidad económica ≈ variedad de capacidades productivas (carbono).</strong> El ECI de Harvard resume cuántas y cuán sofisticadas capacidades productivas revela la canasta exportadora; el atlas lo lee como un indicio de saber hacer humano acumulado (personas, redes, organizaciones), cercano a lo que el libro llama <q>lo humano (el carbono)</q> (Conclusiones).</li>
@@ -158,9 +211,25 @@ Presión(rubro)      = promedio de p_f del cruce rubro → industria    (fuentes
 Exposición sectorial = 100 · Σ peso_rubro · Presión(rubro) / Σ peso_rubro con dato
 Cobertura           = Σ peso_rubro con dato   (&lt; 75 % → translúcido / «*»)
 Lectura: ECI por tercios del ranking oficial (alta/media/baja) · exposición por tercios entre países con cobertura ≥ 75 %</pre>
-  <div class="scroll"><table class="maptable" id="presstable"><caption class="sr">Presión de amenazas por rubro y cruce con industrias</caption><thead><tr><th scope="col">Rubro (Harvard)</th><th scope="col">IBM X-Force 2026</th><th scope="col">Verizon DBIR 2026</th><th scope="col">ransomware.live 2025</th><th scope="col">Presión</th><th scope="col">Cruce y criterio</th></tr></thead><tbody></tbody></table></div>
+  </div>
+  <div class="scroll"><table class="maptable" id="presstable"><caption class="sr" data-i18n="met.presstable.cap">Threat pressure by sector and industry crosswalk</caption><thead><tr><th scope="col">Sector (Harvard)</th><th scope="col">IBM X-Force 2026</th><th scope="col">Verizon DBIR 2026</th><th scope="col">ransomware.live 2025</th><th scope="col">Pressure</th><th scope="col">Crosswalk and rationale</th></tr></thead><tbody></tbody></table></div>
   <ul class="small" id="presssrc"></ul>
   <p class="small muted" id="econsrc"></p>
+  <div data-l="en">
+  <p class="small notice"><strong>Limitations:</strong> exports ≠ digital footprint (a country may export copper and carry its cyber risk in local banking); sector statistics are <strong>global</strong> and reflect each source's bias (IBM clients, Verizon contributors, ransomware-group claims), not the country's situation; many goods sectors fall into “manufacturing” and share pressure; the Harvard → industry crosswalk is approximate; correlation does not imply causation. Exploratory use only, not for investment or country-risk decisions.</p>
+
+  <h3>4. Sources</h3>
+  <ul class="small">
+    <li>NCSI: e-Governance Academy (Estonia), <a href="https://ncsi.ega.ee/ncsi-index/">ranking</a> and country profiles (12 indicators).</li>
+    <li>GCI 2024: ITU, 5th edition, data via <a href="https://data360.worldbank.org/en/int/dataset/ITU_GCI">World Bank Data360 (ITU_GCI)</a>, checked against the <a href="https://www.itu.int/dms_pub/itu-d/opb/hdb/D-HDB-GCI.01-2024-PDF-E.pdf">PDF report</a>. ITU publishes tiers, not a ranking, and does not endorse alternative rankings.</li>
+    <li>CISA KEV and Cloudflare Status (public). Borders: Natural Earth.</li>
+    <li>Economic complexity: <a href="https://atlas.hks.harvard.edu/">The Growth Lab at Harvard University, The Atlas of Economic Complexity</a> (public GraphQL API; trade data CC0 1.0 on Harvard Dataverse, citation requested). Secondary reference for cross-checking: <a href="https://oec.world/">OEC</a> (not used in the JSON).</li>
+    <li>Sector pressure: <a href="https://www.ibm.com/reports/threat-intelligence">IBM X-Force Threat Intelligence Index 2026</a>, <a href="https://www.verizon.com/business/resources/T26/reports/2026-dbir-data-breach-investigations-report.pdf">Verizon DBIR 2026</a> (Table 3), <a href="https://www.ransomware.live/stats/2025">ransomware.live 2025</a>.</li>
+    <li>The KCRCI and the capacities are exploratory indicators of the 0rnitorrinco AI Lab, not official metrics.</li>
+    <li>Code, data and update scripts: <a href="https://github.com/fgreyv/kolm3na-atlas">GitHub repository</a>.</li>
+  </ul>
+  </div>
+  <div data-l="es" lang="es" hidden>
   <p class="small notice"><strong>Limitaciones:</strong> exportaciones ≠ huella digital (un país puede exportar cobre y tener su riesgo cibernético en la banca local); las estadísticas sectoriales son <strong>globales</strong> y reflejan el sesgo de cada fuente (clientes de IBM, contribuyentes de Verizon, reclamos de grupos de ransomware), no la situación del país; muchos rubros de bienes caen en «manufactura» y comparten presión; el cruce Harvard → industria es aproximado; correlación no implica causalidad. Uso exploratorio, no para decisiones de inversión ni de riesgo país.</p>
 
   <h3>4. Fuentes</h3>
@@ -173,16 +242,14 @@ Lectura: ECI por tercios del ranking oficial (alta/media/baja) · exposición po
     <li>El KCRCI y las capacidades son indicadores exploratorios del Laboratorio 0rnitorrinco AI, no métricas oficiales.</li>
     <li>Código, datos y scripts de actualización: <a href="https://github.com/fgreyv/kolm3na-atlas">repositorio en GitHub</a>.</li>
   </ul>
+  </div>
   <p class="small muted" id="stamps"></p>
 </section>
 
-<footer class="foot small muted">
-  Kolm3na · <a href="https://fgreyv.github.io/mas-carbono-menos-silicio/">Más Carbono, Menos Silicio</a> · Freddy V. Grey ·
-  Globo: <a href="https://github.com/vasturiano/globe.gl">globe.gl</a> (MIT) · Fronteras: Natural Earth (dominio público).
-  Las fronteras representadas no implican posición alguna.
-</footer>
+<footer class="foot small muted" data-i18n-html="foot">Kolm3na · <a href="https://fgreyv.github.io/mas-carbono-menos-silicio/en/">Más Carbono, Menos Silicio</a> · Freddy V. Grey · Globe: <a href="https://github.com/vasturiano/globe.gl">globe.gl</a> (MIT) · Borders: Natural Earth (public domain). The borders shown do not imply any position.</footer>
 
 <script src="vendor/globe.gl-2.46.2.min.js"></script>
+<script src="assets/i18n.js"></script>
 <script src="assets/app.js"></script>
 </body>
 </html>
