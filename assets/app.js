@@ -234,6 +234,7 @@
     var ids = Object.keys(state.rows).sort(function (a, b) {
       var x = state.rows[a][k], y = state.rows[b][k];
       if (x === null || x === undefined) return (y === null || y === undefined) ? 0 : 1; if (y === null || y === undefined) return -1;
+      if (k === 'kcrci' && state.rows[a].partial !== state.rows[b].partial) return state.rows[a].partial ? 1 : -1;
       return (typeof x === 'string' ? x.localeCompare(y, 'es') : x - y) * d;
     });
     document.querySelectorAll('#table th').forEach(function (th) { th.setAttribute('aria-sort', th.getAttribute('data-k') === k ? (d > 0 ? 'ascending' : 'descending') : 'none'); });
