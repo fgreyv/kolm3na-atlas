@@ -418,7 +418,7 @@
       .onPolygonClick(function (f) { select(f.properties.id, false); })
       .polygonsTransitionDuration(300)
       .pointsData(smallPoints()).pointLat('lat').pointLng('lng').pointRadius(0.45)
-      .pointAltitude(function (p) { return alt(state.rows[p.id]) + 0.01; })
+      .pointAltitude(function (p) { return alt(state.rows[p.id]) + (p.id === state.sel ? 0.04 : 0.01); })
       .pointColor(function (p) { var r = state.rows[p.id]; return color(val(r), isPartial(r) ? 0.6 : 1); })
       .pointLabel(function (p) { return tip(p.id, p.id); })
       .onPointClick(function (p) { select(p.id, false); });
@@ -448,25 +448,50 @@
     m.innerHTML = '<svg viewBox="0 0 1000 500" preserveAspectRatio="xMidYMid meet" role="img" aria-label="Mapa 2D">' + paths + dots + '</svg>';
     m.addEventListener('click', function (e) { var id = e.target.getAttribute && e.target.getAttribute('data-id'); if (id) select(id, false); });
     $('loading').textContent = 'Vista 2D (' + reason + ').'; $('loading').hidden = false;
-    ['btn-rotate', 'btn-sa', 'btn-world'].forEach(function (b) { $(b).hidden = true; });
+    $('btn-rotate').hidden = true;
     setTimeout(function () { $('loading').hidden = true; }, 4000);
   }
   function paint() {
     if (state.globe) {
-      state.globe.polygonCapColor(capColor).polygonAltitude(function (f) { return alt(state.rows[f.properties.id]); })
+      state.globe.polygonCapColor(capColor).polygonAltitude(function (f) { return alt(state.rows[f.properties.id]) + (f.properties.id === state.sel ? 0.03 : 0); })
+        .polygonStrokeColor(function (f) { return f.properties.id === state.sel ? '#f3f1ea' : '#10120f'; })
         .pointsData(smallPoints()).polygonLabel(function (f) { return tip(f.properties.id, f.properties.name_es); });
     } else {
-      $('map2d').querySelectorAll('[data-id]').forEach(function (p) { var r = state.rows[p.getAttribute('data-id')]; p.setAttribute('fill', r ? color(val(r), isPartial(r) ? 0.55 : 0.95) : color(null)); });
+      $('map2d').querySelectorAll('[data-id]').forEach(function (p) { var id = p.getAttribute('data-id'), r = state.rows[id]; p.setAttribute('fill', r ? color(val(r), isPartial(r) ? 0.55 : 0.95) : color(null)); p.classList.toggle('sel', id === state.sel); if (id === state.sel && p.tagName === 'path') p.parentNode.appendChild(p); });
     }
   }
-  function select(id, fly) {
-    renderDetail(id);
+  function countryCenter(id) {
+    var f = state.geo.features.filter(function (x) { return x.properties.id === id; })[0], r = state.rows[id];
+    return f ? centroid(f) : r && r.c.point;
+  }
+  function select(id, fly, auto) {
+    if (!auto) state.userPicked = true;
+    renderDetail(id); paint();
     if (state.globe && fly !== false) {
-      var f = state.geo.features.filter(function (x) { return x.properties.id === id; })[0], r = state.rows[id];
-      var c = f ? centroid(f) : r && r.c.point;
-      if (c) { state.globe.controls().autoRotate = false; $('btn-rotate').setAttribute('aria-pressed', 'false'); state.globe.pointOfView({ lat: c.lat, lng: c.lng, altitude: 1.6 }, 900); }
+      var c = countryCenter(id);
+      if (c) { state.globe.controls().autoRotate = false; $('btn-rotate').setAttribute('aria-pressed', 'false'); state.globe.pointOfView({ lat: c.lat, lng: c.lng, altitude: auto ? 1.9 : 1.6 }, auto ? 0 : 900); }
     }
-    if (history.replaceState) history.replaceState(null, '', '#' + id);
+    if (!auto && history.replaceState) history.replaceState(null, '', '#' + id);
+  }
+  /* País por defecto: el de mayor KCRCI completo (no parcial), salvo enlace #ISO3. */
+  function topCountry() {
+    var best = null;
+    Object.keys(state.rows).forEach(function (id) { var r = state.rows[id]; if (!r.partial && isNum(r.kcrci) && (!best || r.kcrci > state.rows[best].kcrci)) best = id; });
+    return best || 'CHL';
+  }
+  /* Región: un solo estado para la cámara (o el encuadre 2D) y el ranking. */
+  var REGION_VIEW = { sa: { lat: -22, lng: -62, altitude: 1.9, box: '180 190 300 230' }, world: { lat: 15, lng: -20, altitude: 2.6, box: '0 0 1000 500' } };
+  function setRegion(reg, moveCamera) {
+    if (!REGION_VIEW[reg]) return;
+    state.region = state.scope = reg;
+    $('btn-sa').setAttribute('aria-pressed', String(reg === 'sa')); $('btn-world').setAttribute('aria-pressed', String(reg === 'world'));
+    document.querySelectorAll('.tab').forEach(function (x) { var on = x.getAttribute('data-scope') === reg; x.classList.toggle('active', on); x.setAttribute('aria-selected', String(on)); if (on) $('toppanel').setAttribute('aria-labelledby', x.id); });
+    if (moveCamera !== false) {
+      var v = REGION_VIEW[reg];
+      if (state.globe) { state.globe.controls().autoRotate = false; $('btn-rotate').setAttribute('aria-pressed', 'false'); state.globe.pointOfView({ lat: v.lat, lng: v.lng, altitude: v.altitude }, 900); }
+      else { var svg = $('map2d').querySelector('svg'); if (svg) svg.setAttribute('viewBox', v.box); }
+    }
+    renderTop();
   }
 
   /* ---------- arranque ---------- */
@@ -482,13 +507,10 @@
       b.addEventListener('click', function () { var k = b.parentNode.getAttribute('data-k'); state.sortDir = state.sortK === k ? -state.sortDir : (k === 'name' || k === 'ncsi_rank' || k === 'gci_tier' ? 1 : -1); state.sortK = k; renderTable(); });
     });
     document.querySelectorAll('.tab').forEach(function (t) {
-      t.addEventListener('click', function () {
-        document.querySelectorAll('.tab').forEach(function (x) { x.classList.remove('active'); x.setAttribute('aria-selected', 'false'); });
-        t.classList.add('active'); t.setAttribute('aria-selected', 'true'); state.scope = t.getAttribute('data-scope'); $('toppanel').setAttribute('aria-labelledby', t.id); renderTop();
-      });
+      t.addEventListener('click', function () { setRegion(t.getAttribute('data-scope'), true); });
     });
-    $('btn-sa').addEventListener('click', function () { if (state.globe) state.globe.pointOfView({ lat: -22, lng: -62, altitude: 1.9 }, 900); });
-    $('btn-world').addEventListener('click', function () { if (state.globe) state.globe.pointOfView({ lat: 10, lng: -30, altitude: 2.6 }, 900); });
+    $('btn-sa').addEventListener('click', function () { setRegion('sa', true); });
+    $('btn-world').addEventListener('click', function () { setRegion('world', true); });
     $('btn-rotate').addEventListener('click', function () { if (!state.globe) return; var c = state.globe.controls(); c.autoRotate = !c.autoRotate; this.setAttribute('aria-pressed', String(c.autoRotate)); });
   }
   function renderAll() { compute(); renderSignals(); renderTop(); renderTable(); stamps(); renderDetail(state.sel); }
@@ -497,17 +519,17 @@
     .then(function (r) {
       state.rank = r[0]; state.geo = r[1]; state.iso = r[2]; state.ncsiN = r[3].count; state.cap = r[4];
       state.kev = { data: null, src: null, errors: [] }; state.cfs = { data: null, src: null, errors: [] }; state.cfi = { data: null, src: null, errors: [] };
-      var h = location.hash.replace('#', '').toUpperCase(); state.sel = /^[A-Z]{3}$/.test(h) && state.rank.countries[h] ? h : 'CHL';
+      var h = location.hash.replace('#', '').toUpperCase(); state.deep = /^[A-Z]{3}$/.test(h) && state.rank.countries[h] ? h : null; state.sel = state.deep || 'CHL';
       var lq = Q.get('capa'); if (lq && LAYERS[lq]) { state.layer = lq; $('layer').value = lq; }
       state.econOpen = Q.get('econ') === '1';
-      compute(); renderSelect(); renderMapTable(); renderLegend(); bind();
+      compute(); if (!state.deep) state.sel = topCountry(); renderSelect(); renderMapTable(); renderLegend(); bind();
       try {
         if (Q.get('modo') === '2d') init2D('forzada por parámetro');
         else if (typeof window.Globe !== 'function') init2D('no se pudo cargar globe.gl');
         else if (!webglOK()) init2D('WebGL no disponible');
         else { initGlobe(); $('loading').hidden = true; }
       } catch (e) { init2D('error del globo: ' + e.message); }
-      renderAll(); paint();
+      renderAll(); setRegion(SA.indexOf(state.sel) >= 0 ? 'sa' : 'world', false); select(state.sel, true, true);
       Promise.all([fetchJSON('data/economic-complexity.json', 30000), fetchJSON('data/sector-threat-pressure.json')]).then(function (x) {
         state.econ = x[0]; state.press = x[1];
         state.econNRanked = x[0].source.n_ranked || Object.keys(x[0].countries).filter(function (k) { return x[0].countries[k].eci_rank; }).length;
@@ -519,6 +541,9 @@
       if (!f) return;
       state.kev = f[0]; state.cfs = f[1]; state.cfi = f[2];
       renderAll(); paint();
+      // Con las penalizaciones ya cargadas, se confirma el país top una sola vez (si el usuario no eligió otro).
+      if (!state.deep && !state.userPicked) { var t = topCountry(); if (t !== state.sel) { setRegion(SA.indexOf(t) >= 0 ? 'sa' : 'world', false); select(t, true, true); } }
+      state.userPicked = true;
       document.body.setAttribute('data-ready', '1');
     })
     .catch(function (e) { $('loading').hidden = false; $('loading').textContent = 'Error al cargar datos base: ' + e.message; if (window.console) console.error(e); });
