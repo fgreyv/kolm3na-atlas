@@ -11,9 +11,7 @@ on:
         default: fast
         options: [fast, weekly]
 
-permissions:
-  contents: write
-  pages: write          # para solicitar la reconstrucción de GitHub Pages
+permissions: {}         # sin permisos por defecto; el job declara solo lo que necesita
 
 concurrency:
   group: update-atlas-data
@@ -23,6 +21,9 @@ jobs:
   update:
     runs-on: ubuntu-latest
     timeout-minutes: 30
+    permissions:
+      contents: write   # commit de datos en main (sin force-push; main bloqueado contra force-push/borrado)
+      pages: write      # solicitar la reconstrucción de GitHub Pages
     steps:
       - name: Checkout
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
@@ -36,10 +37,14 @@ jobs:
 
       - name: Decidir alcance
         id: scope
+        env:
+          EVENT_NAME: ${{ github.event_name }}
+          INPUT_SCOPE: ${{ inputs.scope }}
         run: |
           # Manual: lo que elija el usuario. Programado: domingo = semanal (NCSI, GCI, fichas NCSI), resto = rápido (KEV, Cloudflare).
-          if [ "${{ github.event_name }}" = "workflow_dispatch" ]; then
-            echo "scope=${{ inputs.scope }}" >> "$GITHUB_OUTPUT"
+          if [ "$EVENT_NAME" = "workflow_dispatch" ]; then
+            case "$INPUT_SCOPE" in weekly) s=weekly ;; *) s=fast ;; esac
+            echo "scope=$s" >> "$GITHUB_OUTPUT"
           elif [ "$(date -u +%u)" = "7" ]; then
             echo "scope=weekly" >> "$GITHUB_OUTPUT"
           else
@@ -89,7 +94,10 @@ jobs:
 
       - name: Commit si cambiaron los datos
         id: commit
+        env:
+          SCOPE: ${{ steps.scope.outputs.scope }}
         run: |
+          case "$SCOPE" in weekly|fast) ;; *) SCOPE=fast ;; esac
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add data
@@ -98,7 +106,7 @@ jobs:
             echo "Sin cambios en data/: no se crea commit." >> "$GITHUB_STEP_SUMMARY"
           else
             git diff --cached --stat
-            git commit -m "Actualiza datos del atlas (${{ steps.scope.outputs.scope }})"
+            git commit -m "Actualiza datos del atlas (${SCOPE})"
             for i in 1 2 3; do
               git pull --rebase origin main && git push origin HEAD:main && break
               sleep 10
