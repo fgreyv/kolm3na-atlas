@@ -66,7 +66,8 @@ Para agregar un país al GCI: abre el perfil en el PDF, copia los cinco pilares 
 | Feed | CORS | Uso en la página |
 |---|---|---|
 | CISA KEV `cisa.gov/.../known_exploited_vulnerabilities.json` | **no** envía `Access-Control-Allow-Origin` | se intenta primero; el navegador lo bloquea |
-| CISA `raw.githubusercontent.com/cisagov/kev-data/main/...json` (repo oficial de CISA) | `*` | fuente en línea efectiva |
+| CISA `cdn.jsdelivr.net/gh/cisagov/kev-data@main/...json` (espejo jsDelivr del repo oficial `cisagov/kev-data`) | `*` | fuente en línea efectiva (caché del CDN ≤ 12 h) |
+| CISA `raw.githubusercontent.com/cisagov/kev-data/...` | `*` | **no se usa**: desde `*.github.io` el navegador reutiliza la conexión HTTP/2 de GitHub Pages (mismo certificado/IP) y recibe un 404 de Pages |
 | `cloudflarestatus.com/api/v2/summary.json` e `incidents.json` | `*` | en línea |
 | instantáneas `data/*.json` | mismo origen | respaldo si todo falla |
 

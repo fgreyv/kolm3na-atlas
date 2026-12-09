@@ -4,7 +4,7 @@
   var FEEDS = {
     kev: [
       { url: 'https://www.cisa.gov/sites/default/files/feeds/known_exploited_vulnerabilities.json', label: 'CISA (directo)', live: true },
-      { url: 'https://raw.githubusercontent.com/cisagov/kev-data/main/known_exploited_vulnerabilities.json', label: 'CISA kev-data (GitHub oficial)', live: true },
+      { url: 'https://cdn.jsdelivr.net/gh/cisagov/kev-data@main/known_exploited_vulnerabilities.json', label: 'CISA kev-data vía jsDelivr (caché ≤12 h)', live: true },
       { url: 'data/kev.json', label: 'instantánea del repositorio', live: false }
     ],
     cfSummary: [
