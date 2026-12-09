@@ -47,6 +47,10 @@ STATUS = {}  # archivo -> "nuevo" | "actualizado" | "sin cambios" | "rechazado"
 IGNORE_CF_UPDATED = False
 
 
+def _ts(x):
+    return dt.datetime.fromisoformat(str(x).replace("Z", "+00:00")).timestamp()
+
+
 def _strip(o):
     if isinstance(o, dict):
         return {k: _strip(v) for k, v in o.items() if k not in STAMP_KEYS and not (IGNORE_CF_UPDATED and k == "updated_at")}
@@ -195,6 +199,14 @@ def update_kev():
     prev = prev_count("kev.json", "vulnerabilities")
     if len(vul) < 1000 or (prev and len(vul) < 0.9 * prev) or d.get("count", len(vul)) != len(d.get("vulnerabilities", [])):
         reject("kev.json", f"{len(vul)} vulnerabilidades (antes {prev})"); return
+    # El CDN de CISA puede servir versiones antiguas en caché: nunca retroceder a un catálogo anterior.
+    try:
+        old_rel = json.loads((DATA / "kev.json").read_text(encoding="utf-8")).get("dateReleased")
+    except Exception:  # noqa: BLE001
+        old_rel = None
+    new_rel = d.get("dateReleased")
+    if old_rel and new_rel and _ts(new_rel) < _ts(old_rel):
+        reject("kev.json", f"versión en caché más antigua ({new_rel}) que la guardada ({old_rel})"); return
     save("kev.json", {"title": d.get("title"), "catalogVersion": d.get("catalogVersion"),
                       "dateReleased": d.get("dateReleased"), "count": len(vul),
                       "snapshotRetrieved": now(), "source": KEV_URL, "vulnerabilities": vul})
