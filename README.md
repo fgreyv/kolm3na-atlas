@@ -1,8 +1,10 @@
-# Atlas Kolm3na de Complejidad Cibernética (KCRCI)
+# Atlas K de Complejidad Cibernética (KCRCI)
 
-Globo interactivo del **Índice Kolm3na de Resiliencia Cibernética Compleja (KCRCI)** y de las **cuatro capacidades
-ciber resilientes del modelo Kolm3na** (robustecimiento, adaptabilidad, conservación, antifragilidad), con la mirada
-**Más Carbono, Menos Silicio**. Indicador exploratorio del laboratorio informal 0rnitorrinco Labs, derivado del libro
+**Índice K de Resiliencia Cibernética Compleja (KCRCI) y capacidades ciber resilientes · Laboratorio 0rnitorrinco AI**
+*K Index of Complex Cyber Resilience (KCRCI) and cyber-resilient capacities · 0rnitorrinco AI Lab*
+
+Globo interactivo del Índice K y de las **cuatro capacidades ciber resilientes del modelo Kolm3na** (robustecimiento,
+adaptabilidad, conservación, antifragilidad), con la mirada **Más Carbono, Menos Silicio**, derivado del libro
 [*Más Carbono, Menos Silicio – Cuaderno uno*](https://fgreyv.github.io/mas-carbono-menos-silicio/).
 
 **Sitio:** https://fgreyv.github.io/kolm3na-atlas/ · parámetros: `?capa=rob|ada|con|ant|carbono|silicio|balance|criticalidad|eci|exposicion`, `?econ=1` (abre la sección económica),

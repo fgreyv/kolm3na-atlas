@@ -1,4 +1,4 @@
-# Política de seguridad · Atlas Kolm3na
+# Política de seguridad · Atlas K de Complejidad Cibernética
 
 ## Reportar una vulnerabilidad
 Usa **Security → Report a vulnerability** en este repositorio (reporte privado de vulnerabilidades de GitHub).

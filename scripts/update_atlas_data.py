@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Refresca los datos del Atlas Kolm3na (solo biblioteca estándar de Python 3.9+).
+"""Refresca los datos del Atlas K de Complejidad Cibernética (solo biblioteca estándar de Python 3.9+).
 
 Uso:
     python3 scripts/update_atlas_data.py            # todo: NCSI + KEV + Cloudflare + rankings.json

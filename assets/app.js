@@ -1,4 +1,4 @@
-/* Atlas Kolm3na de Complejidad Cibernética — KCRCI y capacidades. Sin dependencias en tiempo de ejecución salvo feeds públicos. */
+/* Atlas K de Complejidad Cibernética — KCRCI y capacidades. Sin dependencias en tiempo de ejecución salvo feeds públicos. */
 (function () {
   'use strict';
   var Q = new URLSearchParams(location.search);
