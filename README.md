@@ -129,6 +129,14 @@ la mayoría de los bienes cae en «manufactura» y comparte presión; el cruce H
 no implica causalidad. ENISA Threat Landscape 2025 se cita como contexto pero no entra al cálculo (solo UE y dominado por
 DDoS contra administración pública). Datos de Harvard: CC0 1.0 en Harvard Dataverse (doi:10.7910/DVN/T4CHWJ), con cita solicitada: *Growth Lab at Harvard University. The Atlas of Economic Complexity. https://atlas.hks.harvard.edu*.
 
+## Comparador (2–5 países)
+
+- Sección **Compare / Comparar** (`#comparar`): de 2 a 5 países, con mensajes al intentar bajar de 2 o pasar de 5.
+- **Radar SVG propio** (sin librerías) con los ejes Robustecimiento, Adaptabilidad, Conservación, Antifragilidad, Carbono y Silicio (0–100). Cada país tiene color y trazo distintos; un eje **sin dato no se dibuja como 0**: no hay vértice en ese eje, solo se unen ejes contiguos con valor y la leyenda lo indica.
+- **Tabla comparativa** con KCRCI, NCSI (+rank), GCI 2024 (+nivel), las 6 dimensiones, balances, ECI y exposición sectorial: los mismos valores que calcula el Atlas, sin estimar faltantes.
+- **Exportar:** PNG del radar (1040×940, generado en el navegador desde el SVG) y CSV de la tabla (UTF-8 con BOM, mismos encabezados y textos que la tabla).
+- **Enlace compartible:** `#comparar=CHL,URY,BRA` (también `#compare=`). Sin enlace, compara el país de mayor KCRCI del mundo con el de mayor KCRCI de América del Sur.
+
 ## Idiomas / Languages (EN | ES)
 
 - **Inglés por defecto.** Selector **EN | ES** en la cabecera (botones con `aria-pressed`). La preferencia se guarda en `localStorage['k3-lang']`; `?lang=en` o `?lang=es` la sobrescribe para esa visita (no se guarda hasta pulsar el selector). Al cambiar se actualizan `<html lang>`, `<title>` y la meta descripción.

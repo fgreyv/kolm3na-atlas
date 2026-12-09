@@ -113,3 +113,21 @@ table.econ-t tbody tr:hover{background:none;cursor:default}
 .econ-read{margin:.5rem 0 .2rem}
 table.econ-t td{white-space:nowrap}
 #map2d path.sel{stroke:#f3f1ea;stroke-width:1.2}
+/* comparador */
+.compare{padding:1rem 1.2rem;border-top:1px solid var(--linea)}
+.cmp-ctrl{display:flex;flex-wrap:wrap;gap:.5rem;align-items:flex-end;max-width:760px}
+.cmp-pick{flex:1 1 240px}
+.chips{list-style:none;display:flex;flex-wrap:wrap;gap:.4rem;padding:0;margin:.7rem 0 .2rem}
+.chips li{display:inline-flex;align-items:center;gap:.35rem;border:1px solid var(--linea);border-radius:999px;padding:.15rem .2rem .15rem .6rem;font-size:.84rem;background:var(--musgo)}
+.chip-sw{display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:.3rem;vertical-align:-1px}
+.chip-x{border:0;background:none;padding:.05rem .45rem;font-size:1rem;line-height:1}
+.chip-x[aria-disabled=true]{opacity:.45}
+.cmp-msg{min-height:1.2em;color:var(--laton);margin:.2rem 0 .5rem}
+.cmp-grid{display:grid;grid-template-columns:minmax(0,520px) minmax(0,1fr);gap:1.2rem;align-items:start}
+.cmp-fig svg{width:100%;height:auto;display:block;border:1px solid var(--linea);border-radius:8px}
+.cmp-t th{position:static}
+.cmp-t tbody tr:hover{background:none;cursor:default}
+.cmp-t thead th{text-align:right}.cmp-t thead th:first-child{text-align:left}
+.cmp-export{display:flex;gap:.5rem;flex-wrap:wrap;margin-top:.6rem}
+button:disabled{opacity:.5;cursor:not-allowed}
+@media (max-width:900px){.cmp-grid{grid-template-columns:1fr}}
