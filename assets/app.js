@@ -397,6 +397,7 @@
     var opt = function (id) { return '<option value="' + id + '">' + esc(state.rows[id].name) + '</option>'; };
     $('country').innerHTML = '<optgroup label="' + L2('América del Sur', 'South America') + '">' + ids.filter(function (id) { return SA.indexOf(id) >= 0; }).map(opt).join('') + '</optgroup><optgroup label="' + L2('Todos los países', 'All countries') + ' (' + ids.length + ')">' + ids.map(opt).join('') + '</optgroup>';
     if (state.sel) $('country').value = state.sel;
+    var keep = $('cmp-add').value; $('cmp-add').innerHTML = $('country').innerHTML; if (keep) $('cmp-add').value = keep;
   }
   function renderMapTable() {
     var cap = state.cap, en = state.lang === 'en', gl = en ? cap.gci_labels_en : cap.gci_labels, nl = en ? cap.ncsi_labels_en : cap.ncsi_labels;
@@ -511,6 +512,149 @@
     renderTop();
   }
 
+  /* ---------- comparador (2–5 países) ---------- */
+  var CMP_AXES = ['rob', 'ada', 'con', 'ant', 'carbono', 'silicio'];
+  var CMP_COL = ['#e2b15a', '#6cc0e5', '#e5737a', '#8fd18b', '#b79cf0'];
+  var CMP_DASH = ['', '7 4', '2 3', '9 3 2 3', '4 2'];
+  state.cmp = [];
+  function capDef(k) { return state.cap.capabilities.concat(state.cap.lenses).filter(function (d) { return d.id === k; })[0]; }
+  function cmpMsg(t) { $('cmp-msg').textContent = t || ''; }
+  function cmpHashIds() {
+    var m = /^#(?:comparar|compare)=([A-Za-z,]+)$/.exec(location.hash);
+    return m ? m[1].toUpperCase().split(',') : null;
+  }
+  function cmpDefault() {
+    var t = topCountry(), sa = SA.filter(function (id) { var r = state.rows[id]; return r && !r.partial && isNum(r.kcrci); }).sort(function (a, b) { return state.rows[b].kcrci - state.rows[a].kcrci; })[0];
+    return [t, sa && sa !== t ? sa : null].filter(Boolean);
+  }
+  function cmpSet(ids, fromUser) {
+    ids = ids.filter(function (id, i) { return state.rows[id] && ids.indexOf(id) === i; }).slice(0, 5);
+    state.cmp = ids; if (fromUser) state.cmpUser = true;
+    renderCompare();
+    if (fromUser && history.replaceState) history.replaceState(null, '', '#comparar=' + ids.join(','));
+  }
+  function cmpAdd(id) {
+    var r = state.rows[id]; if (!r) return;
+    if (state.cmp.indexOf(id) >= 0) { cmpMsg(L2(r.name + ' ya está en la comparación.', r.name + ' is already in the comparison.')); return; }
+    if (state.cmp.length >= 5) { cmpMsg(L2('Máximo 5 países: quita uno para agregar otro.', 'Maximum 5 countries: remove one to add another.')); return; }
+    cmpSet(state.cmp.concat([id]), true);
+    cmpMsg(L2('Agregado: ', 'Added: ') + r.name + ' (' + state.cmp.length + '/5).');
+  }
+  function cmpRemove(id) {
+    if (state.cmp.length <= 2) { cmpMsg(L2('Mínimo 2 países: agrega otro antes de quitar este.', 'Minimum 2 countries: add another one before removing this one.')); return; }
+    var r = state.rows[id];
+    cmpSet(state.cmp.filter(function (x) { return x !== id; }), true);
+    cmpMsg(L2('Quitado: ', 'Removed: ') + (r ? r.name : id) + ' (' + state.cmp.length + '/5).');
+  }
+  /* Tabla y CSV salen de la misma matriz de textos: mismos valores que el Atlas, sin estimar faltantes. */
+  function cmpMatrix() {
+    var nd = L2('sin dato', 'no data'), pt = ' (' + L2('parcial', 'partial') + ')';
+    var n = function (v, d) { return isNum(v) ? v.toFixed(d === undefined ? 1 : d) : nd; };
+    var sg = function (v) { return isNum(v) ? (v > 0 ? '+' : '') + v.toFixed(1) : nd; };
+    var R = state.cmp.map(function (id) { return state.rows[id]; });
+    var row = function (label, f) { return [label].concat(R.map(f)); };
+    var rows = [
+      row('KCRCI', function (r) { return n(r.kcrci) + (r.partial && isNum(r.kcrci) ? pt : ''); }),
+      row('NCSI', function (r) { return n(r.ncsi, 2); }),
+      row(L2('Rank NCSI', 'NCSI rank'), function (r) { return r.ncsi_rank ? r.ncsi_rank + '/' + state.ncsiN : nd; }),
+      row('GCI 2024', function (r) { return n(r.gci, 2); }),
+      row(L2('Nivel GCI', 'GCI tier'), function (r) { return r.gci_tier || nd; })
+    ];
+    CMP_AXES.forEach(function (k) { rows.push(row(dname(capDef(k)), function (r) { return n(r[k]) + (r.capPartial[k] && isNum(r[k]) ? pt : ''); })); });
+    rows.push(row(L2('Balance carbono − silicio', 'Carbon − silicon balance'), function (r) { return sg(r.balance); }));
+    rows.push(row(L2('Equilibrio adaptación − robustez', 'Adaptation − robustness balance'), function (r) { return sg(r.criticalidad); }));
+    rows.push(row('ECI (Harvard)', function (r) { return n(r.eci, 2); }));
+    rows.push(row(L2('Exposición sectorial (0–100)', 'Sector exposure (0–100)'), function (r) { return n(r.exposicion) + (r.capPartial.exposicion ? ' *' : ''); }));
+    return { head: [L2('Indicador', 'Indicator')].concat(R.map(function (r) { return r.name; })), rows: rows };
+  }
+  function radarSVG() {
+    var W = 520, H = 470, cx = 260, cy = 192, Rr = 140, N = CMP_AXES.length;
+    var pt = function (i, v) { var a = -Math.PI / 2 + 2 * Math.PI * i / N, k = Rr * v / 100; return [cx + k * Math.cos(a), cy + k * Math.sin(a)]; };
+    var P = function (xy) { return xy[0].toFixed(1) + ',' + xy[1].toFixed(1); };
+    var names = state.cmp.map(function (id) { return state.rows[id].name; });
+    var s = '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ' + W + ' ' + H + '" width="' + W + '" height="' + H + '" role="img" aria-labelledby="cmp-svg-t cmp-svg-d" font-family="system-ui, -apple-system, Segoe UI, Roboto, sans-serif">' +
+      '<title id="cmp-svg-t">' + esc(L2('Radar de capacidades: ', 'Capacity radar: ') + names.join(', ')) + '</title>' +
+      '<desc id="cmp-svg-d">' + esc(L2('Seis ejes de 0 a 100: ', 'Six axes from 0 to 100: ') + CMP_AXES.map(function (k) { return dname(capDef(k)); }).join(', ') + L2('. Los valores exactos están en la tabla comparativa.', '. Exact values are in the comparison table.')) + '</desc>' +
+      '<rect width="' + W + '" height="' + H + '" fill="#10120f"/>';
+    [20, 40, 60, 80, 100].forEach(function (g) {
+      s += '<polygon points="' + CMP_AXES.map(function (k, i) { return P(pt(i, g)); }).join(' ') + '" fill="none" stroke="#2c322c" stroke-width="1"/>';
+      s += '<text x="' + (cx + 3) + '" y="' + (cy - Rr * g / 100 + 11).toFixed(1) + '" font-size="9" fill="#8a877c">' + g + '</text>';
+    });
+    CMP_AXES.forEach(function (k, i) {
+      var e = pt(i, 100), l = pt(i, 116), anchor = Math.abs(l[0] - cx) < 5 ? 'middle' : l[0] > cx ? 'start' : 'end';
+      s += '<line x1="' + cx + '" y1="' + cy + '" x2="' + e[0].toFixed(1) + '" y2="' + e[1].toFixed(1) + '" stroke="#2c322c"/>';
+      s += '<text x="' + l[0].toFixed(1) + '" y="' + (l[1] + 4).toFixed(1) + '" font-size="12" fill="#f3f1ea" text-anchor="' + anchor + '">' + esc(dname(capDef(k)).replace(/ \(.*\)$/, '')) + '</text>';
+    });
+    state.cmp.forEach(function (id, j) {
+      var r = state.rows[id], col = CMP_COL[j], dash = CMP_DASH[j] ? ' stroke-dasharray="' + CMP_DASH[j] + '"' : '';
+      var has = CMP_AXES.map(function (k) { return isNum(r[k]); });
+      if (has.every(Boolean)) s += '<polygon points="' + CMP_AXES.map(function (k, i) { return P(pt(i, Math.max(0, Math.min(100, r[k])))); }).join(' ') + '" fill="' + col + '" fill-opacity="0.10" stroke="' + col + '" stroke-width="2"' + dash + '/>';
+      else CMP_AXES.forEach(function (k, i) { // sin dato: no se dibuja como 0; solo se unen ejes contiguos con valor
+        var i2 = (i + 1) % N, k2 = CMP_AXES[i2]; if (!has[i] || !has[i2]) return;
+        var a = pt(i, r[k]), b = pt(i2, r[k2]);
+        s += '<line x1="' + a[0].toFixed(1) + '" y1="' + a[1].toFixed(1) + '" x2="' + b[0].toFixed(1) + '" y2="' + b[1].toFixed(1) + '" stroke="' + col + '" stroke-width="2"' + dash + '/>';
+      });
+      CMP_AXES.forEach(function (k, i) { if (has[i]) { var a = pt(i, Math.max(0, Math.min(100, r[k]))); s += '<circle cx="' + a[0].toFixed(1) + '" cy="' + a[1].toFixed(1) + '" r="3" fill="' + col + '"/>'; } });
+    });
+    state.cmp.forEach(function (id, j) {
+      var r = state.rows[id], x = 24 + (j % 2) * 250, y = 398 + Math.floor(j / 2) * 22, col = CMP_COL[j];
+      var miss = CMP_AXES.filter(function (k) { return !isNum(r[k]); }).map(function (k) { return dname(capDef(k)).replace(/ \(.*\)$/, ''); });
+      s += '<line x1="' + x + '" y1="' + (y - 4) + '" x2="' + (x + 26) + '" y2="' + (y - 4) + '" stroke="' + col + '" stroke-width="3"' + (CMP_DASH[j] ? ' stroke-dasharray="' + CMP_DASH[j] + '"' : '') + '/>' +
+        '<text x="' + (x + 34) + '" y="' + y + '" font-size="12" fill="#f3f1ea">' + esc(r.name + (isNum(r.kcrci) ? ' · KCRCI ' + r.kcrci.toFixed(1) : '')) + (miss.length ? '<tspan fill="#b3afa1"> · ' + esc(L2('sin dato: ', 'no data: ') + miss.join(', ')) + '</tspan>' : '') + '</text>';
+    });
+    s += '<text x="' + (W - 10) + '" y="' + (H - 8) + '" font-size="9" fill="#8a877c" text-anchor="end">' + esc(L2('Atlas K de Complejidad Cibernética · fgreyv.github.io/kolm3na-atlas', 'K Atlas of Cyber Complexity · fgreyv.github.io/kolm3na-atlas')) + '</text>';
+    return s + '</svg>';
+  }
+  function renderCompare() {
+    if (!$('cmp-radar') || !state.cap) return;
+    var ok = state.cmp.length >= 2;
+    $('cmp-chips').innerHTML = state.cmp.map(function (id, j) {
+      return '<li><span class="chip-sw" data-bg="' + CMP_COL[j] + '"></span>' + esc(state.rows[id].name) + ' <button type="button" class="chip-x" data-id="' + id + '" aria-label="' + esc(L2('Quitar ', 'Remove ') + state.rows[id].name) + '"' + (state.cmp.length <= 2 ? ' aria-disabled="true"' : '') + '>×</button></li>';
+    }).join('');
+    $('cmp-chips').querySelectorAll('[data-bg]').forEach(function (e) { e.style.background = e.getAttribute('data-bg'); });
+    $('cmp-png').disabled = $('cmp-csv').disabled = !ok;
+    if (!ok) { $('cmp-radar').innerHTML = '<p class="small muted">' + L2('Elige al menos 2 países para comparar.', 'Choose at least 2 countries to compare.') + '</p>'; document.querySelector('#cmp-table thead').innerHTML = ''; document.querySelector('#cmp-table tbody').innerHTML = ''; return; }
+    $('cmp-radar').innerHTML = radarSVG();
+    var M = cmpMatrix();
+    document.querySelector('#cmp-table thead').innerHTML = '<tr>' + M.head.map(function (h, i) { return '<th scope="col">' + (i ? '<span class="chip-sw" data-bg="' + CMP_COL[i - 1] + '"></span>' : '') + esc(h) + '</th>'; }).join('') + '</tr>';
+    document.querySelector('#cmp-table tbody').innerHTML = M.rows.map(function (r) { return '<tr><th scope="row">' + esc(r[0]) + '</th>' + r.slice(1).map(function (v) { return '<td' + (/^(sin dato|no data)/.test(v) ? ' class="nodata"' : '') + '>' + esc(v) + '</td>'; }).join('') + '</tr>'; }).join('');
+    document.querySelectorAll('#cmp-table [data-bg]').forEach(function (e) { e.style.background = e.getAttribute('data-bg'); });
+    if (typeof renderComparePlaybook === 'function') renderComparePlaybook();
+  }
+  function download(blob, name) {
+    var a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = name; document.body.appendChild(a); a.click();
+    setTimeout(function () { URL.revokeObjectURL(a.href); a.remove(); }, 1500);
+  }
+  function cmpFile(ext) { return 'atlas-k-' + L2('comparacion', 'comparison') + '-' + state.cmp.join('-') + '.' + ext; }
+  function cmpCSV() {
+    var M = cmpMatrix(), q = function (v) { v = String(v); return /[",\n]/.test(v) ? '"' + v.replace(/"/g, '""') + '"' : v; };
+    var csv = [M.head].concat(M.rows).map(function (r) { return r.map(q).join(','); }).join('\r\n') + '\r\n';
+    download(new Blob(['\ufeff' + csv], { type: 'text/csv;charset=utf-8' }), cmpFile('csv'));
+  }
+  function cmpPNG() {
+    var svg = $('cmp-radar').querySelector('svg'); if (!svg) return;
+    var img = new Image();
+    img.onload = function () {
+      var c = document.createElement('canvas'); c.width = 1040; c.height = 940;
+      c.getContext('2d').drawImage(img, 0, 0, c.width, c.height);
+      c.toBlob(function (b) { if (b) download(b, cmpFile('png')); else cmpMsg(L2('No se pudo generar el PNG.', 'The PNG could not be generated.')); }, 'image/png');
+    };
+    img.onerror = function () { cmpMsg(L2('No se pudo generar el PNG.', 'The PNG could not be generated.')); };
+    img.src = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(new XMLSerializer().serializeToString(svg));
+  }
+  function bindCompare() {
+    $('cmp-add-btn').addEventListener('click', function () { cmpAdd($('cmp-add').value); });
+    $('cmp-add-sel').addEventListener('click', function () { cmpAdd(state.sel); });
+    $('cmp-chips').addEventListener('click', function (e) { var b = e.target.closest('.chip-x'); if (b) cmpRemove(b.getAttribute('data-id')); });
+    $('cmp-png').addEventListener('click', cmpPNG);
+    $('cmp-csv').addEventListener('click', cmpCSV);
+  }
+  function initCompare() {
+    var h = cmpHashIds();
+    if (h) { var ids = h.filter(function (id) { return state.rows[id]; }); state.cmpUser = true; cmpSet(ids, false); if (ids.length < 2) cmpMsg(L2('El enlace trae menos de 2 países válidos: agrega otro.', 'The link has fewer than 2 valid countries: add another one.')); else if (h.length > 5) cmpMsg(L2('El enlace trae más de 5 países: se muestran los 5 primeros.', 'The link has more than 5 countries: the first 5 are shown.')); setTimeout(function () { $('comparar').scrollIntoView(); }, 300); }
+    else cmpSet(cmpDefault(), false);
+  }
+
   /* ---------- idioma ---------- */
   function applyStatic() {
     var D = (window.K3_STR || {})[state.lang]; if (!D) return;
@@ -534,7 +678,7 @@
     if (Q.get('lang') && history.replaceState) { Q.delete('lang'); history.replaceState(null, '', location.pathname + (Q.toString() ? '?' + Q : '') + location.hash); }
     applyStatic();
     if (!state.cap) return; // datos base aún cargando: se renderiza al llegar
-    compute(); renderSelect(); renderMapTable(); renderLegend(); renderSignals(); renderTop(); renderTable(); stamps(); renderDetail(state.sel);
+    compute(); renderSelect(); renderMapTable(); renderLegend(); renderSignals(); renderTop(); renderTable(); stamps(); renderDetail(state.sel); renderCompare(); cmpMsg('');
     if (state.press) renderPressTable();
     var m = $('map2d'); if (!m.hidden) m.querySelectorAll('[data-id]').forEach(function (p) { var t = p.querySelector('title'), r = state.rows[p.getAttribute('data-id')]; if (t && r) t.textContent = r.name; });
     var svg = m.querySelector('svg'); if (svg) svg.setAttribute('aria-label', L2('Mapa 2D', '2D map'));
@@ -563,7 +707,7 @@
     $('btn-world').addEventListener('click', function () { setRegion('world', true); });
     $('btn-rotate').addEventListener('click', function () { if (!state.globe) return; var c = state.globe.controls(); c.autoRotate = !c.autoRotate; this.setAttribute('aria-pressed', String(c.autoRotate)); });
   }
-  function renderAll() { compute(); renderSignals(); renderTop(); renderTable(); stamps(); renderDetail(state.sel); }
+  function renderAll() { compute(); renderSignals(); renderTop(); renderTable(); stamps(); renderDetail(state.sel); renderCompare(); }
 
   Promise.all(['data/rankings.json', 'data/countries.geojson', 'data/iso3166.json', 'data/ncsi.json', 'data/capabilities.json'].map(function (u) { return fetchJSON(u); }))
     .then(function (r) {
@@ -572,14 +716,14 @@
       var h = location.hash.replace('#', '').toUpperCase(); state.deep = /^[A-Z]{3}$/.test(h) && state.rank.countries[h] ? h : null; state.sel = state.deep || 'CHL';
       var lq = Q.get('capa'); if (lq && LAYERS[lq]) { state.layer = lq; $('layer').value = lq; }
       state.econOpen = Q.get('econ') === '1';
-      compute(); if (!state.deep) state.sel = topCountry(); renderSelect(); renderMapTable(); renderLegend(); bind();
+      compute(); if (!state.deep) state.sel = topCountry(); renderSelect(); renderMapTable(); renderLegend(); bind(); bindCompare();
       try {
         if (Q.get('modo') === '2d') init2D(L2('forzada por parámetro', 'forced by parameter'));
         else if (typeof window.Globe !== 'function') init2D(L2('no se pudo cargar globe.gl', 'globe.gl could not be loaded'));
         else if (!webglOK()) init2D(L2('WebGL no disponible', 'WebGL not available'));
         else { initGlobe(); $('loading').hidden = true; }
       } catch (e) { init2D(L2('error del globo: ', 'globe error: ') + e.message); }
-      renderAll(); setRegion(SA.indexOf(state.sel) >= 0 ? 'sa' : 'world', false); select(state.sel, true, true);
+      renderAll(); setRegion(SA.indexOf(state.sel) >= 0 ? 'sa' : 'world', false); select(state.sel, true, true); initCompare();
       Promise.all([fetchJSON('data/economic-complexity.json', 30000), fetchJSON('data/sector-threat-pressure.json')]).then(function (x) {
         state.econ = x[0]; state.press = x[1];
         state.econNRanked = x[0].source.n_ranked || Object.keys(x[0].countries).filter(function (k) { return x[0].countries[k].eci_rank; }).length;
@@ -593,6 +737,7 @@
       renderAll(); paint();
       // Con las penalizaciones ya cargadas, se confirma el país top una sola vez (si el usuario no eligió otro).
       if (!state.deep && !state.userPicked) { var t = topCountry(); if (t !== state.sel) { setRegion(SA.indexOf(t) >= 0 ? 'sa' : 'world', false); select(t, true, true); } }
+      if (!state.cmpUser) cmpSet(cmpDefault(), false);
       state.userPicked = true;
       document.body.setAttribute('data-ready', '1');
     })

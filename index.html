@@ -27,6 +27,7 @@
   </div>
   <nav class="links" aria-label="Links" data-i18n-attr="aria-label:nav.aria">
     <a id="lnk-model" href="https://fgreyv.github.io/mas-carbono-menos-silicio/en/04-kolm3na-model/" data-i18n="nav.model">Kolm3na model</a>
+    <a href="#comparar" data-i18n="nav.compare">Compare</a>
     <a href="#metodologia" data-i18n="nav.method">Methodology</a>
     <span class="langtoggle" role="group" aria-label="Language" data-i18n-attr="aria-label:lang.aria">
       <button type="button" id="lang-en" lang="en" aria-pressed="true" title="English">EN</button><span aria-hidden="true">|</span><button type="button" id="lang-es" lang="es" aria-pressed="false" title="Español">ES</button>
@@ -112,6 +113,32 @@
     <th scope="col" data-k="eci"><button type="button">ECI</button></th>
     <th scope="col" data-k="exposicion"><button type="button" data-i18n="th.exposicion">Sect. exp.</button></th>
   </tr></thead><tbody></tbody></table></div>
+</section>
+
+<section id="comparar" class="compare" aria-labelledby="cmp-h">
+  <h2 id="cmp-h" data-i18n="cmp.h">Compare countries</h2>
+  <p class="small muted" data-i18n="cmp.note">Choose 2 to 5 countries. The radar shows the six Kolm3na dimensions (0–100) and the table repeats the exact values computed by the Atlas; “no data” is never drawn as 0. The address bar keeps a shareable link (#comparar=FRA,URY…).</p>
+  <div class="cmp-ctrl">
+    <div class="cmp-pick">
+      <label class="lbl" for="cmp-add" data-i18n="cmp.add.lbl">Add a country</label>
+      <select id="cmp-add"></select>
+    </div>
+    <button type="button" id="cmp-add-btn" data-i18n="cmp.add">Add</button>
+    <button type="button" id="cmp-add-sel" data-i18n="cmp.addsel">Add the panel's country</button>
+  </div>
+  <ul id="cmp-chips" class="chips" aria-label="Countries being compared" data-i18n-attr="aria-label:cmp.chips"></ul>
+  <p id="cmp-msg" class="small cmp-msg" role="status" aria-live="polite"></p>
+  <div class="cmp-grid">
+    <div class="cmp-fig" id="cmp-radar"></div>
+    <div>
+      <div class="scroll"><table id="cmp-table" class="cmp-t"><caption class="sr" data-i18n="cmp.cap">Country comparison: KCRCI, NCSI, GCI and Kolm3na dimensions</caption><thead></thead><tbody></tbody></table></div>
+      <p class="small muted" data-i18n="cmp.tnote">* sector exposure with coverage below 75%. ECI and sector exposure are an exploratory layer (methodology, § 3).</p>
+      <div class="cmp-export">
+        <button type="button" id="cmp-png" data-i18n="cmp.png">Download PNG (radar)</button>
+        <button type="button" id="cmp-csv" data-i18n="cmp.csv">Download CSV (table)</button>
+      </div>
+    </div>
+  </div>
 </section>
 
 <section id="metodologia" class="method" aria-labelledby="met-h">

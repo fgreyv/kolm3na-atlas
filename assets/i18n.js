@@ -3,6 +3,13 @@
    data-i18n-attr="atributo:clave;atributo2:clave2" → atributos · bloques largos: <div data-l="en"> / <div data-l="es" hidden>. */
 window.K3_STR = {
   en: {
+    'nav.compare': 'Compare',
+    'cmp.h': 'Compare countries',
+    'cmp.note': 'Choose 2 to 5 countries. The radar shows the six Kolm3na dimensions (0–100) and the table repeats the exact values computed by the Atlas; “no data” is never drawn as 0. The address bar keeps a shareable link (#comparar=FRA,URY…).',
+    'cmp.add.lbl': 'Add a country', 'cmp.add': 'Add', 'cmp.addsel': "Add the panel's country", 'cmp.chips': 'Countries being compared',
+    'cmp.cap': 'Country comparison: KCRCI, NCSI, GCI and Kolm3na dimensions',
+    'cmp.tnote': '* sector exposure with coverage below 75%. ECI and sector exposure are an exploratory layer (methodology, § 3).',
+    'cmp.png': 'Download PNG (radar)', 'cmp.csv': 'Download CSV (table)',
     'doc.title': 'K Atlas of Cyber Complexity · KCRCI',
     'doc.desc': 'K Atlas of Cyber Complexity: K Index of Complex Cyber Resilience (KCRCI) and cyber-resilient capacities · 0rnitorrinco AI Lab. The four capacities of the Kolm3na model through the More Carbon, Less Silicon lens.',
     'skip': 'Skip to the country panel',
@@ -32,6 +39,13 @@ window.K3_STR = {
     'model.url': 'https://fgreyv.github.io/mas-carbono-menos-silicio/en/04-kolm3na-model/'
   },
   es: {
+    'nav.compare': 'Comparar',
+    'cmp.h': 'Comparar países',
+    'cmp.note': 'Elige de 2 a 5 países. El radar muestra las seis dimensiones Kolm3na (0–100) y la tabla repite los valores exactos calculados por el Atlas; “sin dato” nunca se dibuja como 0. La barra de direcciones guarda un enlace para compartir (#comparar=FRA,URY…).',
+    'cmp.add.lbl': 'Agregar un país', 'cmp.add': 'Agregar', 'cmp.addsel': 'Agregar el país del panel', 'cmp.chips': 'Países en comparación',
+    'cmp.cap': 'Comparación de países: KCRCI, NCSI, GCI y dimensiones Kolm3na',
+    'cmp.tnote': '* exposición sectorial con cobertura menor al 75 %. ECI y exposición sectorial son una capa exploratoria (metodología, § 3).',
+    'cmp.png': 'Descargar PNG (radar)', 'cmp.csv': 'Descargar CSV (tabla)',
     'doc.title': 'Atlas K de Complejidad Cibernética · KCRCI',
     'doc.desc': 'Atlas K de Complejidad Cibernética: Índice K de Resiliencia Cibernética Compleja (KCRCI) y capacidades ciber resilientes · Laboratorio 0rnitorrinco AI. Las cuatro capacidades del modelo Kolm3na con la mirada Más Carbono, Menos Silicio.',
     'skip': 'Saltar al panel de países',
