@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-09T21:30:14Z",
+ "generated": "2026-12-09T22:46:19Z",
  "status": "EXPLORATORIO / PROXY. Presión relativa de ataques por industria a nivel GLOBAL (no por país). No es una métrica oficial.",
  "formula": [
   "p_f(i) = valor_f(i) / max_j valor_f(j)  (por fuente f, industria i)",
@@ -10,16 +10,20 @@
  "context_not_used": {
   "name": "ENISA Threat Landscape 2025 (jul 2024 – jun 2025, UE)",
   "url": "https://www.enisa.europa.eu/sites/default/files/2025-11/ENISA%20Threat%20Landscape%202025.pdf",
-  "why": "No entra al cálculo: cubre solo la UE y su ranking está dominado por DDoS hacktivista contra la administración pública (38,2 %), que no es un rubro exportador; normalizar contra ese máximo distorsionaría el resto. Le siguen transporte 7,5 %, infraestructura digital 4,8 %, finanzas 4,5 % y manufactura 2,9 %."
+  "why": "No entra al cálculo: cubre solo la UE y su ranking está dominado por DDoS hacktivista contra la administración pública (38,2 %), que no es un rubro exportador; normalizar contra ese máximo distorsionaría el resto. Le siguen transporte 7,5 %, infraestructura digital 4,8 %, finanzas 4,5 % y manufactura 2,9 %.",
+  "why_en": "Not used in the calculation: it covers only the EU and its ranking is dominated by hacktivist DDoS against public administration (38.2%), which is not an export sector; normalising against that maximum would distort the rest. It is followed by transport 7.5%, digital infrastructure 4.8%, finance 4.5% and manufacturing 2.9%."
  },
  "sources": {
   "ibm_xforce_2026": {
    "name": "IBM X-Force Threat Intelligence Index 2026",
    "url": "https://www.ibm.com/reports/threat-intelligence",
    "data_period": "año calendario 2025 (casos de respuesta a incidentes de X-Force)",
+   "data_period_en": "calendar year 2025 (X-Force incident response cases)",
    "published": "2026-02-25",
    "metric": "% de incidentes por industria (secciones «Industry trends»)",
+   "metric_en": "% of incidents by industry («Industry trends» sections)",
    "scope": "global",
+   "scope_en": "global",
    "values": {
     "Manufacturing": 27.7,
     "Finance and insurance": 27,
@@ -36,9 +40,12 @@
    "name": "Verizon 2026 Data Breach Investigations Report (DBIR)",
    "url": "https://www.verizon.com/business/resources/T26/reports/2026-dbir-data-breach-investigations-report.pdf",
    "data_period": "1 nov 2024 – 31 oct 2025",
+   "data_period_en": "1 Nov 2024 – 31 Oct 2025",
    "published": "2026",
    "metric": "Número de incidentes por industria NAICS (Tabla 3, columna Incidents/Total; se excluye «Unknown»)",
+   "metric_en": "Number of incidents by NAICS industry (Table 3, Incidents/Total column; «Unknown» excluded)",
    "scope": "global (corpus de contribuyentes de Verizon)",
+   "scope_en": "global (Verizon contributor corpus)",
    "values": {
     "Accommodation (72)": 319,
     "Administrative (56)": 422,
@@ -66,9 +73,12 @@
    "name": "ransomware.live — Ransomware Statistics 2025 (Sector Activity)",
    "url": "https://www.ransomware.live/stats/2025",
    "data_period": "1 ene – 31 dic 2025",
+   "data_period_en": "1 Jan – 31 Dec 2025",
    "published": "consultado 2026-12-09",
    "metric": "Víctimas publicadas en sitios de filtración de ransomware por sector (12 sectores que muestra la página)",
+   "metric_en": "Victims posted on ransomware leak sites by sector (the 12 sectors shown on the page)",
    "scope": "global (reclamos de grupos de ransomware; no verificados caso a caso)",
+   "scope_en": "global (ransomware group claims; not verified case by case)",
    "values": {
     "Manufacturing": 1570,
     "Professional Services": 1245,
@@ -154,7 +164,8 @@
      "Manufacturing"
     ]
    },
-   "rationale": "Textiles, confección, calzado y muebles = manufactura (NAICS 313–316, 337)."
+   "rationale": "Textiles, confección, calzado y muebles = manufactura (NAICS 313–316, 337).",
+   "rationale_en": "Textiles, apparel, footwear and furniture = manufacturing (NAICS 313–316, 337)."
   },
   "1": {
    "pressure": 0.13,
@@ -172,7 +183,8 @@
      "Agriculture and Food Production"
     ]
    },
-   "rationale": "Agro, alimentos, madera y papel ≈ agricultura y producción de alimentos. IBM no publica esa industria (null). Aproximación: parte del sector Harvard (alimentos procesados, papel) es manufactura."
+   "rationale": "Agro, alimentos, madera y papel ≈ agricultura y producción de alimentos. IBM no publica esa industria (null). Aproximación: parte del sector Harvard (alimentos procesados, papel) es manufactura.",
+   "rationale_en": "Agriculture, food, wood and paper ≈ agriculture and food production. IBM does not publish this industry (null). Approximation: part of the Harvard sector (processed food, paper) is manufacturing."
   },
   "2": {
    "pressure": 0.984,
@@ -193,7 +205,8 @@
      "Manufacturing"
     ]
    },
-   "rationale": "Piedra, yeso, cemento, cerámica y vidrio (HS 68–70) = manufactura de minerales no metálicos (NAICS 327)."
+   "rationale": "Piedra, yeso, cemento, cerámica y vidrio (HS 68–70) = manufactura de minerales no metálicos (NAICS 327).",
+   "rationale_en": "Stone, plaster, cement, ceramics and glass (HS 68–70) = non-metallic mineral manufacturing (NAICS 327)."
   },
   "2p": {
    "pressure": 0.568,
@@ -217,7 +230,8 @@
      "Energy & Utilities"
     ]
    },
-   "rationale": "Oro, plata, diamantes y joyería (HS 71): mezcla de extracción minera (NAICS 21) y refinación/joyería (NAICS 3314, 3399); se promedia minería/energía y manufactura. IBM y ransomware.live no separan minería: se usa «Energy»."
+   "rationale": "Oro, plata, diamantes y joyería (HS 71): mezcla de extracción minera (NAICS 21) y refinación/joyería (NAICS 3314, 3399); se promedia minería/energía y manufactura. IBM y ransomware.live no separan minería: se usa «Energy».",
+   "rationale_en": "Gold, silver, diamonds and jewellery (HS 71): a mix of mining (NAICS 21) and refining/jewellery (NAICS 3314, 3399); mining/energy and manufacturing are averaged. IBM and ransomware.live do not separate mining: «Energy» is used."
   },
   "3": {
    "pressure": 0.152,
@@ -238,7 +252,8 @@
      "Energy & Utilities"
     ]
    },
-   "rationale": "Combustibles, minerales metalíferos y sales = extracción minera y de hidrocarburos (NAICS 21) / energía."
+   "rationale": "Combustibles, minerales metalíferos y sales = extracción minera y de hidrocarburos (NAICS 21) / energía.",
+   "rationale_en": "Fuels, metal ores and salts = mining and hydrocarbon extraction (NAICS 21) / energy."
   },
   "4": {
    "pressure": 0.984,
@@ -259,7 +274,8 @@
      "Manufacturing"
     ]
    },
-   "rationale": "Metales (fundición, refinación, productos metálicos) = manufactura (NAICS 331–332)."
+   "rationale": "Metales (fundición, refinación, productos metálicos) = manufactura (NAICS 331–332).",
+   "rationale_en": "Metals (smelting, refining, metal products) = manufacturing (NAICS 331–332)."
   },
   "5": {
    "pressure": 0.984,
@@ -280,7 +296,8 @@
      "Manufacturing"
     ]
    },
-   "rationale": "Químicos, farmacéuticos y plásticos = manufactura (NAICS 325–326)."
+   "rationale": "Químicos, farmacéuticos y plásticos = manufactura (NAICS 325–326).",
+   "rationale_en": "Chemicals, pharmaceuticals and plastics = manufacturing (NAICS 325–326)."
   },
   "6": {
    "pressure": 0.984,
@@ -301,7 +318,8 @@
      "Manufacturing"
     ]
    },
-   "rationale": "Vehículos de transporte = manufactura de equipo de transporte (NAICS 336), no el sector transporte."
+   "rationale": "Vehículos de transporte = manufactura de equipo de transporte (NAICS 336), no el sector transporte.",
+   "rationale_en": "Transport vehicles = transportation equipment manufacturing (NAICS 336), not the transportation sector."
   },
   "7": {
    "pressure": 0.984,
@@ -322,7 +340,8 @@
      "Manufacturing"
     ]
    },
-   "rationale": "Maquinaria e instrumentos = manufactura (NAICS 333, 3345)."
+   "rationale": "Maquinaria e instrumentos = manufactura (NAICS 333, 3345).",
+   "rationale_en": "Machinery and instruments = manufacturing (NAICS 333, 3345)."
   },
   "8": {
    "pressure": 0.984,
@@ -343,7 +362,8 @@
      "Manufacturing"
     ]
    },
-   "rationale": "Electrónicos = manufactura de equipos de computación y electrónica (NAICS 334)."
+   "rationale": "Electrónicos = manufactura de equipos de computación y electrónica (NAICS 334).",
+   "rationale_en": "Electronics = computer and electronic product manufacturing (NAICS 334)."
   },
   "9": {
    "pressure": null,
@@ -354,7 +374,8 @@
     "ransomware_live_2025": null
    },
    "crosswalk": {},
-   "rationale": "«Otros» es heterogéneo (incluye discrepancias de datos comerciales, XXXX): sin cruce defendible → sin dato."
+   "rationale": "«Otros» es heterogéneo (incluye discrepancias de datos comerciales, XXXX): sin cruce defendible → sin dato.",
+   "rationale_en": "«Other» is heterogeneous (includes trade-data discrepancies, XXXX): no defensible crosswalk → no data."
   },
   "svc_travel": {
    "pressure": 0.116,
@@ -372,7 +393,8 @@
      "Hospitality"
     ]
    },
-   "rationale": "Viajes y turismo ≈ alojamiento y hospitalidad. IBM no la publica (null)."
+   "rationale": "Viajes y turismo ≈ alojamiento y hospitalidad. IBM no la publica (null).",
+   "rationale_en": "Travel and tourism ≈ accommodation and hospitality. IBM does not publish it (null)."
   },
   "svc_transport": {
    "pressure": 0.238,
@@ -393,7 +415,8 @@
      "Transportation"
     ]
    },
-   "rationale": "Servicios de transporte = transporte y logística."
+   "rationale": "Servicios de transporte = transporte y logística.",
+   "rationale_en": "Transport services = transportation and logistics."
   },
   "svc_ict": {
    "pressure": 0.602,
@@ -416,7 +439,8 @@
      "Technology"
     ]
    },
-   "rationale": "Servicios empresariales y TIC (código Harvard «ict») = servicios profesionales + información/tecnología."
+   "rationale": "Servicios empresariales y TIC (código Harvard «ict») = servicios profesionales + información/tecnología.",
+   "rationale_en": "Business and ICT services (Harvard code «ict») = professional services + information/technology."
   },
   "svc_financial": {
    "pressure": 0.768,
@@ -437,7 +461,8 @@
      "Financial Services"
     ]
    },
-   "rationale": "Seguros y finanzas = finanzas y seguros."
+   "rationale": "Seguros y finanzas = finanzas y seguros.",
+   "rationale_en": "Insurance and finance = finance and insurance."
   },
   "svc_unspecified": {
    "pressure": null,
@@ -448,7 +473,8 @@
     "ransomware_live_2025": null
    },
    "crosswalk": {},
-   "rationale": "Servicios no especificados: sin cruce defendible → sin dato."
+   "rationale": "Servicios no especificados: sin cruce defendible → sin dato.",
+   "rationale_en": "Unspecified services: no defensible crosswalk → no data."
   }
  }
 }

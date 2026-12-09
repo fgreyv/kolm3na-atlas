@@ -129,6 +129,14 @@ la mayoría de los bienes cae en «manufactura» y comparte presión; el cruce H
 no implica causalidad. ENISA Threat Landscape 2025 se cita como contexto pero no entra al cálculo (solo UE y dominado por
 DDoS contra administración pública). Datos de Harvard: CC0 1.0 en Harvard Dataverse (doi:10.7910/DVN/T4CHWJ), con cita solicitada: *Growth Lab at Harvard University. The Atlas of Economic Complexity. https://atlas.hks.harvard.edu*.
 
+## Idiomas / Languages (EN | ES)
+
+- **Inglés por defecto.** Selector **EN | ES** en la cabecera (botones con `aria-pressed`). La preferencia se guarda en `localStorage['k3-lang']`; `?lang=en` o `?lang=es` la sobrescribe para esa visita (no se guarda hasta pulsar el selector). Al cambiar se actualizan `<html lang>`, `<title>` y la meta descripción.
+- **Textos estáticos:** `assets/i18n.js` (`window.K3_STR.en` / `.es`), aplicados con `data-i18n` (texto), `data-i18n-html` (HTML de confianza) y `data-i18n-attr="atributo:clave"`. La metodología usa bloques paralelos `<div data-l="en">` / `<div data-l="es" hidden>`; tablas y elementos con `id` se comparten.
+- **Textos dinámicos:** `L2('es', 'en')` en `assets/app.js`; nombres de países (`name_en` en `data/rankings.json`), capacidades (`name_en`, `book_ref_en`, `book_quote_en`, `rationale_en`, `gci_labels_en`, `ncsi_labels_en` en `data/capabilities.json`), productos y rubros (`name_en` de Harvard) y fuentes por rubro (`*_en` en `data/sector-threat-pressure.json`, generado por `scripts/build_sector_pressure.py`).
+- **Citas del libro en inglés:** redacción literal de la edición inglesa (`docs/en` de [fgreyv/mas-carbono-menos-silicio](https://fgreyv.github.io/mas-carbono-menos-silicio/en/)). Los nombres NCSI en inglés son los oficiales de e-Governance Academy; las etiquetas GCI en inglés son traducciones del atlas.
+- **Números:** se mantiene el punto decimal en ambos idiomas (mismos valores; solo cambian los textos). Las notas de verificación por país están solo en español (el panel lo indica en inglés).
+
 ## Datos y verificación
 
 | Archivo | Contenido | Origen |

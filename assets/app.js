@@ -2,18 +2,18 @@
 (function () {
   'use strict';
   var Q = new URLSearchParams(location.search);
-  var KEV_DIRECT = { url: 'https://www.cisa.gov/sites/default/files/feeds/known_exploited_vulnerabilities.json', label: 'CISA (directo)', live: true };
+  var KEV_DIRECT = { url: 'https://www.cisa.gov/sites/default/files/feeds/known_exploited_vulnerabilities.json', label: 'CISA (directo)', label_en: 'CISA (direct)', live: true };
   var FEEDS = {
     // cisa.gov no envía CORS (probado 2026-12-09): solo se intenta con ?kev=directo para no generar errores de consola.
     kev: (Q.get('kev') === 'directo' ? [KEV_DIRECT] : []).concat([
-      { url: 'https://cdn.jsdelivr.net/gh/cisagov/kev-data@main/known_exploited_vulnerabilities.json', label: 'CISA kev-data vía jsDelivr (caché ≤12 h)', live: true },
-      { url: 'data/kev.json', label: 'instantánea del repositorio', live: false }]),
+      { url: 'https://cdn.jsdelivr.net/gh/cisagov/kev-data@main/known_exploited_vulnerabilities.json', label: 'CISA kev-data vía jsDelivr (caché ≤12 h)', label_en: 'CISA kev-data via jsDelivr (cache ≤12 h)', live: true },
+      { url: 'data/kev.json', label: 'instantánea del repositorio', label_en: 'repository snapshot', live: false }]),
     cfSummary: [
       { url: 'https://www.cloudflarestatus.com/api/v2/summary.json', label: 'cloudflarestatus.com', live: true },
-      { url: 'data/cloudflare-summary.json', label: 'instantánea del repositorio', live: false }],
+      { url: 'data/cloudflare-summary.json', label: 'instantánea del repositorio', label_en: 'repository snapshot', live: false }],
     cfIncidents: [
       { url: 'https://www.cloudflarestatus.com/api/v2/incidents.json', label: 'cloudflarestatus.com', live: true },
-      { url: 'data/cloudflare-incidents.json', label: 'instantánea del repositorio', live: false }]
+      { url: 'data/cloudflare-incidents.json', label: 'instantánea del repositorio', label_en: 'repository snapshot', live: false }]
   };
   var SA = ['ARG', 'BOL', 'BRA', 'CHL', 'COL', 'ECU', 'GUY', 'PRY', 'PER', 'SUR', 'URY', 'VEN'];
   var W = { ncsi: 0.55, gci: 0.40 };
@@ -23,24 +23,38 @@
   var DIV = ['#5f8fb0', '#3b5566', '#2a2f2a', '#8a6a33', '#e2b15a'];
   var PRESS = ['#3b5566', '#5d6b4a', '#b9822f', '#d1603d', '#f0a07a'];
   var LAYERS = {
-    kcrci: { name: 'KCRCI', min: 0, max: 100, pal: SEQ, note: 'Índice compuesto NCSI + GCI − penalizaciones' },
-    rob: { name: 'Robustecimiento', min: 0, max: 100, pal: SEQ }, ada: { name: 'Adaptabilidad', min: 0, max: 100, pal: SEQ },
-    con: { name: 'Conservación', min: 0, max: 100, pal: SEQ }, ant: { name: 'Antifragilidad', min: 0, max: 100, pal: SEQ },
-    carbono: { name: 'Carbono (lo humano)', min: 0, max: 100, pal: SEQ }, silicio: { name: 'Silicio (lo tecnológico)', min: 0, max: 100, pal: SEQ },
-    balance: { name: 'Balance carbono − silicio', min: -50, max: 50, pal: DIV, lo: '← más silicio', hi: 'más carbono →' },
-    criticalidad: { name: 'Equilibrio adaptación − robustez', min: -50, max: 50, pal: DIV, lo: '← más robustez', hi: 'más adaptación →' },
-    eci: { name: 'ECI · complejidad económica (Harvard)', min: -2.5, max: 2.5, pal: SEQ, dec: 2, lo: '← menos complejidad', hi: 'más complejidad →', econ: true },
-    exposicion: { name: 'Exposición sectorial a amenazas (0–100)', min: 0, max: 100, pal: PRESS, lo: '← rubros menos atacados', hi: 'más atacados →', econ: true }
+    kcrci: { name: 'KCRCI', min: 0, max: 100, pal: SEQ },
+    rob: { name: 'Robustecimiento', en: { name: 'Robustening' }, min: 0, max: 100, pal: SEQ }, ada: { name: 'Adaptabilidad', en: { name: 'Adaptability' }, min: 0, max: 100, pal: SEQ },
+    con: { name: 'Conservación', en: { name: 'Conservation' }, min: 0, max: 100, pal: SEQ }, ant: { name: 'Antifragilidad', en: { name: 'Antifragility' }, min: 0, max: 100, pal: SEQ },
+    carbono: { name: 'Carbono (lo humano)', en: { name: 'Carbon (the human)' }, min: 0, max: 100, pal: SEQ }, silicio: { name: 'Silicio (lo tecnológico)', en: { name: 'Silicon (the technological)' }, min: 0, max: 100, pal: SEQ },
+    balance: { name: 'Balance carbono − silicio', en: { name: 'Carbon − silicon balance', lo: '← more silicon', hi: 'more carbon →' }, min: -50, max: 50, pal: DIV, lo: '← más silicio', hi: 'más carbono →' },
+    criticalidad: { name: 'Equilibrio adaptación − robustez', en: { name: 'Adaptation − robustness balance', lo: '← more robustness', hi: 'more adaptation →' }, min: -50, max: 50, pal: DIV, lo: '← más robustez', hi: 'más adaptación →' },
+    eci: { name: 'ECI · complejidad económica (Harvard)', en: { name: 'ECI · economic complexity (Harvard)', lo: '← less complexity', hi: 'more complexity →' }, min: -2.5, max: 2.5, pal: SEQ, dec: 2, lo: '← menos complejidad', hi: 'más complejidad →', econ: true },
+    exposicion: { name: 'Exposición sectorial a amenazas (0–100)', en: { name: 'Sector threat exposure (0–100)', lo: '← less attacked sectors', hi: 'more attacked →' }, min: 0, max: 100, pal: PRESS, lo: '← rubros menos atacados', hi: 'más atacados →', econ: true }
   };
   var state = { rows: {}, sel: null, globe: null, scope: 'sa', layer: 'kcrci', sortK: 'kcrci', sortDir: -1 };
+  /* Idioma: ?lang=en|es (prioridad, no se guarda) → localStorage 'k3-lang' → inglés por defecto. */
+  var LANG_KEY = 'k3-lang';
+  state.lang = (function () {
+    var q = (Q.get('lang') || '').toLowerCase(); if (q === 'en' || q === 'es') return q;
+    try { var v = localStorage.getItem(LANG_KEY); if (v === 'en' || v === 'es') return v; } catch (e) { /* almacenamiento bloqueado */ }
+    return 'en';
+  })();
   var $ = function (id) { return document.getElementById(id); };
   var isNum = function (v) { return typeof v === 'number' && !isNaN(v); };
-  var fmt = function (v, d) { return isNum(v) ? v.toFixed(d === undefined ? 1 : d) : '<span class="nodata">sin dato</span>'; };
+  var fmt = function (v, d) { return isNum(v) ? v.toFixed(d === undefined ? 1 : d) : '<span class="nodata">' + (state.lang === 'en' ? 'no data' : 'sin dato') + '</span>'; };
   var esc = function (s) { return String(s === null || s === undefined ? '' : s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); };
+  var L2 = function (es, en) { return state.lang === 'en' ? en : es; };
+  var LN = function (L, k) { return state.lang === 'en' && L.en && L.en[k] || L[k]; };
+  var dname = function (d) { return state.lang === 'en' ? d.name_en || d.name : d.name; };
+  var gname = function (f) { return state.lang === 'en' ? f.properties.name : f.properties.name_es; };
+  var flabel = function (src) { return state.lang === 'en' && src.label_en || src.label; };
+  var pname = function (p) { return state.lang === 'en' ? p.name_en || p.name_es : p.name_es; };
+  var sname = function (k) { var x = state.econ.sectors[k]; return state.lang === 'en' ? x.name_en + (k === '2' ? ' (excl. HS 71)' : '') : x.name_es; };
   var when = function (iso) {
     if (!iso) return '—';
     var d = new Date(iso); if (isNaN(d)) return esc(iso);
-    return d.toLocaleString('es-CL', { timeZone: 'America/Santiago', dateStyle: 'medium', timeStyle: 'short' }) + ' (hora de Chile)';
+    return d.toLocaleString(state.lang === 'en' ? 'en-GB' : 'es-CL', { timeZone: 'America/Santiago', dateStyle: 'medium', timeStyle: 'short' }) + (state.lang === 'en' ? ' (Chile time)' : ' (hora de Chile)');
   };
   var mean = function (a) { a = a.filter(isNum); return a.length ? a.reduce(function (x, y) { return x + y; }, 0) / a.length : null; };
 
@@ -55,7 +69,7 @@
     return list.reduce(function (p, src) {
       return p.catch(function () {
         return fetchJSON(src.url).then(function (data) { return { data: data, src: src, errors: errors }; })
-          .catch(function (e) { errors.push(src.label + ': ' + (e.name === 'TypeError' ? 'bloqueado (CORS/red)' : e.name === 'AbortError' ? 'tiempo agotado' : e.message)); throw e; });
+          .catch(function (e) { errors.push(flabel(src) + ': ' + (e.name === 'TypeError' ? L2('bloqueado (CORS/red)', 'blocked (CORS/network)') : e.name === 'AbortError' ? L2('tiempo agotado', 'timed out') : e.message)); throw e; });
       });
     }, Promise.reject(new Error('inicio'))).catch(function () { return { data: null, src: null, errors: errors }; });
   }
@@ -128,7 +142,7 @@
       var pops = (cs && cs.byC[id]) || [];
       var local = Math.min(3, pops.reduce(function (a, p) { return a + (POP[p.status] || 0); }, 0));
       var pcf = cs ? cs.global + local : 0, pkev = ks ? ks.pen : 0;
-      var r = { id: id, name: c.name, c: c, base: base, partial: partial, pops: pops, pcfLocal: local,
+      var r = { id: id, name: state.lang === 'en' ? c.name_en || c.name : c.name, c: c, base: base, partial: partial, pops: pops, pcfLocal: local,
         pcf: base === null ? null : pcf, pkev: base === null ? null : pkev, kcrci: base === null ? null : Math.max(0, base - pcf - pkev),
         ncsi: c.ncsi, ncsi_rank: c.ncsi_rank, gci: c.gci, gci_tier: c.gci_tier, caps: {}, capPartial: {} };
       state.cap.capabilities.concat(state.cap.lenses).forEach(function (d) {
@@ -187,61 +201,61 @@
     if (row.length) place(row);
     return out;
   }
-  function tercile(list, v, hiGood) {
+  function tercile(list, v) {
     var a = list.filter(isNum).sort(function (x, y) { return x - y; }); if (!a.length || !isNum(v)) return null;
     var lo = a[Math.floor(a.length / 3)], hi = a[Math.floor(2 * a.length / 3)];
     return v >= hi ? 'alta' : v >= lo ? 'media' : 'baja';
   }
   function econReading(id, e, ex) {
-    var S = state.econ.sectors, parts = [], nR = state.econNRanked;
+    var parts = [], nR = state.econNRanked, TL = { alta: L2('alta', 'high'), media: L2('media', 'medium'), baja: L2('baja', 'low') };
     if (isNum(e.eci) && e.eci_rank) {
       var t = e.eci_rank <= nR / 3 ? 'alta' : e.eci_rank <= 2 * nR / 3 ? 'media' : 'baja';
-      parts.push('Complejidad económica <strong>' + t + '</strong> (ECI ' + e.eci.toFixed(2) + ', puesto ' + e.eci_rank + ' de ' + nR + '): ' +
-        (t === 'alta' ? 'canasta exportadora que sugiere una <strong>gran variedad de capacidades productivas</strong>, lectura afín al <em>carbono</em> (saber hacer acumulado en personas y redes).'
-          : t === 'media' ? 'variedad intermedia de capacidades productivas (<em>carbono</em>).'
-            : 'canasta poco diversificada: <strong>menos capacidades productivas</strong> acumuladas (<em>carbono</em> por desarrollar).'));
-    } else parts.push('Sin ECI oficial: el país no está en el ranking de complejidad de Harvard; la lectura de capacidades productivas no aplica.');
+      parts.push(L2('Complejidad económica ', 'Economic complexity ') + '<strong>' + TL[t] + '</strong> (ECI ' + e.eci.toFixed(2) + L2(', puesto ', ', rank ') + e.eci_rank + L2(' de ', ' of ') + nR + '): ' +
+        (t === 'alta' ? L2('canasta exportadora que sugiere una <strong>gran variedad de capacidades productivas</strong>, lectura afín al <em>carbono</em> (saber hacer acumulado en personas y redes).', 'an export basket suggesting a <strong>wide variety of productive capabilities</strong>, a reading akin to <em>carbon</em> (know-how accumulated in people and networks).')
+          : t === 'media' ? L2('variedad intermedia de capacidades productivas (<em>carbono</em>).', 'intermediate variety of productive capabilities (<em>carbon</em>).')
+            : L2('canasta poco diversificada: <strong>menos capacidades productivas</strong> acumuladas (<em>carbono</em> por desarrollar).', 'a poorly diversified basket: <strong>fewer accumulated productive capabilities</strong> (<em>carbon</em> still to develop).')));
+    } else parts.push(L2('Sin ECI oficial: el país no está en el ranking de complejidad de Harvard; la lectura de capacidades productivas no aplica.', 'No official ECI: the country is not in Harvard\'s complexity ranking; the productive-capabilities reading does not apply.'));
     var t1 = e.top[0];
-    if (t1 && t1.share >= 0.3) parts.push('Alta concentración: ' + esc(t1.name_es) + ' representa el ' + (t1.share * 100).toFixed(0) + ' % de lo exportado.');
+    if (t1 && t1.share >= 0.3) parts.push(L2('Alta concentración: ', 'High concentration: ') + esc(pname(t1)) + L2(' representa el ', ' accounts for ') + (t1.share * 100).toFixed(0) + L2(' % de lo exportado.', '% of exports.'));
     if (ex) {
       var all = Object.keys(state.rows).map(function (k) { var r = state.rows[k]; return r.expCov >= 0.75 ? r.exposicion : null; });
       var te = tercile(all, ex.v * 100);
-      parts.push('Exposición sectorial <strong>' + (te || 's/d') + '</strong> frente al resto de países (' + (ex.v * 100).toFixed(0) + '/100)' +
-        (ex.best ? '; el mayor aporte viene de <em>' + esc(S[ex.best.k].name_es) + '</em> (' + (ex.best.share * 100).toFixed(0) + ' % de lo exportado, presión ' + ex.best.p.toFixed(2) + ')' : '') +
-        (te === 'alta' ? '. La dependencia de rubros muy atacados sugiere <strong>mayor exposición de <em>silicio</em></strong>.' : te === 'baja' ? '. Los rubros dominantes son relativamente menos atacados a nivel global (<em>silicio</em> menos expuesto, no inmune).' : '.') +
-        (ex.cov < 0.75 ? ' Cobertura baja (' + (ex.cov * 100).toFixed(0) + ' % de lo exportado tiene presión sectorial): leer con cautela.' : ''));
+      parts.push(L2('Exposición sectorial ', 'Sector exposure ') + '<strong>' + (te ? TL[te] : 'n/a') + '</strong>' + L2(' frente al resto de países (', ' relative to other countries (') + (ex.v * 100).toFixed(0) + '/100)' +
+        (ex.best ? L2('; el mayor aporte viene de <em>', '; the largest contribution comes from <em>') + esc(sname(ex.best.k)) + '</em> (' + (ex.best.share * 100).toFixed(0) + L2(' % de lo exportado, presión ', '% of exports, pressure ') + ex.best.p.toFixed(2) + ')' : '') +
+        (te === 'alta' ? L2('. La dependencia de rubros muy atacados sugiere <strong>mayor exposición de <em>silicio</em></strong>.', '. Dependence on heavily attacked sectors suggests <strong>greater <em>silicon</em> exposure</strong>.') : te === 'baja' ? L2('. Los rubros dominantes son relativamente menos atacados a nivel global (<em>silicio</em> menos expuesto, no inmune).', '. The dominant sectors are relatively less attacked globally (<em>silicon</em> less exposed, not immune).') : '.') +
+        (ex.cov < 0.75 ? L2(' Cobertura baja (', ' Low coverage (') + (ex.cov * 100).toFixed(0) + L2(' % de lo exportado tiene presión sectorial): leer con cautela.', '% of exports have a sector pressure): read with caution.') : ''));
     }
-    return '<p class="small econ-read">' + parts.join(' ') + '</p><p class="small muted">Lectura exploratoria generada solo a partir de los datos: exportaciones ≠ huella digital; la presión por rubro es global, no del país; correlación no implica causalidad.</p>';
+    return '<p class="small econ-read">' + parts.join(' ') + '</p><p class="small muted">' + L2('Lectura exploratoria generada solo a partir de los datos: exportaciones ≠ huella digital; la presión por rubro es global, no del país; correlación no implica causalidad.', 'Exploratory reading generated from the data only: exports ≠ digital footprint; sector pressure is global, not country-specific; correlation does not imply causation.') + '</p>';
   }
   function econHTML(id) {
-    if (!state.econ) return state.econErr ? '<p class="small muted">Capa económica no disponible: ' + esc(state.econErr) + '</p>' : '';
-    var e = econOf(id);
-    var head = '<details class="econ" id="econbox"' + (state.econOpen ? ' open' : '') + '><summary><span class="econ-t">Complejidad económica + amenazas por rubro</span>';
-    if (!e) return head + '<span class="small muted"> · sin dato</span></summary><p class="small muted">Harvard Growth Lab no publica comercio por producto para este territorio en ' + esc(state.econ.source.year) + ': sin dato.</p></details>';
-    var ex = exposure(e), S = state.econ.sectors;
-    head += '<span class="small muted"> · ECI ' + (isNum(e.eci) ? e.eci.toFixed(2) + ' (#' + e.eci_rank + ')' : 's/d') + ' · exposición ' + (ex ? (ex.v * 100).toFixed(0) : 's/d') + '</span></summary>';
-    var h = head + '<dl class="econ-dl"><dt>ECI ' + esc(e.year) + ' (Harvard)</dt><dd>' + (isNum(e.eci) ? e.eci.toFixed(2) + ' · puesto ' + e.eci_rank + '/' + state.econNRanked : '<span class="nodata">fuera del ranking oficial</span>') + '</dd>' +
-      '<dt>Exportaciones ' + esc(e.year) + '</dt><dd>US$ ' + (e.exports_usd / 1e9).toFixed(e.exports_usd < 1e10 ? 2 : 1) + ' mil millones' + (e.services_reported === false ? ' <span class="small muted">(sin servicios informados)</span>' : '') + '</dd>' +
-      '<dt>Top ' + e.top.length + ' productos</dt><dd>' + (e.top_share * 100).toFixed(0) + ' % de lo exportado</dd>' +
-      '<dt>Exposición sectorial</dt><dd>' + (ex ? (ex.v * 100).toFixed(1) + '/100 <span class="small muted">(cobertura ' + (ex.cov * 100).toFixed(0) + ' %)</span>' : '<span class="nodata">sin dato</span>') + '</dd></dl>';
+    if (!state.econ) return state.econErr ? '<p class="small muted">' + L2('Capa económica no disponible: ', 'Economic layer unavailable: ') + esc(state.econErr) + '</p>' : '';
+    var e = econOf(id), nd = L2('sin dato', 'no data'), na = L2('s/d', 'n/a');
+    var head = '<details class="econ" id="econbox"' + (state.econOpen ? ' open' : '') + '><summary><span class="econ-t">' + L2('Complejidad económica + amenazas por rubro', 'Economic complexity + threats by sector') + '</span>';
+    if (!e) return head + '<span class="small muted"> · ' + nd + '</span></summary><p class="small muted">' + L2('Harvard Growth Lab no publica comercio por producto para este territorio en ', 'Harvard Growth Lab does not publish trade by product for this territory in ') + esc(state.econ.source.year) + ': ' + nd + '.</p></details>';
+    var ex = exposure(e);
+    head += '<span class="small muted"> · ECI ' + (isNum(e.eci) ? e.eci.toFixed(2) + ' (#' + e.eci_rank + ')' : na) + L2(' · exposición ', ' · exposure ') + (ex ? (ex.v * 100).toFixed(0) : na) + '</span></summary>';
+    var h = head + '<dl class="econ-dl"><dt>ECI ' + esc(e.year) + ' (Harvard)</dt><dd>' + (isNum(e.eci) ? e.eci.toFixed(2) + L2(' · puesto ', ' · rank ') + e.eci_rank + '/' + state.econNRanked : '<span class="nodata">' + L2('fuera del ranking oficial', 'outside the official ranking') + '</span>') + '</dd>' +
+      '<dt>' + L2('Exportaciones ', 'Exports ') + esc(e.year) + '</dt><dd>US$ ' + (e.exports_usd / 1e9).toFixed(e.exports_usd < 1e10 ? 2 : 1) + L2(' mil millones', ' billion') + (e.services_reported === false ? ' <span class="small muted">(' + L2('sin servicios informados', 'no services reported') + ')</span>' : '') + '</dd>' +
+      '<dt>Top ' + e.top.length + L2(' productos', ' products') + '</dt><dd>' + (e.top_share * 100).toFixed(0) + L2(' % de lo exportado', '% of exports') + '</dd>' +
+      '<dt>' + L2('Exposición sectorial', 'Sector exposure') + '</dt><dd>' + (ex ? (ex.v * 100).toFixed(1) + '/100 <span class="small muted">(' + L2('cobertura ', 'coverage ') + (ex.cov * 100).toFixed(0) + ' %)</span>' : '<span class="nodata">' + nd + '</span>') + '</dd></dl>';
     var items = e.top.map(function (p) { return { v: p.share, p: p }; }), rest = 1 - e.top_share;
     if (rest > 0.005) items.push({ v: rest, rest: true });
     var cells = squarify(items, 100, 62).map(function (c) {
       var p = c.it.p, pr = p ? pressOf(p.sector) : null, bg = c.it.rest ? 'rgba(58,63,57,0.6)' : pressColor(pr), big = c.w * c.h > 120 && c.w > 14;
-      var label = c.it.rest ? 'Resto' : p.name_es, tt = c.it.rest ? 'Resto de la canasta: ' + (rest * 100).toFixed(1) + ' %' :
-        p.name_es + (p.name_es_full ? ' — ' + p.name_es_full : '') + ' (HS ' + p.code + ') · ' + S[p.sector].name_es + ' · ' + (p.share * 100).toFixed(1) + ' % · PCI ' + (isNum(p.pci) ? p.pci.toFixed(2) : 's/d') + ' · presión ' + (pr === null ? 'sin dato' : pr.toFixed(2));
+      var label = c.it.rest ? L2('Resto', 'Rest') : pname(p), tt = c.it.rest ? L2('Resto de la canasta: ', 'Rest of the basket: ') + (rest * 100).toFixed(1) + ' %' :
+        pname(p) + (state.lang === 'es' && p.name_es_full ? ' — ' + p.name_es_full : '') + ' (HS ' + p.code + ') · ' + sname(p.sector) + ' · ' + (p.share * 100).toFixed(1) + ' % · PCI ' + (isNum(p.pci) ? p.pci.toFixed(2) : na) + L2(' · presión ', ' · pressure ') + (pr === null ? nd : pr.toFixed(2));
       return '<div class="tm-c" data-x="' + c.x.toFixed(2) + '" data-y="' + (c.y / 0.62).toFixed(2) + '" data-w="' + c.w.toFixed(2) + '" data-h="' + (c.h / 0.62).toFixed(2) + '" data-bg="' + bg + '" title="' + esc(tt) + '">' +
         (big ? '<span>' + esc(label) + '<br>' + ((c.it.v) * 100).toFixed(1) + ' %</span>' : '') + '</div>';
     }).join('');
-    h += '<div class="treemap" role="img" aria-label="Mapa de árbol de los principales productos exportados por ' + esc(state.rows[id] ? state.rows[id].name : id) + ', coloreados por presión de amenazas del rubro; el detalle está en la tabla siguiente">' + cells + '</div>';
-    h += '<div class="press-legend small"><span>presión del rubro:</span><span>0</span><span class="press-bar" id="press-bar"></span><span>1</span><span class="sw sw-none"></span><span>sin dato</span></div>';
-    h += '<div class="scroll"><table class="econ-t"><caption class="sr">Principales productos exportados</caption><thead><tr><th scope="col">Producto (HS92)</th><th scope="col">Peso</th><th scope="col">PCI</th><th scope="col">Presión</th></tr></thead><tbody>' +
+    h += '<div class="treemap" role="img" aria-label="' + esc(L2('Mapa de árbol de los principales productos exportados por ', 'Treemap of the main products exported by ') + (state.rows[id] ? state.rows[id].name : id) + L2(', coloreados por presión de amenazas del rubro; el detalle está en la tabla siguiente', ', coloured by sector threat pressure; details are in the following table')) + '">' + cells + '</div>';
+    h += '<div class="press-legend small"><span>' + L2('presión del rubro:', 'sector pressure:') + '</span><span>0</span><span class="press-bar" id="press-bar"></span><span>1</span><span class="sw sw-none"></span><span>' + nd + '</span></div>';
+    h += '<div class="scroll"><table class="econ-t"><caption class="sr">' + L2('Principales productos exportados', 'Main exported products') + '</caption><thead><tr><th scope="col">' + L2('Producto (HS92)', 'Product (HS92)') + '</th><th scope="col">' + L2('Peso', 'Share') + '</th><th scope="col">PCI</th><th scope="col">' + L2('Presión', 'Pressure') + '</th></tr></thead><tbody>' +
       e.top.map(function (p) {
         var pr = pressOf(p.sector);
-        return '<tr><th scope="row" title="' + esc(p.name_es_full || p.name_es) + '"><span class="dot" data-bg="' + pressColor(pr) + '"></span>' + esc(p.name_es) + '<br><span class="small muted">' + esc(p.code) + ' · ' + esc(S[p.sector].name_es) + '</span></th><td>' + (p.share * 100).toFixed(1) + ' %</td><td>' + (isNum(p.pci) ? p.pci.toFixed(2) : '<span class="nodata">s/d</span>') + '</td><td>' + (pr === null ? '<span class="nodata">sin dato</span>' : pr.toFixed(2)) + '</td></tr>';
+        return '<tr><th scope="row" title="' + esc(state.lang === 'es' ? (p.name_es_full || p.name_es) : (p.name_en || p.name_es)) + '"><span class="dot" data-bg="' + pressColor(pr) + '"></span>' + esc(pname(p)) + '<br><span class="small muted">' + esc(p.code) + ' · ' + esc(sname(p.sector)) + '</span></th><td>' + (p.share * 100).toFixed(1) + ' %</td><td>' + (isNum(p.pci) ? p.pci.toFixed(2) : '<span class="nodata">' + na + '</span>') + '</td><td>' + (pr === null ? '<span class="nodata">' + nd + '</span>' : pr.toFixed(2)) + '</td></tr>';
       }).join('') + '</tbody></table></div>';
     h += econReading(id, e, ex);
-    h += '<p class="small muted">Fuente: <a href="https://atlas.hks.harvard.edu/">Harvard Growth Lab, Atlas of Economic Complexity</a> (HS92 4 dígitos + servicios, ' + esc(e.year) + '). Presión por rubro: IBM X-Force 2026, Verizon DBIR 2026, ransomware.live 2025 (ver <a href="#met-econ">metodología</a>).</p></details>';
+    h += '<p class="small muted">' + L2('Fuente: ', 'Source: ') + '<a href="https://atlas.hks.harvard.edu/">Harvard Growth Lab, Atlas of Economic Complexity</a> (' + L2('HS92 4 dígitos + servicios, ', 'HS92 4-digit + services, ') + esc(e.year) + L2('). Presión por rubro: ', '). Sector pressure: ') + 'IBM X-Force 2026, Verizon DBIR 2026, ransomware.live 2025 (' + L2('ver <a href="#met-econ">metodología</a>', 'see <a href="#met-econ">methodology</a>') + ').</p></details>';
     return h;
   }
   function paintEcon() {
@@ -256,95 +270,98 @@
     box.addEventListener('toggle', function () { state.econOpen = box.open; });
   }
   function renderPressTable() {
-    var P = state.press, S = state.econ && state.econ.sectors; if (!P || !S || !$('presstable')) return;
+    var P = state.press, S = state.econ && state.econ.sectors, en = state.lang === 'en'; if (!P || !S || !$('presstable')) return;
     var src = Object.keys(P.sources);
-    document.querySelector('#presstable thead tr').innerHTML = '<th scope="col">Rubro (Harvard)</th>' + src.map(function (k) { return '<th scope="col">' + esc(P.sources[k].name.split(' — ')[0].replace('Threat Intelligence Index', 'X-Force').replace('Data Breach Investigations Report (DBIR)', 'DBIR')) + '</th>'; }).join('') + '<th scope="col">Presión</th><th scope="col">Cruce y criterio</th>';
+    document.querySelector('#presstable thead tr').innerHTML = '<th scope="col">' + L2('Rubro (Harvard)', 'Sector (Harvard)') + '</th>' + src.map(function (k) { return '<th scope="col">' + esc(P.sources[k].name.split(' — ')[0].replace('Threat Intelligence Index', 'X-Force').replace('Data Breach Investigations Report (DBIR)', 'DBIR')) + '</th>'; }).join('') + '<th scope="col">' + L2('Presión', 'Pressure') + '</th><th scope="col">' + L2('Cruce y criterio', 'Crosswalk and rationale') + '</th>';
     document.querySelector('#presstable tbody').innerHTML = Object.keys(P.sectors).map(function (k) {
       var s = P.sectors[k];
-      return '<tr><th scope="row">' + esc(S[k] ? S[k].name_es : k) + '</th>' + src.map(function (f) {
+      return '<tr><th scope="row">' + esc(S[k] ? sname(k) : k) + '</th>' + src.map(function (f) {
         var v = s.by_source[f]; return '<td>' + (v === null ? '<span class="nodata">—</span>' : v.toFixed(2) + '<br><span class="muted">' + esc((s.crosswalk[f] || []).join(' + ')) + '</span>') + '</td>';
-      }).join('') + '<td><strong>' + (s.pressure === null ? '<span class="nodata">sin dato</span>' : s.pressure.toFixed(2)) + '</strong></td><td>' + esc(s.rationale) + '</td></tr>';
+      }).join('') + '<td><strong>' + (s.pressure === null ? '<span class="nodata">' + L2('sin dato', 'no data') + '</span>' : s.pressure.toFixed(2)) + '</strong></td><td>' + esc(en ? s.rationale_en || s.rationale : s.rationale) + '</td></tr>';
     }).join('');
-    $('presssrc').innerHTML = src.map(function (k) { var s = P.sources[k]; return '<li><a href="' + esc(s.url) + '">' + esc(s.name) + '</a> · ' + esc(s.data_period) + ' · ' + esc(s.metric) + ' · alcance: ' + esc(s.scope) + '</li>'; }).join('') +
-      '<li>Contexto no usado en el cálculo: <a href="' + esc(P.context_not_used.url) + '">' + esc(P.context_not_used.name) + '</a>. ' + esc(P.context_not_used.why) + '</li>';
-    $('econsrc').innerHTML = 'Comercio y complejidad: ' + esc(state.econ.source.name) + ' · ' + esc(state.econ.source.classification) + ' · año ' + esc(state.econ.source.year) + ' (publicado ' + esc(String(state.econ.source.published).slice(0, 10)) + ', versión de datos ' + esc(state.econ.source.data_version) + ') · ' + Object.keys(state.econ.countries).length + ' países · generado ' + when(state.econ.generated) + '.';
+    $('presssrc').innerHTML = src.map(function (k) { var s = P.sources[k]; return '<li><a href="' + esc(s.url) + '">' + esc(s.name) + '</a> · ' + esc(en ? s.data_period_en || s.data_period : s.data_period) + ' · ' + esc(en ? s.metric_en || s.metric : s.metric) + L2(' · alcance: ', ' · scope: ') + esc(en ? s.scope_en || s.scope : s.scope) + '</li>'; }).join('') +
+      '<li>' + L2('Contexto no usado en el cálculo: ', 'Context not used in the calculation: ') + '<a href="' + esc(P.context_not_used.url) + '">' + esc(P.context_not_used.name) + '</a>. ' + esc(en ? P.context_not_used.why_en || P.context_not_used.why : P.context_not_used.why) + '</li>';
+    var so = state.econ.source;
+    $('econsrc').innerHTML = L2('Comercio y complejidad: ', 'Trade and complexity: ') + esc(so.name) + ' · ' + esc(L2(so.classification, 'HS 1992 (HS92), 4-digit, plus 5 service categories (unilateral)')) + L2(' · año ', ' · year ') + esc(so.year) + L2(' (publicado ', ' (published ') + esc(String(so.published).slice(0, 10)) + L2(', versión de datos ', ', data version ') + esc(so.data_version) + ') · ' + Object.keys(state.econ.countries).length + L2(' países · generado ', ' countries · generated ') + when(state.econ.generated) + '.';
   }
-
   /* ---------- UI ---------- */
   function badge(feed) {
-    if (!feed || !feed.src) return '<span class="badge err">sin datos</span>';
-    return feed.src.live ? '<span class="badge live">en línea · ' + esc(feed.src.label) + '</span>' : '<span class="badge snap">' + esc(feed.src.label) + '</span>';
+    if (!feed || !feed.src) return '<span class="badge err">' + L2('sin datos', 'no data') + '</span>';
+    return feed.src.live ? '<span class="badge live">' + L2('en línea · ', 'live · ') + esc(flabel(feed.src)) + '</span>' : '<span class="badge snap">' + esc(flabel(feed.src)) + '</span>';
   }
   function renderLegend() {
     var L = LAYERS[state.layer], stops = L.pal.map(function (c, i) { return c + ' ' + (i * 100 / (L.pal.length - 1)) + '%'; }).join(',');
     var ticks = [0, 0.25, 0.5, 0.75, 1].map(function (f) { var v = L.min + f * (L.max - L.min); return '<span>' + (v > 0 && L.min < 0 ? '+' : '') + (L.dec ? v.toFixed(1) : Math.round(v)) + '</span>'; }).join('');
-    $('legend').innerHTML = '<div class="legend-title">' + esc(L.name) + '</div><div class="legend-bar" id="legend-bar"></div><div class="legend-scale">' + ticks + '</div>' +
-      (L.lo ? '<div class="legend-scale small"><span>' + esc(L.lo) + '</span><span>' + esc(L.hi) + '</span></div>' : '') +
-      (L.econ ? (state.layer === 'exposicion' ? '<div class="legend-row"><span class="sw sw-partial"></span> cobertura &lt; 75 % de lo exportado (translúcido)</div>' : '') + '<div class="legend-row small">Harvard Growth Lab ' + (state.econ ? esc(state.econ.source.year) : '') + (state.layer === 'eci' ? ' · solo países del ranking oficial' : ' · presión global por rubro, exploratoria') + '</div>' :
-      '<div class="legend-row"><span class="sw sw-partial"></span> parcial: falta NCSI o GCI (tono translúcido)</div>') +
-      '<div class="legend-row"><span class="sw sw-none"></span> sin dato / no evaluado</div>' +
-      '<div class="legend-row"><span class="sw sw-dot"></span> Estado pequeño (punto)</div>' +
-      '<div class="legend-note">Altura ∝ valor de la capa</div>';
+    $('legend').innerHTML = '<div class="legend-title">' + esc(LN(L, 'name')) + '</div><div class="legend-bar" id="legend-bar"></div><div class="legend-scale">' + ticks + '</div>' +
+      (L.lo ? '<div class="legend-scale small"><span>' + esc(LN(L, 'lo')) + '</span><span>' + esc(LN(L, 'hi')) + '</span></div>' : '') +
+      (L.econ ? (state.layer === 'exposicion' ? '<div class="legend-row"><span class="sw sw-partial"></span> ' + L2('cobertura &lt; 75 % de lo exportado (translúcido)', 'coverage &lt; 75% of exports (translucent)') + '</div>' : '') +
+        '<div class="legend-row small">Harvard Growth Lab ' + (state.econ ? esc(state.econ.source.year) : '') + (state.layer === 'eci' ? L2(' · solo países del ranking oficial', ' · official ranking countries only') : L2(' · presión global por rubro, exploratoria', ' · global sector pressure, exploratory')) + '</div>' :
+      '<div class="legend-row"><span class="sw sw-partial"></span> ' + L2('parcial: falta NCSI o GCI (tono translúcido)', 'partial: NCSI or GCI missing (translucent)') + '</div>') +
+      '<div class="legend-row"><span class="sw sw-none"></span> ' + L2('sin dato / no evaluado', 'no data / not assessed') + '</div>' +
+      '<div class="legend-row"><span class="sw sw-dot"></span> ' + L2('Estado pequeño (punto)', 'Small state (dot)') + '</div>' +
+      '<div class="legend-note">' + L2('Altura ∝ valor de la capa', 'Height ∝ layer value') + '</div>';
     $('legend-bar').style.background = 'linear-gradient(90deg,' + stops + ')';
   }
   function renderSignals() {
     var ks = state.ks, cs = state.cs, h = '<div class="sig-h">CISA KEV ' + badge(state.kev) + '</div>';
     if (ks) {
-      h += '<div class="sig"><span class="k real">Añadidas últimos 30 días (señal)</span><span class="v real">' + ks.n30 + '</span>' +
-        '<span class="k real">…con uso conocido en ransomware (señal fuerte)</span><span class="v real">' + ks.r30 + '</span>' +
-        '<span class="k real">Añadidas últimos 7 días</span><span class="v real">' + ks.n7 + '</span>' +
-        '<span class="k noise">Total histórico del catálogo (ruido de fondo)</span><span class="v noise">' + ks.total + '</span>' +
-        '<span class="k">P_amenazas (global; resta a KCRCI y Robustecimiento)</span><span class="v">−' + ks.pen.toFixed(2) + '</span></div>';
-      if (ks.topV.length) h += '<div class="small muted">Proveedores más frecuentes (30 d): ' + esc(ks.topV.join(', ')) + '</div>';
+      h += '<div class="sig"><span class="k real">' + L2('Añadidas últimos 30 días (señal)', 'Added in the last 30 days (signal)') + '</span><span class="v real">' + ks.n30 + '</span>' +
+        '<span class="k real">' + L2('…con uso conocido en ransomware (señal fuerte)', '…with known ransomware use (strong signal)') + '</span><span class="v real">' + ks.r30 + '</span>' +
+        '<span class="k real">' + L2('Añadidas últimos 7 días', 'Added in the last 7 days') + '</span><span class="v real">' + ks.n7 + '</span>' +
+        '<span class="k noise">' + L2('Total histórico del catálogo (ruido de fondo)', 'Historical catalogue total (background noise)') + '</span><span class="v noise">' + ks.total + '</span>' +
+        '<span class="k">' + L2('P_amenazas (global; resta a KCRCI y Robustecimiento)', 'P_threats (global; subtracted from KCRCI and Robustening)') + '</span><span class="v">−' + ks.pen.toFixed(2) + '</span></div>';
+      if (ks.topV.length) h += '<div class="small muted">' + L2('Proveedores más frecuentes (30 d): ', 'Most frequent vendors (30 d): ') + esc(ks.topV.join(', ')) + '</div>';
       h += '<ul class="recent">' + ks.recent.map(function (v) {
         return '<li><a class="cve" href="https://nvd.nist.gov/vuln/detail/' + encodeURIComponent(v.cveID) + '">' + esc(v.cveID) + '</a> · ' + esc(v.dateAdded) + (v.knownRansomwareCampaignUse === 'Known' ? ' · <strong>ransomware</strong>' : '') + '<br>' + esc(v.vendorProject + ' ' + v.product) + '</li>';
-      }).join('') + '</ul><div class="small muted">Catálogo publicado: ' + when(ks.released) + '. Ventana calculada al ' + when(ks.ref.toISOString()) + '.</div>';
+      }).join('') + '</ul><div class="small muted">' + L2('Catálogo publicado: ', 'Catalogue released: ') + when(ks.released) + L2('. Ventana calculada al ', '. Window computed at ') + when(ks.ref.toISOString()) + '.</div>';
     }
-    h += '<div class="sig-h">Cloudflare (plataforma crítica) ' + badge(state.cfs) + '</div>';
+    h += '<div class="sig-h">' + L2('Cloudflare (plataforma crítica) ', 'Cloudflare (critical platform) ') + badge(state.cfs) + '</div>';
     if (cs) {
-      h += '<div class="sig"><span class="k real">Incidentes sin resolver (señal)</span><span class="v real">' + cs.open.length + '</span>' +
-        '<span class="k real">PoPs con caída mayor / parcial / degradación</span><span class="v real">' + cs.counts.major_outage + ' / ' + cs.counts.partial_outage + ' / ' + cs.counts.degraded_performance + '</span>' +
-        '<span class="k noise">Incidentes resueltos últimos 7 días (contexto)</span><span class="v noise">' + cs.resolved7.length + '</span>' +
-        '<span class="k noise">Mantenimientos / PoPs en mantenimiento (ruido)</span><span class="v noise">' + cs.maint.length + ' / ' + cs.counts.under_maintenance + '</span>' +
-        '<span class="k">P_plataforma global (resta a KCRCI y Conservación)</span><span class="v">−' + cs.global.toFixed(2) + '</span></div>';
+      h += '<div class="sig"><span class="k real">' + L2('Incidentes sin resolver (señal)', 'Unresolved incidents (signal)') + '</span><span class="v real">' + cs.open.length + '</span>' +
+        '<span class="k real">' + L2('PoPs con caída mayor / parcial / degradación', 'PoPs with major / partial outage / degradation') + '</span><span class="v real">' + cs.counts.major_outage + ' / ' + cs.counts.partial_outage + ' / ' + cs.counts.degraded_performance + '</span>' +
+        '<span class="k noise">' + L2('Incidentes resueltos últimos 7 días (contexto)', 'Incidents resolved in the last 7 days (context)') + '</span><span class="v noise">' + cs.resolved7.length + '</span>' +
+        '<span class="k noise">' + L2('Mantenimientos / PoPs en mantenimiento (ruido)', 'Maintenances / PoPs under maintenance (noise)') + '</span><span class="v noise">' + cs.maint.length + ' / ' + cs.counts.under_maintenance + '</span>' +
+        '<span class="k">' + L2('P_plataforma global (resta a KCRCI y Conservación)', 'Global P_platform (subtracted from KCRCI and Conservation)') + '</span><span class="v">−' + cs.global.toFixed(2) + '</span></div>';
       if (cs.open.length) h += '<ul class="recent">' + cs.open.slice(0, 5).map(function (i) { return '<li>' + esc(i.name) + ' · <em>' + esc(i.impact) + '</em> · ' + esc(i.status) + '</li>'; }).join('') + '</ul>';
-      h += '<div class="small muted">Estado: ' + esc(cs.indicator ? cs.indicator.description : '—') + ' · actualizado ' + when(cs.updated) + '. “partial outage” en un PoP suele indicar tráfico re-enrutado (peso 0,5).</div>';
+      h += '<div class="small muted">' + L2('Estado: ', 'Status: ') + esc(cs.indicator ? cs.indicator.description : '—') + L2(' · actualizado ', ' · updated ') + when(cs.updated) + L2('. “partial outage” en un PoP suele indicar tráfico re-enrutado (peso 0,5).', '. A “partial outage” at a PoP usually means re-routed traffic (weight 0.5).') + '</div>';
     }
     $('signals').innerHTML = h;
   }
   function bar(label, v, partial, extra) {
     var w = isNum(v) ? Math.max(0, Math.min(100, v)) : 0;
-    return '<div class="cap"><div class="cap-l"><span>' + esc(label) + (partial ? ' <span class="small muted">(parcial)</span>' : '') + '</span><span>' + fmt(v) + '</span></div>' +
+    return '<div class="cap"><div class="cap-l"><span>' + esc(label) + (partial ? ' <span class="small muted">(' + L2('parcial', 'partial') + ')</span>' : '') + '</span><span>' + fmt(v) + '</span></div>' +
       '<div class="cap-b"><span data-w="' + w.toFixed(1) + '"' + (partial ? ' class="p"' : '') + '></span></div>' + (extra ? '<div class="small muted">' + extra + '</div>' : '') + '</div>';
   }
   function renderDetail(id) {
     var r = state.rows[id]; state.sel = id;
     if (!r) {
       var f = state.geo.features.filter(function (x) { return x.properties.id === id; })[0];
-      $('detail').innerHTML = '<h2>' + esc(f ? f.properties.name_es : id) + '</h2><p class="muted">Territorio no evaluado por NCSI ni por ITU GCI 2024: sin dato.</p>' + (econOf(id) ? econHTML(id) : ''); paintEcon(); return;
+      $('detail').innerHTML = '<h2>' + esc(f ? gname(f) : id) + '</h2><p class="muted">' + L2('Territorio no evaluado por NCSI ni por ITU GCI 2024: sin dato.', 'Territory not assessed by NCSI or ITU GCI 2024: no data.') + '</p>' + (econOf(id) ? econHTML(id) : ''); paintEcon(); return;
     }
     var c = r.c, p = c.gci_pillars;
-    var h = '<h2>' + esc(r.name) + (r.partial ? '<span class="badge snap">parcial</span>' : '') + '</h2>' +
+    var h = '<h2>' + esc(r.name) + (r.partial ? '<span class="badge snap">' + L2('parcial', 'partial') + '</span>' : '') + '</h2>' +
       '<div class="big">' + fmt(r.kcrci) + '</div><div class="small muted">KCRCI (0–100)</div><dl>' +
-      '<dt>Base (NCSI/GCI)</dt><dd>' + fmt(r.base) + '</dd>' +
+      '<dt>' + L2('Base (NCSI/GCI)', 'Base (NCSI/GCI)') + '</dt><dd>' + fmt(r.base) + '</dd>' +
       '<dt>NCSI</dt><dd>' + fmt(c.ncsi, 2) + (c.ncsi_rank ? ' · rank ' + c.ncsi_rank + '/' + state.ncsiN : '') + '</dd>' +
       '<dt>GCI 2024</dt><dd>' + fmt(c.gci, 2) + (c.gci_tier ? ' · ' + esc(c.gci_tier) : '') + '</dd>' +
-      (p ? '<dt>Pilares GCI (máx. 20)</dt><dd class="small">Leg ' + p.legal + ' · Téc ' + p.technical + ' · Org ' + p.organizational + ' · Cap ' + p.capacity + ' · Coop ' + p.cooperation + '</dd>' : '') +
-      '<dt>P_plataforma</dt><dd>' + (r.pcf === null ? '—' : '−' + r.pcf.toFixed(2)) + (r.pcfLocal ? ' <span class="small">(local −' + r.pcfLocal.toFixed(2) + ')</span>' : '') + '</dd>' +
-      '<dt>P_amenazas (global)</dt><dd>' + (r.pkev === null ? '—' : '−' + r.pkev.toFixed(2)) + '</dd>' +
-      '<dt>PoPs Cloudflare</dt><dd class="small">' + (r.pops.length ? r.pops.length + ' (' + r.pops.filter(function (x) { return x.status !== 'operational'; }).length + ' no operativos)' : '—') + '</dd></dl>';
+      (p ? '<dt>' + L2('Pilares GCI (máx. 20)', 'GCI pillars (max. 20)') + '</dt><dd class="small">' + L2('Leg ', 'Leg ') + p.legal + L2(' · Téc ', ' · Tech ') + p.technical + ' · Org ' + p.organizational + ' · Cap ' + p.capacity + ' · Coop ' + p.cooperation + '</dd>' : '') +
+      '<dt>' + L2('P_plataforma', 'P_platform') + '</dt><dd>' + (r.pcf === null ? '—' : '−' + r.pcf.toFixed(2)) + (r.pcfLocal ? ' <span class="small">(local −' + r.pcfLocal.toFixed(2) + ')</span>' : '') + '</dd>' +
+      '<dt>' + L2('P_amenazas (global)', 'P_threats (global)') + '</dt><dd>' + (r.pkev === null ? '—' : '−' + r.pkev.toFixed(2)) + '</dd>' +
+      '<dt>' + L2('PoPs Cloudflare', 'Cloudflare PoPs') + '</dt><dd class="small">' + (r.pops.length ? r.pops.length + ' (' + r.pops.filter(function (x) { return x.status !== 'operational'; }).length + L2(' no operativos)', ' not operational)') : '—') + '</dd></dl>';
     var bad = r.pops.filter(function (x) { return x.status !== 'operational'; });
     if (bad.length) h += '<ul class="recent">' + bad.map(function (x) { return '<li>' + esc(x.name) + ' · ' + esc(x.status) + '</li>'; }).join('') + '</ul>';
-    h += '<h3 class="caps-h">Perfil de capacidades Kolm3na</h3>';
+    h += '<h3 class="caps-h">' + L2('Perfil de capacidades Kolm3na', 'Kolm3na capacity profile') + '</h3>';
     state.cap.capabilities.forEach(function (d) {
-      var s = r.caps[d.id];
-      h += bar(d.name, r[d.id], r.capPartial[d.id], 'GCI ' + (s.g === null ? 'sin dato' : s.g.toFixed(0)) + ' · NCSI ' + (s.n === null ? 'sin dato' : s.n.toFixed(0)) + (d.penalty === 'kev' ? ' · −P_amenazas' : d.penalty === 'platform' ? ' · −P_plataforma' : ''));
+      var s = r.caps[d.id], nd = L2('sin dato', 'no data');
+      h += bar(dname(d), r[d.id], r.capPartial[d.id], 'GCI ' + (s.g === null ? nd : s.g.toFixed(0)) + ' · NCSI ' + (s.n === null ? nd : s.n.toFixed(0)) + (d.penalty === 'kev' ? L2(' · −P_amenazas', ' · −P_threats') : d.penalty === 'platform' ? L2(' · −P_plataforma', ' · −P_platform') : ''));
     });
-    h += '<h3 class="caps-h">Más Carbono, Menos Silicio</h3>' + bar('Carbono (lo humano)', r.carbono, r.capPartial.carbono) + bar('Silicio (lo tecnológico)', r.silicio, r.capPartial.silicio) +
-      '<p class="small">Balance carbono − silicio: <strong>' + (isNum(r.balance) ? (r.balance > 0 ? '+' : '') + r.balance.toFixed(1) : 'sin dato') + '</strong> · Equilibrio adaptación − robustez: <strong>' + (isNum(r.criticalidad) ? (r.criticalidad > 0 ? '+' : '') + r.criticalidad.toFixed(1) : 'sin dato') + '</strong></p>';
-    (c.notes || []).forEach(function (n) { h += '<p class="small muted">' + esc(n) + '</p>'; });
+    var lens = {}; state.cap.lenses.forEach(function (d) { lens[d.id] = d; });
+    h += '<h3 class="caps-h">' + L2('Más Carbono, Menos Silicio', 'More Carbon, Less Silicon') + '</h3>' + bar(dname(lens.carbono), r.carbono, r.capPartial.carbono) + bar(dname(lens.silicio), r.silicio, r.capPartial.silicio) +
+      '<p class="small">' + L2('Balance carbono − silicio: ', 'Carbon − silicon balance: ') + '<strong>' + (isNum(r.balance) ? (r.balance > 0 ? '+' : '') + r.balance.toFixed(1) : L2('sin dato', 'no data')) + '</strong>' + L2(' · Equilibrio adaptación − robustez: ', ' · Adaptation − robustness balance: ') + '<strong>' + (isNum(r.criticalidad) ? (r.criticalidad > 0 ? '+' : '') + r.criticalidad.toFixed(1) : L2('sin dato', 'no data')) + '</strong></p>';
+    if (state.lang === 'es') (c.notes || []).forEach(function (n) { h += '<p class="small muted">' + esc(n) + '</p>'; });
+    else if ((c.notes || []).length) h += '<p class="small muted">' + L2('', 'Data verification notes are available in Spanish (switch to ES).') + '</p>';
     h += econHTML(id);
-    h += '<p class="small muted">Fuentes: <a href="https://ncsi.ega.ee/ncsi-index/">NCSI</a>' + (c.ncsi_version ? ' (versión ' + esc(c.ncsi_version) + ')' : '') + ' · <a href="' + esc(state.rank.sources.gci.url) + '">ITU GCI 2024 (Data360)</a></p>';
+    h += '<p class="small muted">' + L2('Fuentes: ', 'Sources: ') + '<a href="https://ncsi.ega.ee/ncsi-index/">NCSI</a>' + (c.ncsi_version ? L2(' (versión ', ' (version ') + esc(c.ncsi_version) + ')' : '') + ' · <a href="' + esc(state.rank.sources.gci.url) + '">ITU GCI 2024 (Data360)</a></p>';
     $('detail').innerHTML = h;
     $('detail').querySelectorAll('.cap-b span').forEach(function (s) { s.style.width = s.getAttribute('data-w') + '%'; });
     paintEcon();
@@ -354,10 +371,10 @@
     var L = LAYERS[state.layer];
     var ids = Object.keys(state.rows).filter(function (id) { return isNum(val(state.rows[id])) && (state.scope === 'world' ? !isPartial(state.rows[id]) : SA.indexOf(id) >= 0); });
     ids.sort(function (a, b) { var A = state.rows[a], B = state.rows[b]; if (isPartial(A) !== isPartial(B)) return isPartial(A) ? 1 : -1; return val(B) - val(A); });
-    $('toplabel').textContent = 'Ordenado por: ' + L.name + (state.scope === 'world' ? ' (sin parciales)' : '');
+    $('toplabel').textContent = L2('Ordenado por: ', 'Sorted by: ') + LN(L, 'name') + (state.scope === 'world' ? L2(' (sin parciales)', ' (no partials)') : '');
     $('top').innerHTML = ids.slice(0, state.scope === 'sa' ? 12 : 15).map(function (id) {
       var r = state.rows[id], v = val(r);
-      return '<li><button type="button" class="linkbtn" data-id="' + id + '">' + esc(r.name) + (isPartial(r) ? ' <span class="small muted">(parcial)</span>' : '') + '<span class="val">' + (L.min < 0 && v > 0 ? '+' : '') + v.toFixed(L.dec || 1) + '</span></button></li>';
+      return '<li><button type="button" class="linkbtn" data-id="' + id + '">' + esc(r.name) + (isPartial(r) ? ' <span class="small muted">(' + L2('parcial', 'partial') + ')</span>' : '') + '<span class="val">' + (L.min < 0 && v > 0 ? '+' : '') + v.toFixed(L.dec || 1) + '</span></button></li>';
     }).join('');
   }
   function renderTable() {
@@ -371,40 +388,40 @@
     document.querySelectorAll('#table th').forEach(function (th) { th.setAttribute('aria-sort', th.getAttribute('data-k') === k ? (d > 0 ? 'ascending' : 'descending') : 'none'); });
     document.querySelector('#table tbody').innerHTML = ids.map(function (id) {
       var r = state.rows[id], cell = function (key) { return '<td>' + fmt(r[key]) + '</td>'; };
-      return '<tr tabindex="0" data-id="' + id + '"><th scope="row">' + esc(r.name) + (r.partial ? ' <span class="small muted">(parcial)</span>' : '') + '</th>' + cell('kcrci') + '<td>' + fmt(r.ncsi, 2) + '</td><td>' + (r.ncsi_rank || '<span class="nodata">sin dato</span>') + '</td><td>' + fmt(r.gci, 2) + '</td><td>' + (r.gci_tier || '<span class="nodata">sin dato</span>') + '</td>' +
+      return '<tr tabindex="0" data-id="' + id + '"><th scope="row">' + esc(r.name) + (r.partial ? ' <span class="small muted">(' + L2('parcial', 'partial') + ')</span>' : '') + '</th>' + cell('kcrci') + '<td>' + fmt(r.ncsi, 2) + '</td><td>' + (r.ncsi_rank || fmt(null)) + '</td><td>' + fmt(r.gci, 2) + '</td><td>' + (r.gci_tier || fmt(null)) + '</td>' +
         cell('rob') + cell('ada') + cell('con') + cell('ant') + cell('carbono') + cell('silicio') + '<td>' + (r.pcf === null ? '—' : r.pcf.toFixed(2)) + '</td><td>' + fmt(r.eci, 2) + '</td><td>' + fmt(r.exposicion) + (r.capPartial.exposicion ? '*' : '') + '</td></tr>';
     }).join('');
   }
   function renderSelect() {
-    var ids = Object.keys(state.rows).sort(function (a, b) { return state.rows[a].name.localeCompare(state.rows[b].name, 'es'); });
+    var ids = Object.keys(state.rows).sort(function (a, b) { return state.rows[a].name.localeCompare(state.rows[b].name, state.lang); });
     var opt = function (id) { return '<option value="' + id + '">' + esc(state.rows[id].name) + '</option>'; };
-    $('country').innerHTML = '<optgroup label="América del Sur">' + ids.filter(function (id) { return SA.indexOf(id) >= 0; }).map(opt).join('') + '</optgroup><optgroup label="Todos los países (' + ids.length + ')">' + ids.map(opt).join('') + '</optgroup>';
+    $('country').innerHTML = '<optgroup label="' + L2('América del Sur', 'South America') + '">' + ids.filter(function (id) { return SA.indexOf(id) >= 0; }).map(opt).join('') + '</optgroup><optgroup label="' + L2('Todos los países', 'All countries') + ' (' + ids.length + ')">' + ids.map(opt).join('') + '</optgroup>';
+    if (state.sel) $('country').value = state.sel;
   }
   function renderMapTable() {
-    var cap = state.cap, gl = cap.gci_labels, nl = cap.ncsi_labels;
+    var cap = state.cap, en = state.lang === 'en', gl = en ? cap.gci_labels_en : cap.gci_labels, nl = en ? cap.ncsi_labels_en : cap.ncsi_labels;
     var row = function (d) {
-      return '<tr><th scope="row">' + esc(d.name) + '<br><span class="small muted">' + esc(d.book_ref) + '</span></th><td class="small"><q>' + esc(d.book_quote) + '</q><br><span class="muted">' + esc(d.rationale) + '</span></td><td class="small">' +
+      return '<tr><th scope="row">' + esc(dname(d)) + '<br><span class="small muted">' + esc(en ? d.book_ref_en : d.book_ref) + '</span></th><td class="small"><q>' + esc(en ? d.book_quote_en : d.book_quote) + '</q><br><span class="muted">' + esc(en ? d.rationale_en : d.rationale) + '</span></td><td class="small">' +
         d.gci.map(function (k) { return esc(k + ' ' + gl[k]); }).join('<br>') + '</td><td class="small">' + d.ncsi.map(function (k) { return esc(nl[k]); }).join('<br>') + '</td><td class="small">' +
-        (d.penalty === 'kev' ? 'P_amenazas' : d.penalty === 'platform' ? 'P_plataforma' : '—') + '</td></tr>';
+        (d.penalty === 'kev' ? L2('P_amenazas', 'P_threats') : d.penalty === 'platform' ? L2('P_plataforma', 'P_platform') : '—') + '</td></tr>';
     };
     document.querySelector('#maptable tbody').innerHTML = cap.capabilities.map(row).join('') + cap.lenses.map(row).join('');
-    $('unmapped').textContent = 'Sin asignar a ninguna capacidad: NCSI ' + cap.unmapped.ncsi.map(function (k) { return nl[k]; }).join(', ') + ' (se mantiene dentro del puntaje NCSI total del KCRCI).';
+    $('unmapped').textContent = L2('Sin asignar a ninguna capacidad: NCSI ', 'Not assigned to any capacity: NCSI ') + cap.unmapped.ncsi.map(function (k) { return nl[k]; }).join(', ') + L2(' (se mantiene dentro del puntaje NCSI total del KCRCI).', ' (it remains within the total NCSI score of the KCRCI).');
   }
   function stamps() {
-    var s = state.rank.sources, errs = [].concat(state.kev.errors, state.cfs.errors, state.cfi.errors);
-    $('stamps').innerHTML = 'NCSI recuperado: ' + when(s.ncsi.retrieved) + ' · fichas NCSI: ' + when(s.ncsi.detail_retrieved) + ' · GCI (Data360): ' + when(s.gci.retrieved) + ' · rankings.json: ' + when(state.rank.generated) +
-      ' · comercio Harvard: ' + (state.econ ? esc(state.econ.source.year) + ' (generado ' + when(state.econ.generated) + ')' : 'no cargado') + ' · presión por rubro: ' + (state.press ? when(state.press.generated) : 'no cargada') +
-      ' · KEV: ' + (state.kev.src ? esc(state.kev.src.label) : 'sin datos') + ' · Cloudflare: ' + (state.cfs.src ? esc(state.cfs.src.label) : 'sin datos') +
-      (errs.length ? '<br>Intentos fallidos: ' + esc(errs.join(' · ')) : '');
+    var s = state.rank.sources, errs = [].concat(state.kev.errors, state.cfs.errors, state.cfi.errors), nd = L2('sin datos', 'no data');
+    $('stamps').innerHTML = L2('NCSI recuperado: ', 'NCSI retrieved: ') + when(s.ncsi.retrieved) + L2(' · fichas NCSI: ', ' · NCSI profiles: ') + when(s.ncsi.detail_retrieved) + ' · GCI (Data360): ' + when(s.gci.retrieved) + ' · rankings.json: ' + when(state.rank.generated) +
+      L2(' · comercio Harvard: ', ' · Harvard trade: ') + (state.econ ? esc(state.econ.source.year) + L2(' (generado ', ' (generated ') + when(state.econ.generated) + ')' : L2('no cargado', 'not loaded')) + L2(' · presión por rubro: ', ' · sector pressure: ') + (state.press ? when(state.press.generated) : L2('no cargada', 'not loaded')) +
+      ' · KEV: ' + (state.kev.src ? esc(flabel(state.kev.src)) : nd) + ' · Cloudflare: ' + (state.cfs.src ? esc(flabel(state.cfs.src)) : nd) +
+      (errs.length ? '<br>' + L2('Intentos fallidos: ', 'Failed attempts: ') + esc(errs.join(' · ')) : '');
   }
-
   /* ---------- globo / mapa ---------- */
   function webglOK() { try { var c = document.createElement('canvas'); return !!(window.WebGLRenderingContext && (c.getContext('webgl2') || c.getContext('webgl'))); } catch (e) { return false; } }
   function capColor(f) { var r = state.rows[f.properties.id]; return r ? color(val(r), isPartial(r) ? 0.55 : 0.95) : color(null); }
   function alt(r) { var L = LAYERS[state.layer], v = val(r); return isNum(v) ? 0.006 + (v - L.min) / (L.max - L.min) * 0.07 : 0.004; }
   function tip(id, fallback) {
     var r = state.rows[id], v = val(r), L = LAYERS[state.layer];
-    return '<div class="gtip"><b>' + esc(r ? r.name : fallback) + '</b><br>' + esc(L.name) + ': ' + (isNum(v) ? (L.min < 0 && v > 0 ? '+' : '') + v.toFixed(L.dec || 1) : 'sin dato') + (isPartial(r) ? ' (parcial)' : '') + '</div>';
+    return '<div class="gtip"><b>' + esc(r ? r.name : fallback) + '</b><br>' + esc(LN(L, 'name')) + ': ' + (isNum(v) ? (L.min < 0 && v > 0 ? '+' : '') + v.toFixed(L.dec || 1) : L2('sin dato', 'no data')) + (isPartial(r) ? L2(' (parcial)', ' (partial)') : '') + '</div>';
   }
   function smallPoints() { return Object.keys(state.rows).filter(function (id) { return state.rows[id].c.point; }).map(function (id) { return { id: id, lat: state.rows[id].c.point.lat, lng: state.rows[id].c.point.lng }; }); }
   function initGlobe() {
@@ -414,7 +431,7 @@
       .polygonsData(state.geo.features)
       .polygonAltitude(function (f) { return alt(state.rows[f.properties.id]); })
       .polygonCapColor(capColor).polygonSideColor(function () { return 'rgba(226,177,90,0.15)'; }).polygonStrokeColor(function () { return '#10120f'; })
-      .polygonLabel(function (f) { return tip(f.properties.id, f.properties.name_es); })
+      .polygonLabel(function (f) { return tip(f.properties.id, gname(f)); })
       .onPolygonClick(function (f) { select(f.properties.id, false); })
       .polygonsTransitionDuration(300)
       .pointsData(smallPoints()).pointLat('lat').pointLng('lng').pointRadius(0.45)
@@ -442,12 +459,12 @@
     var ring = function (r) { return 'M' + r.map(function (c) { return P2(c[0], c[1]).join(','); }).join('L') + 'Z'; };
     var paths = state.geo.features.map(function (f) {
       var g = f.geometry, polys = g.type === 'Polygon' ? [g.coordinates] : g.coordinates;
-      return '<path data-id="' + f.properties.id + '" d="' + polys.map(function (p) { return p.map(ring).join(''); }).join('') + '"><title>' + esc((state.rows[f.properties.id] || {}).name || f.properties.name_es) + '</title></path>';
+      return '<path data-id="' + f.properties.id + '" d="' + polys.map(function (p) { return p.map(ring).join(''); }).join('') + '"><title>' + esc((state.rows[f.properties.id] || {}).name || gname(f)) + '</title></path>';
     }).join('');
     var dots = smallPoints().map(function (p) { var xy = P2(p.lng, p.lat); return '<circle data-id="' + p.id + '" cx="' + xy[0] + '" cy="' + xy[1] + '" r="2.6"><title>' + esc(state.rows[p.id].name) + '</title></circle>'; }).join('');
-    m.innerHTML = '<svg viewBox="0 0 1000 500" preserveAspectRatio="xMidYMid meet" role="img" aria-label="Mapa 2D">' + paths + dots + '</svg>';
+    m.innerHTML = '<svg viewBox="0 0 1000 500" preserveAspectRatio="xMidYMid meet" role="img" aria-label="' + L2('Mapa 2D', '2D map') + '">' + paths + dots + '</svg>';
     m.addEventListener('click', function (e) { var id = e.target.getAttribute && e.target.getAttribute('data-id'); if (id) select(id, false); });
-    $('loading').textContent = 'Vista 2D (' + reason + ').'; $('loading').hidden = false;
+    $('loading').textContent = L2('Vista 2D (', '2D view (') + reason + ').'; $('loading').hidden = false;
     $('btn-rotate').hidden = true;
     setTimeout(function () { $('loading').hidden = true; }, 4000);
   }
@@ -455,7 +472,7 @@
     if (state.globe) {
       state.globe.polygonCapColor(capColor).polygonAltitude(function (f) { return alt(state.rows[f.properties.id]) + (f.properties.id === state.sel ? 0.03 : 0); })
         .polygonStrokeColor(function (f) { return f.properties.id === state.sel ? '#f3f1ea' : '#10120f'; })
-        .pointsData(smallPoints()).polygonLabel(function (f) { return tip(f.properties.id, f.properties.name_es); });
+        .pointsData(smallPoints()).polygonLabel(function (f) { return tip(f.properties.id, gname(f)); });
     } else {
       $('map2d').querySelectorAll('[data-id]').forEach(function (p) { var id = p.getAttribute('data-id'), r = state.rows[id]; p.setAttribute('fill', r ? color(val(r), isPartial(r) ? 0.55 : 0.95) : color(null)); p.classList.toggle('sel', id === state.sel); if (id === state.sel && p.tagName === 'path') p.parentNode.appendChild(p); });
     }
@@ -494,6 +511,39 @@
     renderTop();
   }
 
+  /* ---------- idioma ---------- */
+  function applyStatic() {
+    var D = (window.K3_STR || {})[state.lang]; if (!D) return;
+    document.documentElement.lang = state.lang;
+    document.title = D['doc.title'];
+    var md = document.querySelector('meta[name="description"]'); if (md) md.setAttribute('content', D['doc.desc']);
+    document.querySelectorAll('[data-i18n]').forEach(function (el) { var k = el.getAttribute('data-i18n'); if (D[k] !== undefined) el.textContent = D[k]; });
+    document.querySelectorAll('[data-i18n-html]').forEach(function (el) { var k = el.getAttribute('data-i18n-html'); if (D[k] !== undefined) el.innerHTML = D[k]; });
+    document.querySelectorAll('[data-i18n-attr]').forEach(function (el) {
+      el.getAttribute('data-i18n-attr').split(';').forEach(function (pair) { var kv = pair.split(':'); if (D[kv[1]] !== undefined) el.setAttribute(kv[0], D[kv[1]]); });
+    });
+    document.querySelectorAll('[data-l]').forEach(function (el) { el.hidden = el.getAttribute('data-l') !== state.lang; });
+    var lm = $('lnk-model'); if (lm) lm.href = D['model.url'];
+    if (!state.cap) $('loading').textContent = D['loading']; // solo mientras cargan los datos base
+    $('lang-en').setAttribute('aria-pressed', String(state.lang === 'en')); $('lang-es').setAttribute('aria-pressed', String(state.lang === 'es'));
+  }
+  function setLang(l) {
+    if ((l !== 'en' && l !== 'es') || l === state.lang) return;
+    state.lang = l;
+    try { localStorage.setItem(LANG_KEY, l); } catch (e) { /* sin persistencia */ }
+    if (Q.get('lang') && history.replaceState) { Q.delete('lang'); history.replaceState(null, '', location.pathname + (Q.toString() ? '?' + Q : '') + location.hash); }
+    applyStatic();
+    if (!state.cap) return; // datos base aún cargando: se renderiza al llegar
+    compute(); renderSelect(); renderMapTable(); renderLegend(); renderSignals(); renderTop(); renderTable(); stamps(); renderDetail(state.sel);
+    if (state.press) renderPressTable();
+    var m = $('map2d'); if (!m.hidden) m.querySelectorAll('[data-id]').forEach(function (p) { var t = p.querySelector('title'), r = state.rows[p.getAttribute('data-id')]; if (t && r) t.textContent = r.name; });
+    var svg = m.querySelector('svg'); if (svg) svg.setAttribute('aria-label', L2('Mapa 2D', '2D map'));
+    paint();
+  }
+  applyStatic();
+  $('lang-en').addEventListener('click', function () { setLang('en'); });
+  $('lang-es').addEventListener('click', function () { setLang('es'); });
+
   /* ---------- arranque ---------- */
   function bind() {
     $('country').addEventListener('change', function (e) { select(e.target.value, true); });
@@ -524,11 +574,11 @@
       state.econOpen = Q.get('econ') === '1';
       compute(); if (!state.deep) state.sel = topCountry(); renderSelect(); renderMapTable(); renderLegend(); bind();
       try {
-        if (Q.get('modo') === '2d') init2D('forzada por parámetro');
-        else if (typeof window.Globe !== 'function') init2D('no se pudo cargar globe.gl');
-        else if (!webglOK()) init2D('WebGL no disponible');
+        if (Q.get('modo') === '2d') init2D(L2('forzada por parámetro', 'forced by parameter'));
+        else if (typeof window.Globe !== 'function') init2D(L2('no se pudo cargar globe.gl', 'globe.gl could not be loaded'));
+        else if (!webglOK()) init2D(L2('WebGL no disponible', 'WebGL not available'));
         else { initGlobe(); $('loading').hidden = true; }
-      } catch (e) { init2D('error del globo: ' + e.message); }
+      } catch (e) { init2D(L2('error del globo: ', 'globe error: ') + e.message); }
       renderAll(); setRegion(SA.indexOf(state.sel) >= 0 ? 'sa' : 'world', false); select(state.sel, true, true);
       Promise.all([fetchJSON('data/economic-complexity.json', 30000), fetchJSON('data/sector-threat-pressure.json')]).then(function (x) {
         state.econ = x[0]; state.press = x[1];
@@ -546,6 +596,6 @@
       state.userPicked = true;
       document.body.setAttribute('data-ready', '1');
     })
-    .catch(function (e) { $('loading').hidden = false; $('loading').textContent = 'Error al cargar datos base: ' + e.message; if (window.console) console.error(e); });
+    .catch(function (e) { $('loading').hidden = false; $('loading').textContent = L2('Error al cargar datos base: ', 'Error loading base data: ') + e.message; if (window.console) console.error(e); });
   window.__atlas = state; // para pruebas automatizadas
 })();
