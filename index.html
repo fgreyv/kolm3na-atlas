@@ -77,11 +77,11 @@
 
     <div class="card">
       <div class="tabs" role="tablist" aria-label="Ranking">
-        <button type="button" role="tab" class="tab active" aria-selected="true" data-scope="sa">Top América del Sur</button>
-        <button type="button" role="tab" class="tab" aria-selected="false" data-scope="world">Top mundial</button>
+        <button type="button" role="tab" class="tab active" aria-selected="true" aria-controls="toppanel" id="tab-sa" data-scope="sa">Top América del Sur</button>
+        <button type="button" role="tab" class="tab" aria-selected="false" aria-controls="toppanel" id="tab-world" data-scope="world">Top mundial</button>
       </div>
       <p class="small muted" id="toplabel"></p>
-      <ol id="top" class="top-list"></ol>
+      <div id="toppanel" role="tabpanel" aria-labelledby="tab-sa"><ol id="top" class="top-list"></ol></div>
     </div>
   </aside>
 </main>
@@ -155,7 +155,7 @@ Presión(rubro)      = promedio de p_f del cruce rubro → industria    (fuentes
 Exposición sectorial = 100 · Σ peso_rubro · Presión(rubro) / Σ peso_rubro con dato
 Cobertura           = Σ peso_rubro con dato   (&lt; 75 % → translúcido / «*»)
 Lectura: ECI por tercios del ranking oficial (alta/media/baja) · exposición por tercios entre países con cobertura ≥ 75 %</pre>
-  <div class="scroll"><table class="maptable" id="presstable"><caption class="sr">Presión de amenazas por rubro y cruce con industrias</caption><thead><tr></tr></thead><tbody></tbody></table></div>
+  <div class="scroll"><table class="maptable" id="presstable"><caption class="sr">Presión de amenazas por rubro y cruce con industrias</caption><thead><tr><th scope="col">Rubro (Harvard)</th><th scope="col">IBM X-Force 2026</th><th scope="col">Verizon DBIR 2026</th><th scope="col">ransomware.live 2025</th><th scope="col">Presión</th><th scope="col">Cruce y criterio</th></tr></thead><tbody></tbody></table></div>
   <ul class="small" id="presssrc"></ul>
   <p class="small muted" id="econsrc"></p>
   <p class="small notice"><strong>Limitaciones:</strong> exportaciones ≠ huella digital (un país puede exportar cobre y tener su riesgo cibernético en la banca local); las estadísticas sectoriales son <strong>globales</strong> y reflejan el sesgo de cada fuente (clientes de IBM, contribuyentes de Verizon, reclamos de grupos de ransomware), no la situación del país; muchos rubros de bienes caen en «manufactura» y comparten presión; el cruce Harvard → industria es aproximado; correlación no implica causalidad. Uso exploratorio, no para decisiones de inversión ni de riesgo país.</p>

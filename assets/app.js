@@ -484,7 +484,7 @@
     document.querySelectorAll('.tab').forEach(function (t) {
       t.addEventListener('click', function () {
         document.querySelectorAll('.tab').forEach(function (x) { x.classList.remove('active'); x.setAttribute('aria-selected', 'false'); });
-        t.classList.add('active'); t.setAttribute('aria-selected', 'true'); state.scope = t.getAttribute('data-scope'); renderTop();
+        t.classList.add('active'); t.setAttribute('aria-selected', 'true'); state.scope = t.getAttribute('data-scope'); $('toppanel').setAttribute('aria-labelledby', t.id); renderTop();
       });
     });
     $('btn-sa').addEventListener('click', function () { if (state.globe) state.globe.pointOfView({ lat: -22, lng: -62, altitude: 1.9 }, 900); });
