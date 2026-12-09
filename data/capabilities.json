@@ -1,0 +1,171 @@
+{
+ "version": 2,
+ "status": "Operacionalización propuesta por el Atlas Kolm3na. No es una afirmación del libro: el libro define las capacidades; la asignación de indicadores NCSI/GCI a cada una es una propuesta del atlas, revisable.",
+ "scoring": "Para cada capacidad: S_GCI = 100 × promedio de sus subindicadores GCI (0–1); S_NCSI = promedio del % de cumplimiento de sus indicadores NCSI. Capacidad = promedio de S_GCI y S_NCSI disponibles (si falta una fuente: parcial) − penalización asociada.",
+ "gci_labels": {
+  "LS1": "Derecho penal sustantivo sobre ciberdelito",
+  "LS2": "Regulación de ciberseguridad/ciberdelito (incl. infraestructura crítica)",
+  "TS1": "CERT/CSIRT nacional",
+  "TS2": "CERT/CSIRT sectoriales",
+  "TS3": "Marco nacional de estándares",
+  "OS1": "Estrategia nacional",
+  "OS2": "Agencia responsable",
+  "OS3": "Métricas de ciberseguridad",
+  "CDS1": "Campañas de concienciación",
+  "CDS2": "Formación de profesionales",
+  "CDS3": "Programas académicos",
+  "CDS4": "Programas de I+D",
+  "CDS5": "Industria nacional de ciberseguridad",
+  "CDS6": "Incentivos del gobierno",
+  "CS1": "Acuerdos bilaterales",
+  "CS2": "Participación en mecanismos internacionales",
+  "CS3": "Acuerdos multilaterales",
+  "CS4": "Alianzas público-privadas",
+  "CS5": "Cooperación interagencial"
+ },
+ "ncsi_labels": {
+  "policy": "1. Política de ciberseguridad",
+  "global_contribution": "2. Contribución global",
+  "education": "3. Educación y desarrollo profesional",
+  "research": "4. Investigación y desarrollo",
+  "cii": "5. Infraestructura crítica de información",
+  "digital_enablers": "6. Habilitadores digitales",
+  "threat_analysis": "7. Análisis de amenazas y concienciación",
+  "personal_data": "8. Protección de datos personales",
+  "incident_response": "9. Respuesta a incidentes",
+  "crisis_management": "10. Gestión de crisis",
+  "cybercrime": "11. Lucha contra el ciberdelito",
+  "military": "12. Ciberdefensa militar"
+ },
+ "capabilities": [
+  {
+   "id": "rob",
+   "name": "Robustecimiento",
+   "book_ref": "Cap. 4, «Capacidades ciber resilientes» › Robustecimiento",
+   "book_quote": "Capacidad de resistir perturbaciones externas sin colapsar, fortaleciendo las estructuras internas (tecnológicas, humanas) para soportar impactos iniciales",
+   "rationale": "El libro vincula la robustez con la formalización de estructuras (funciones, roles y políticas) y con defensas frente a amenazas conocidas. Se asignan marco legal, estrategia, agencia y estándares; la presión de vulnerabilidades conocidas y explotadas (KEV) resta.",
+   "gci": [
+    "LS1",
+    "LS2",
+    "TS3",
+    "OS1",
+    "OS2"
+   ],
+   "ncsi": [
+    "policy",
+    "digital_enablers",
+    "personal_data",
+    "cybercrime"
+   ],
+   "penalty": "kev"
+  },
+  {
+   "id": "ada",
+   "name": "Adaptabilidad",
+   "book_ref": "Cap. 4, «Capacidades ciber resilientes» › Adaptabilidad",
+   "book_quote": "Capacidad de ajustar dinámicamente las respuestas internas frente a cambios en el entorno, permitiendo flexibilidad y evolución",
+   "rationale": "El libro la funda en la retroalimentación (Gershenson) y en planes que se actualizan tras incidentes. Se asignan las capacidades de detección y respuesta (CSIRT nacional, análisis de amenazas, respuesta a incidentes) y la coordinación con otros actores.",
+   "gci": [
+    "TS1",
+    "CS2",
+    "CS4",
+    "CS5"
+   ],
+   "ncsi": [
+    "threat_analysis",
+    "incident_response"
+   ],
+   "penalty": null
+  },
+  {
+   "id": "con",
+   "name": "Conservación",
+   "book_ref": "Cap. 4, «Capacidades ciber resilientes» › Conservación",
+   "book_quote": "Capacidad de mantener funciones esenciales y estructuras críticas frente a perturbaciones, asegurando continuidad operativa",
+   "rationale": "El libro la relaciona con activos críticos y continuidad del negocio (ISO 22301, BIA, RTO) y la trata como la base del modelo. Se asignan infraestructura crítica y gestión de crisis (NCSI), CSIRT sectoriales y regulación de ciberseguridad (GCI; según el informe ITU, el pilar legal incluye regulaciones de infraestructura crítica). El estrés de plataformas críticas (Cloudflare) resta.",
+   "gci": [
+    "TS2",
+    "LS2"
+   ],
+   "ncsi": [
+    "cii",
+    "crisis_management"
+   ],
+   "penalty": "platform"
+  },
+  {
+   "id": "ant",
+   "name": "Antifragilidad",
+   "book_ref": "Cap. 4, «Capacidades ciber resilientes» › Antifragilidad",
+   "book_quote": "aquella capacidad de mejorar y fortalecerse ante el estrés, la incertidumbre y los cisnes negros",
+   "rationale": "El libro la describe como aprender de cada incidente para mejorar (p. ej., un phishing detectado entrena a las personas) y menciona factores que miden aprendizaje y crecimiento. Se asignan educación, formación, I+D, concienciación, industria, incentivos, métricas y cooperación entre países.",
+   "gci": [
+    "CDS1",
+    "CDS2",
+    "CDS3",
+    "CDS4",
+    "CDS5",
+    "CDS6",
+    "OS3",
+    "CS1",
+    "CS3"
+   ],
+   "ncsi": [
+    "education",
+    "research",
+    "global_contribution"
+   ],
+   "penalty": null
+  }
+ ],
+ "lenses": [
+  {
+   "id": "carbono",
+   "name": "Carbono (lo humano)",
+   "book_ref": "Preliminares, «Sobre este libro»; Conclusiones",
+   "book_quote": "El carbono hace mención a lo humano, a lo vivo, a lo sintiente, a lo reflexivo",
+   "rationale": "Personas, cultura, formación, investigación y cooperación: pilares GCI de desarrollo de capacidades y cooperación; NCSI educación, I+D y contribución global.",
+   "gci": [
+    "CDS1",
+    "CDS2",
+    "CDS3",
+    "CDS4",
+    "CDS5",
+    "CDS6",
+    "CS1",
+    "CS2",
+    "CS3",
+    "CS4",
+    "CS5"
+   ],
+   "ncsi": [
+    "education",
+    "research",
+    "global_contribution"
+   ]
+  },
+  {
+   "id": "silicio",
+   "name": "Silicio (lo tecnológico)",
+   "book_ref": "Preliminares, «Sobre este libro»; Conclusiones",
+   "book_quote": "el Silicio hace mención a la tecnología, a lo digital, a lo artificial",
+   "rationale": "Capacidades técnicas: pilar GCI técnico (CSIRT, estándares); NCSI infraestructura crítica, habilitadores digitales y respuesta a incidentes.",
+   "gci": [
+    "TS1",
+    "TS2",
+    "TS3"
+   ],
+   "ncsi": [
+    "cii",
+    "digital_enablers",
+    "incident_response"
+   ]
+  }
+ ],
+ "unmapped": {
+  "ncsi": [
+   "military"
+  ],
+  "gci": []
+ }
+}

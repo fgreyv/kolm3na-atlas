@@ -1,44 +1,58 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="es">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; connect-src 'self' https://www.cisa.gov https://cdn.jsdelivr.net https://www.cloudflarestatus.com; worker-src 'self' blob:; object-src 'none'; base-uri 'self'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'self' https://www.cisa.gov https://cdn.jsdelivr.net https://www.cloudflarestatus.com; object-src 'none'; base-uri 'self'; form-action 'none'">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <title>Atlas Kolm3na de Complejidad Cibernética · KCRCI</title>
-<meta name="description" content="Atlas interactivo del Índice Kolm3na de Resiliencia Cibernética Compleja (KCRCI): NCSI + ITU GCI 2024, penalizado por estrés de plataformas críticas (Cloudflare) y presión de amenazas (CISA KEV).">
+<meta name="description" content="Atlas interactivo del Índice Kolm3na de Resiliencia Cibernética Compleja (KCRCI) y de las cuatro capacidades del modelo Kolm3na (robustecimiento, adaptabilidad, conservación, antifragilidad), con la mirada Más Carbono, Menos Silicio.">
+<meta name="theme-color" content="#10120f">
 <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="assets/style.css">
 </head>
 <body>
+<a class="skip" href="#panel">Saltar al panel de países</a>
 <header class="top">
   <div class="brand">
-    <span class="mark">K3</span>
+    <span class="mark" aria-hidden="true">K3</span>
     <div>
       <h1>Atlas Kolm3na de Complejidad Cibernética</h1>
-      <p class="sub">Índice Kolm3na de Resiliencia Cibernética Compleja (KCRCI) · laboratorio informal 0rnitorrinco Labs</p>
+      <p class="sub">Índice Kolm3na de Resiliencia Cibernética Compleja (KCRCI) y capacidades ciber resilientes · laboratorio informal 0rnitorrinco Labs</p>
     </div>
   </div>
-  <nav class="links">
+  <nav class="links" aria-label="Enlaces">
     <a href="https://fgreyv.github.io/mas-carbono-menos-silicio/04-modelo-kolm3na/">Modelo Kolm3na</a>
-    <a href="#metodo">Método</a>
+    <a href="#metodologia">Metodología</a>
     <a href="https://github.com/fgreyv/kolm3na-atlas">Código y datos</a>
   </nav>
 </header>
 
 <main class="layout">
   <section class="stage" aria-label="Globo">
-    <div id="globe" role="img" aria-label="Globo terráqueo con países coloreados según KCRCI"></div>
+    <div id="globe" role="img" aria-label="Globo terráqueo con países coloreados según la capa seleccionada"></div>
     <div id="map2d" hidden></div>
     <div id="loading" class="loading">Cargando globo y datos…</div>
-    <div class="legend" id="legend">
-      <div class="legend-title">KCRCI (0–100)</div>
-      <div class="legend-bar"></div>
-      <div class="legend-scale"><span>0</span><span>25</span><span>50</span><span>75</span><span>100</span></div>
-      <div class="legend-row"><span class="sw sw-partial"></span> parcial: falta NCSI o GCI (tono translúcido)</div>
-      <div class="legend-row"><span class="sw sw-none"></span> sin dato</div>
-      <div class="legend-note">Altura del país ∝ KCRCI</div>
+    <noscript><p class="loading">Esta página necesita JavaScript para dibujar el globo. Los datos están en <a href="https://github.com/fgreyv/kolm3na-atlas/tree/main/data">data/</a>.</p></noscript>
+    <div class="layerbox">
+      <label class="lbl" for="layer">Capa del globo</label>
+      <select id="layer">
+        <option value="kcrci">KCRCI (índice compuesto)</option>
+        <optgroup label="Capacidades Kolm3na">
+          <option value="rob">Robustecimiento</option>
+          <option value="ada">Adaptabilidad</option>
+          <option value="con">Conservación</option>
+          <option value="ant">Antifragilidad</option>
+        </optgroup>
+        <optgroup label="Más Carbono, Menos Silicio">
+          <option value="carbono">Carbono (lo humano)</option>
+          <option value="silicio">Silicio (lo tecnológico)</option>
+          <option value="balance">Balance carbono − silicio</option>
+          <option value="criticalidad">Equilibrio adaptación − robustez</option>
+        </optgroup>
+      </select>
     </div>
+    <div class="legend" id="legend" aria-live="polite"></div>
     <div class="viewtoggle">
       <button type="button" id="btn-sa">América del Sur</button>
       <button type="button" id="btn-world">Mundo</button>
@@ -46,7 +60,7 @@
     </div>
   </section>
 
-  <aside class="panel" aria-label="Panel lateral">
+  <aside class="panel" id="panel" aria-label="Panel de países" tabindex="-1">
     <label class="lbl" for="country">País</label>
     <select id="country"></select>
 
@@ -58,41 +72,76 @@
     </div>
 
     <div class="card">
-      <div class="tabs" role="tablist">
-        <button type="button" role="tab" class="tab active" data-scope="sa">Top América del Sur</button>
-        <button type="button" role="tab" class="tab" data-scope="world">Top mundial</button>
+      <div class="tabs" role="tablist" aria-label="Ranking">
+        <button type="button" role="tab" class="tab active" aria-selected="true" data-scope="sa">Top América del Sur</button>
+        <button type="button" role="tab" class="tab" aria-selected="false" data-scope="world">Top mundial</button>
       </div>
+      <p class="small muted" id="toplabel"></p>
       <ol id="top" class="top-list"></ol>
     </div>
   </aside>
 </main>
 
-<section class="tablewrap" aria-label="Tabla de países">
-  <h2>Tabla completa</h2>
-  <p class="muted small">Ordenable por columna. Los países con “sin dato” no tienen un valor verificado en la fuente oficial; no se estiman.</p>
-  <div class="scroll"><table id="table"><thead><tr>
-    <th data-k="name">País</th><th data-k="kcrci">KCRCI</th><th data-k="base">Base</th>
-    <th data-k="ncsi">NCSI</th><th data-k="ncsi_rank">Rank NCSI</th><th data-k="gci">GCI 2024</th><th data-k="gci_tier">Nivel GCI</th>
-    <th data-k="pcf">Pen. plataforma</th><th data-k="pkev">Pen. amenazas</th></tr></thead><tbody></tbody></table></div>
+<section class="tablewrap" aria-labelledby="tabla-h">
+  <h2 id="tabla-h">Tabla completa</h2>
+  <p class="muted small">Pulsa un encabezado para ordenar; pulsa una fila (o Enter) para ver el país. “sin dato” = no hay valor en la fuente oficial; no se estima.</p>
+  <div class="scroll"><table id="table"><caption class="sr">Países con KCRCI, componentes y capacidades</caption><thead><tr>
+    <th scope="col" data-k="name"><button type="button">País</button></th>
+    <th scope="col" data-k="kcrci"><button type="button">KCRCI</button></th>
+    <th scope="col" data-k="ncsi"><button type="button">NCSI</button></th>
+    <th scope="col" data-k="ncsi_rank"><button type="button">Rank NCSI</button></th>
+    <th scope="col" data-k="gci"><button type="button">GCI 2024</button></th>
+    <th scope="col" data-k="gci_tier"><button type="button">Nivel</button></th>
+    <th scope="col" data-k="rob"><button type="button">Rob.</button></th>
+    <th scope="col" data-k="ada"><button type="button">Adap.</button></th>
+    <th scope="col" data-k="con"><button type="button">Cons.</button></th>
+    <th scope="col" data-k="ant"><button type="button">Antif.</button></th>
+    <th scope="col" data-k="carbono"><button type="button">Carbono</button></th>
+    <th scope="col" data-k="silicio"><button type="button">Silicio</button></th>
+    <th scope="col" data-k="pcf"><button type="button">Pen. plataf.</button></th>
+  </tr></thead><tbody></tbody></table></div>
 </section>
 
-<section id="metodo" class="method">
-  <h2>Método del KCRCI</h2>
+<section id="metodologia" class="method" aria-labelledby="met-h">
+  <h2 id="met-h">Metodología</h2>
+
+  <h3>1. KCRCI</h3>
   <pre class="formula">Base   = (0,55 · NCSI + 0,40 · GCI2024) / 0,95
 KCRCI  = max(0, Base − P_plataforma − P_amenazas)
 
-P_amenazas   = min(8, 0,15 · KEV₃₀ + 0,35 · KEVransom₃₀)          (global, CISA KEV)
+P_amenazas   = min(8, 0,15 · KEV₃₀ + 0,35 · KEVransom₃₀)               (global, CISA KEV)
 P_plataforma = min(4, Σ impacto de incidentes Cloudflare sin resolver)   (global)
-             + min(3, Σ estado de PoPs Cloudflare del país)              (local)
+             + min(3, Σ estado de los PoPs Cloudflare del país)          (local)
   impacto: none 0,5 · minor 1 · major 2 · critical 3
   PoP: major_outage 1 · partial_outage 0,5 · degraded_performance 0,25 · under_maintenance 0</pre>
   <ul class="small">
-    <li><strong>El 5 % restante:</strong> no se asigna a ninguna fuente. Las ponderaciones 55/40 se renormalizan dividiendo por 0,95 (equivale a 57,9 % NCSI y 42,1 % GCI), de modo que la base queda en 0–100. Queda reservado para un componente futuro (p. ej., capacidad local de respuesta).</li>
-    <li><strong>Parcial:</strong> si falta NCSI o GCI verificado, la base usa solo el componente disponible y el país se marca como “parcial”. Si faltan ambos: “sin dato”.</li>
-    <li><strong>KEV no está geolocalizado:</strong> la presión de amenazas es la misma para todos los países; mide el clima global de explotación activa, no la exposición de cada país.</li>
-    <li><strong>Ruido:</strong> el total histórico del catálogo KEV y los mantenimientos programados de Cloudflare se muestran como contexto pero no penalizan.</li>
-    <li>NCSI: e-Governance Academy (Estonia), ranking público <a href="https://ncsi.ega.ee/ncsi-index/">ncsi.ega.ee</a>. GCI 2024: ITU, 5.ª edición; ITU publica niveles (tiers), no un ranking, y no respalda rankings alternativos. El puntaje GCI aquí es la suma de los cinco pilares del perfil de país del informe.</li>
-    <li>El KCRCI es un indicador exploratorio del laboratorio, no una métrica oficial de NCSI ni de ITU.</li>
+    <li><strong>El 5 % restante</strong> no se asigna a ninguna fuente: 55/40 se renormaliza dividiendo por 0,95 (= 57,9 % NCSI y 42,1 % GCI) para que la base quede en 0–100.</li>
+    <li><strong>Parcial:</strong> si falta NCSI o GCI, se usa solo el componente disponible y el país se marca “parcial” (tono translúcido; no entra al top mundial). Si faltan ambos: “sin dato”.</li>
+    <li><strong>KEV no está geolocalizado:</strong> P_amenazas es igual para todos los países.</li>
+    <li><strong>Ruido:</strong> el total histórico KEV y los mantenimientos de Cloudflare se muestran como contexto, no penalizan.</li>
+  </ul>
+
+  <h3>2. Capacidades Kolm3na y mirada Más Carbono, Menos Silicio</h3>
+  <p class="small">El libro define cuatro capacidades ciber resilientes y un modelo que <q>interconecta las dimensiones personales (individuos), organizacionales (procesos, estructuras) y estatales (marcos normativos, entorno global)</q> (cap. 4, «Alma del modelo Kolm3na»). Propone además <q>desplazar el foco tradicionalmente centrado en la tecnología (el silicio) hacia una visión que privilegie lo humano (el carbono)</q> (Conclusiones).</p>
+  <p class="small notice"><strong>Importante:</strong> la asignación de indicadores a cada capacidad es una <strong>operacionalización propuesta por este atlas</strong>, no una afirmación del libro. Los indicadores nacionales (NCSI, GCI) miden compromisos y capacidades de Estado, no la cultura de cada organización.</p>
+  <pre class="formula">S_GCI(c)  = 100 · promedio(subindicadores GCI asignados a c)     (cada uno 0–1)
+S_NCSI(c) = promedio(% de cumplimiento de indicadores NCSI asignados a c)
+Capacidad(c) = promedio(S_GCI, S_NCSI disponibles) − penalización(c)
+  Robustecimiento − P_amenazas · Conservación − P_plataforma · Adaptabilidad y Antifragilidad sin penalización
+Carbono, Silicio: igual que una capacidad, sin penalización
+Balance carbono − silicio = Carbono − Silicio            (−100 … +100)
+Equilibrio adaptación − robustez = Adaptabilidad − Robustecimiento</pre>
+  <div class="scroll"><table class="maptable" id="maptable"><caption class="sr">Asignación de indicadores a capacidades</caption>
+    <thead><tr><th scope="col">Capacidad / lente</th><th scope="col">Definición en el libro (cita)</th><th scope="col">Subindicadores GCI 2024</th><th scope="col">Indicadores NCSI</th><th scope="col">Penalización</th></tr></thead><tbody></tbody></table></div>
+  <p class="small muted" id="unmapped"></p>
+  <p class="small">El equilibrio adaptación − robustez se inspira en que, según el libro, los sistemas adaptativos complejos se mueven entre la robustez y la adaptación y <q>al equilibrio entre estos se le conoce como criticalidad</q> (cap. 4, «Antifragilidad»). Valores cercanos a 0 indican equilibrio; negativos, más robustez (estructura) que adaptación.</p>
+
+  <h3>3. Fuentes</h3>
+  <ul class="small">
+    <li>NCSI: e-Governance Academy (Estonia), <a href="https://ncsi.ega.ee/ncsi-index/">ranking</a> y fichas por país (12 indicadores).</li>
+    <li>GCI 2024: ITU, 5.ª edición, datos vía <a href="https://data360.worldbank.org/en/int/dataset/ITU_GCI">Banco Mundial Data360 (ITU_GCI)</a>, verificados contra el <a href="https://www.itu.int/dms_pub/itu-d/opb/hdb/D-HDB-GCI.01-2024-PDF-E.pdf">informe PDF</a>. ITU publica niveles, no ranking, y no respalda rankings alternativos.</li>
+    <li>CISA KEV y Cloudflare Status (públicos). Fronteras: Natural Earth.</li>
+    <li>El KCRCI y las capacidades son indicadores exploratorios del laboratorio, no métricas oficiales.</li>
   </ul>
   <p class="small muted" id="stamps"></p>
 </section>

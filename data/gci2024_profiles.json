@@ -1,67 +1,844 @@
 {
-  "_comment": "ITU Global Cybersecurity Index 2024 (5th edition). Pillar scores (each max 20) transcribed by hand from the official country profiles in the report PDF (https://www.itu.int/dms_pub/itu-d/opb/hdb/D-HDB-GCI.01-2024-PDF-E.pdf). Order: legal, technical, organizational, capacity_development, cooperation. Overall = sum of pillars (ITU methodology, p. 132). 'page' = PDF page index (0-based) of the profile. Tier taken from the report's global tier list (pp. 24-25).",
-  "source": "https://www.itu.int/dms_pub/itu-d/opb/hdb/D-HDB-GCI.01-2024-PDF-E.pdf",
-  "transcribed": "2026-12-09",
-  "countries": {
-    "ARG": {"pillars": [16.96, 12.18, 12.08, 1.88, 8.41], "tier": "T4", "page": 60},
-    "BOL": {"pillars": [13.7, 6.18, 4.65, 8.23, 10.23], "tier": "T4", "page": 62},
-    "BRA": {"pillars": [20, 20, 17.29, 19.09, 20], "tier": "T1", "page": 63},
-    "CHL": {"pillars": [14.69, 13.81, 13.41, 11.52, 16.8], "tier": "T3", "page": 64},
-    "COL": {"pillars": [13.37, 16.22, 10.91, 15.14, 10.23], "tier": "T3", "page": 64},
-    "ECU": {"pillars": [19.21, 17.89, 18.6, 13.78, 17.7], "tier": "T2", "page": 67},
-    "PRY": {"pillars": [17.81, 8.47, 17.66, 14.03, 16.8], "tier": "T3", "page": 72},
-    "PER": {"pillars": [20, 13.51, 18.27, 15.16, 16.8], "tier": "T3", "page": 73},
-    "URY": {"pillars": [19.15, 20, 19.51, 19.45, 16.58], "tier": "T2", "page": 76},
-    "VEN": {"pillars": [15.01, 4.56, 12.23, 4.69, 3.93], "tier": "T4", "page": 77},
-    "GUY": {"pillars": [16.52, 7.96, 5.88, 8.35, 8.52], "tier": "T4", "page": 69},
-    "SUR": {"pillars": [15.21, 6.18, 3.39, 2.02, 7.97], "tier": "T4", "page": 75},
-    "MEX": {"pillars": [18.39, 19.6, 17.34, 17.05, 13.39], "tier": "T2", "page": 71},
-    "CAN": {"pillars": [18.9, 15.3, 20, 18.98, 20], "tier": "T2", "page": 63},
-    "USA": {"pillars": [20, 20, 20, 19.86, 20], "tier": "T1", "page": 76},
-    "CRI": {"pillars": [18.68, 9.31, 18.12, 12.16, 16.8], "tier": "T3", "page": 65},
-    "PAN": {"pillars": [14.02, 14.49, 13.15, 7.14, 17.74], "tier": "T3", "page": 72},
-    "GTM": {"pillars": [6.99, 3.77, 12.58, 8.68, 7.97], "tier": "T4", "page": 68},
-    "HND": {"pillars": [17.44, 0, 3.16, 1.38, 6.09], "tier": "T4", "page": 70},
-    "SLV": {"pillars": null, "overall": 37.30, "tier": "T4", "page": null, "note": "El perfil del informe es erróneo (ITU: 'El Salvador's profile was replaced by Sierra Leone's'). Puntaje total tomado del perfil corregido publicado por ITU: https://www.itu.int/en/ITU-D/Cybersecurity/Documents/GCIv5/CountryProfiles/SLV.SVG (valores 8.13, 1.02, 15.15, 0, 13; orden de pilares no verificado, solo se usa el total)."},
-    "NIC": {"pillars": [12.33, 0, 5.97, 0, 2.26], "tier": "T4", "page": 71},
-    "DOM": {"pillars": [18.48, 15.74, 18.37, 10.64, 12.44], "tier": "T3", "page": 66},
-    "CUB": {"pillars": [20, 14.65, 14.33, 16.82, 6.93], "tier": "T3", "page": 65},
-    "ESP": {"pillars": [20, 20, 20, 19.74, 20], "tier": "T1", "page": 132},
-    "PRT": {"pillars": [20, 20, 20, 19.86, 20], "tier": "T1", "page": 129},
-    "FRA": {"pillars": [20, 18.98, 20, 20, 20], "tier": "T1", "page": 119},
-    "DEU": {"pillars": [20, 17.93, 20, 19.92, 15.99], "tier": "T1", "page": 120, "note": "La suma de pilares del perfil (93.84) no coincide con el nivel T1 (>=95) de la lista global del informe; se usa la suma del perfil y se marca la inconsistencia."},
-    "GBR": {"pillars": [20, 20, 20, 20, 20], "tier": "T1", "page": 135},
-    "EST": {"pillars": [20, 15.3, 20, 19.74, 20], "tier": "T1", "page": 118},
-    "ITA": {"pillars": [20, 20, 20, 20, 20], "tier": "T1", "page": 123},
-    "NLD": {"pillars": [20, 20, 20, 19.22, 20], "tier": "T1", "page": 127},
-    "FIN": {"pillars": [20, 20, 20, 20, 20], "tier": "T1", "page": 118},
-    "POL": {"pillars": [20, 18.44, 16.66, 18.44, 20], "tier": "T2", "page": 129},
-    "CHE": {"pillars": [20, 19.6, 17.54, 18.27, 15.85], "tier": "T2", "page": 133},
-    "UKR": {"pillars": [19.42, 17.35, 15.97, 14.61, 16.58], "tier": "T3", "page": 134},
-    "BEL": {"pillars": [20, 18.11, 19.51, 19.19, 20], "tier": "T1", "page": 114},
-    "SWE": {"pillars": [20, 20, 19.31, 20, 20], "tier": "T1", "page": 133},
-    "NOR": {"pillars": [20, 20, 19.31, 17.7, 20], "tier": "T1", "page": 128},
-    "DNK": {"pillars": [20, 20, 20, 20, 20], "tier": "T1", "page": 117},
-    "IRL": {"pillars": [20, 13.52, 19.67, 17.71, 20], "tier": "T2", "page": 122},
-    "GRC": {"pillars": [20, 20, 19.22, 17.89, 20], "tier": "T1", "page": 120},
-    "RUS": {"pillars": [20, 16.59, 20, 18.77, 16.77], "tier": "T2", "page": 110},
-    "ISR": {"pillars": [19.27, 17.87, 18.34, 18.12, 20], "tier": "T2", "page": 122},
-    "JPN": {"pillars": [20, 19.6, 20, 19.07, 18.91], "tier": "T1", "page": 95},
-    "KOR": {"pillars": [20, 20, 20, 20, 20], "tier": "T1", "page": 102},
-    "SGP": {"pillars": [20, 20, 20, 19.86, 20], "tier": "T1", "page": 103},
-    "IND": {"pillars": [20, 20, 18.49, 20, 20], "tier": "T1", "page": 93},
-    "CHN": {"pillars": [20, 17.14, 18.34, 18.46, 17.7], "tier": "T2", "page": 92},
-    "AUS": {"pillars": [20, 17.95, 20, 19.44, 18.85], "tier": "T1", "page": 89},
-    "NZL": {"pillars": [19.47, 15.3, 17.44, 16.14, 14.28], "tier": "T3", "page": 100},
-    "IDN": {"pillars": [20, 20, 20, 20, 20], "tier": "T1", "page": 94},
-    "VNM": {"pillars": [20, 20, 20, 19.74, 20], "tier": "T1", "page": 107},
-    "SAU": {"pillars": [20, 20, 20, 20, 20], "tier": "T1", "page": 85},
-    "ARE": {"pillars": [20, 20, 20, 20, 20], "tier": "T1", "page": 88},
-    "EGY": {"pillars": [20, 20, 20, 20, 20], "tier": "T1", "page": 80},
-    "MAR": {"pillars": [20, 18.12, 20, 19.38, 20], "tier": "T1", "page": 83},
-    "ZAF": {"pillars": [20, 18.57, 14.84, 12.84, 20], "tier": "T2", "page": 56},
-    "NGA": {"pillars": [19.52, 18.88, 16.57, 13.15, 14.28], "tier": "T3", "page": 53},
-    "KEN": {"pillars": [19.52, 19.07, 20, 20, 20], "tier": "T1", "page": 48},
-    "SLE": {"pillars": [17.29, 1.39, 18.81, 6.95, 12.02], "tier": "T3", "page": 56}
+ "_comment": "Transcripción manual de los perfiles de país del informe PDF ITU GCI 2024 (pilares máx. 20; orden legal, técnico, organizacional, desarrollo de capacidades, cooperación; 'page' = índice 0 de página del PDF). Se usa SOLO como verificación cruzada de data/gci2024.json (Data360/ITU), que es la fuente que usa el atlas.",
+ "source": "https://www.itu.int/dms_pub/itu-d/opb/hdb/D-HDB-GCI.01-2024-PDF-E.pdf",
+ "transcribed": "2026-12-09",
+ "countries": {
+  "ARG": {
+   "pillars": [
+    16.96,
+    12.18,
+    12.08,
+    1.88,
+    8.41
+   ],
+   "tier": "T4",
+   "page": 60
+  },
+  "BOL": {
+   "pillars": [
+    13.7,
+    6.18,
+    4.65,
+    8.23,
+    10.23
+   ],
+   "tier": "T4",
+   "page": 62
+  },
+  "BRA": {
+   "pillars": [
+    20,
+    20,
+    17.29,
+    19.09,
+    20
+   ],
+   "tier": "T1",
+   "page": 63
+  },
+  "CHL": {
+   "pillars": [
+    14.69,
+    13.81,
+    13.41,
+    11.52,
+    16.8
+   ],
+   "tier": "T3",
+   "page": 64
+  },
+  "COL": {
+   "pillars": [
+    13.37,
+    16.22,
+    10.91,
+    15.14,
+    10.23
+   ],
+   "tier": "T3",
+   "page": 64
+  },
+  "ECU": {
+   "pillars": [
+    19.21,
+    17.89,
+    18.6,
+    13.78,
+    17.7
+   ],
+   "tier": "T2",
+   "page": 67
+  },
+  "PRY": {
+   "pillars": [
+    17.81,
+    8.47,
+    17.66,
+    14.03,
+    16.8
+   ],
+   "tier": "T3",
+   "page": 72
+  },
+  "PER": {
+   "pillars": [
+    20,
+    13.51,
+    18.27,
+    15.16,
+    16.8
+   ],
+   "tier": "T3",
+   "page": 73
+  },
+  "URY": {
+   "pillars": [
+    19.15,
+    20,
+    19.51,
+    19.45,
+    16.58
+   ],
+   "tier": "T2",
+   "page": 76
+  },
+  "VEN": {
+   "pillars": [
+    15.01,
+    4.56,
+    12.23,
+    4.69,
+    3.93
+   ],
+   "tier": "T4",
+   "page": 77
+  },
+  "GUY": {
+   "pillars": [
+    16.52,
+    7.96,
+    5.88,
+    8.35,
+    8.52
+   ],
+   "tier": "T4",
+   "page": 69
+  },
+  "SUR": {
+   "pillars": [
+    15.21,
+    6.18,
+    3.39,
+    2.02,
+    7.97
+   ],
+   "tier": "T4",
+   "page": 75
+  },
+  "MEX": {
+   "pillars": [
+    18.39,
+    19.6,
+    17.34,
+    17.05,
+    13.39
+   ],
+   "tier": "T2",
+   "page": 71
+  },
+  "CAN": {
+   "pillars": [
+    18.9,
+    15.3,
+    20,
+    18.98,
+    20
+   ],
+   "tier": "T2",
+   "page": 63
+  },
+  "USA": {
+   "pillars": [
+    20,
+    20,
+    20,
+    19.86,
+    20
+   ],
+   "tier": "T1",
+   "page": 76
+  },
+  "CRI": {
+   "pillars": [
+    18.68,
+    9.31,
+    18.12,
+    12.16,
+    16.8
+   ],
+   "tier": "T3",
+   "page": 65
+  },
+  "PAN": {
+   "pillars": [
+    14.02,
+    14.49,
+    13.15,
+    7.14,
+    17.74
+   ],
+   "tier": "T3",
+   "page": 72
+  },
+  "GTM": {
+   "pillars": [
+    6.99,
+    3.77,
+    12.58,
+    8.68,
+    7.97
+   ],
+   "tier": "T4",
+   "page": 68
+  },
+  "HND": {
+   "pillars": [
+    17.44,
+    0,
+    3.16,
+    1.38,
+    6.09
+   ],
+   "tier": "T4",
+   "page": 70
+  },
+  "SLV": {
+   "pillars": null,
+   "overall": 37.3,
+   "tier": "T4",
+   "page": null,
+   "note": "El informe trae por error el perfil de Sierra Leona en lugar del de El Salvador (aviso de ITU). Los valores del perfil corregido publicado por ITU (CountryProfiles/SLV.SVG: 8,13; 1,02; 15,15; 0; 13) coinciden con los pilares de Data360 (legal 13; técnico 0; organizacional 15,15; capacidades 1,02; cooperación 8,13)."
+  },
+  "NIC": {
+   "pillars": [
+    12.33,
+    0,
+    5.97,
+    0,
+    2.26
+   ],
+   "tier": "T4",
+   "page": 71
+  },
+  "DOM": {
+   "pillars": [
+    18.48,
+    15.74,
+    18.37,
+    10.64,
+    12.44
+   ],
+   "tier": "T3",
+   "page": 66
+  },
+  "CUB": {
+   "pillars": [
+    20,
+    14.65,
+    14.33,
+    16.82,
+    6.93
+   ],
+   "tier": "T3",
+   "page": 65
+  },
+  "ESP": {
+   "pillars": [
+    20,
+    20,
+    20,
+    19.74,
+    20
+   ],
+   "tier": "T1",
+   "page": 132
+  },
+  "PRT": {
+   "pillars": [
+    20,
+    20,
+    20,
+    19.86,
+    20
+   ],
+   "tier": "T1",
+   "page": 129
+  },
+  "FRA": {
+   "pillars": [
+    20,
+    18.98,
+    20,
+    20,
+    20
+   ],
+   "tier": "T1",
+   "page": 119
+  },
+  "DEU": {
+   "pillars": [
+    20,
+    17.93,
+    20,
+    19.92,
+    15.99
+   ],
+   "tier": "T1",
+   "page": 120,
+   "note": "La suma de pilares del perfil PDF (93,84) contradice el nivel T1 (≥95) que el mismo informe asigna a Alemania; Data360 (97,85, cooperación 20) sí es coherente con T1, por eso el atlas usa Data360."
+  },
+  "GBR": {
+   "pillars": [
+    20,
+    20,
+    20,
+    20,
+    20
+   ],
+   "tier": "T1",
+   "page": 135
+  },
+  "EST": {
+   "pillars": [
+    20,
+    15.3,
+    20,
+    19.74,
+    20
+   ],
+   "tier": "T1",
+   "page": 118
+  },
+  "ITA": {
+   "pillars": [
+    20,
+    20,
+    20,
+    20,
+    20
+   ],
+   "tier": "T1",
+   "page": 123
+  },
+  "NLD": {
+   "pillars": [
+    20,
+    20,
+    20,
+    19.22,
+    20
+   ],
+   "tier": "T1",
+   "page": 127
+  },
+  "FIN": {
+   "pillars": [
+    20,
+    20,
+    20,
+    20,
+    20
+   ],
+   "tier": "T1",
+   "page": 118
+  },
+  "POL": {
+   "pillars": [
+    20,
+    18.44,
+    16.66,
+    18.44,
+    20
+   ],
+   "tier": "T2",
+   "page": 129
+  },
+  "CHE": {
+   "pillars": [
+    20,
+    19.6,
+    17.54,
+    18.27,
+    15.85
+   ],
+   "tier": "T2",
+   "page": 133
+  },
+  "UKR": {
+   "pillars": [
+    19.42,
+    17.35,
+    15.97,
+    14.61,
+    16.58
+   ],
+   "tier": "T3",
+   "page": 134
+  },
+  "BEL": {
+   "pillars": [
+    20,
+    18.11,
+    19.51,
+    19.19,
+    20
+   ],
+   "tier": "T1",
+   "page": 114
+  },
+  "SWE": {
+   "pillars": [
+    20,
+    20,
+    19.31,
+    20,
+    20
+   ],
+   "tier": "T1",
+   "page": 133
+  },
+  "NOR": {
+   "pillars": [
+    20,
+    20,
+    19.31,
+    17.7,
+    20
+   ],
+   "tier": "T1",
+   "page": 128
+  },
+  "DNK": {
+   "pillars": [
+    20,
+    20,
+    20,
+    20,
+    20
+   ],
+   "tier": "T1",
+   "page": 117
+  },
+  "IRL": {
+   "pillars": [
+    20,
+    13.52,
+    19.67,
+    17.71,
+    20
+   ],
+   "tier": "T2",
+   "page": 122
+  },
+  "GRC": {
+   "pillars": [
+    20,
+    20,
+    19.22,
+    17.89,
+    20
+   ],
+   "tier": "T1",
+   "page": 120
+  },
+  "RUS": {
+   "pillars": [
+    20,
+    16.59,
+    20,
+    18.77,
+    16.77
+   ],
+   "tier": "T2",
+   "page": 110
+  },
+  "ISR": {
+   "pillars": [
+    19.27,
+    17.87,
+    18.34,
+    18.12,
+    20
+   ],
+   "tier": "T2",
+   "page": 122
+  },
+  "JPN": {
+   "pillars": [
+    20,
+    19.6,
+    20,
+    19.07,
+    18.91
+   ],
+   "tier": "T1",
+   "page": 95
+  },
+  "KOR": {
+   "pillars": [
+    20,
+    20,
+    20,
+    20,
+    20
+   ],
+   "tier": "T1",
+   "page": 102
+  },
+  "SGP": {
+   "pillars": [
+    20,
+    20,
+    20,
+    19.86,
+    20
+   ],
+   "tier": "T1",
+   "page": 103
+  },
+  "IND": {
+   "pillars": [
+    20,
+    20,
+    18.49,
+    20,
+    20
+   ],
+   "tier": "T1",
+   "page": 93
+  },
+  "CHN": {
+   "pillars": [
+    20,
+    17.14,
+    18.34,
+    18.46,
+    17.7
+   ],
+   "tier": "T2",
+   "page": 92
+  },
+  "AUS": {
+   "pillars": [
+    20,
+    17.95,
+    20,
+    19.44,
+    18.85
+   ],
+   "tier": "T1",
+   "page": 89
+  },
+  "NZL": {
+   "pillars": [
+    19.47,
+    15.3,
+    17.44,
+    16.14,
+    14.28
+   ],
+   "tier": "T3",
+   "page": 100
+  },
+  "IDN": {
+   "pillars": [
+    20,
+    20,
+    20,
+    20,
+    20
+   ],
+   "tier": "T1",
+   "page": 94
+  },
+  "VNM": {
+   "pillars": [
+    20,
+    20,
+    20,
+    19.74,
+    20
+   ],
+   "tier": "T1",
+   "page": 107
+  },
+  "SAU": {
+   "pillars": [
+    20,
+    20,
+    20,
+    20,
+    20
+   ],
+   "tier": "T1",
+   "page": 85
+  },
+  "ARE": {
+   "pillars": [
+    20,
+    20,
+    20,
+    20,
+    20
+   ],
+   "tier": "T1",
+   "page": 88
+  },
+  "EGY": {
+   "pillars": [
+    20,
+    20,
+    20,
+    20,
+    20
+   ],
+   "tier": "T1",
+   "page": 80
+  },
+  "MAR": {
+   "pillars": [
+    20,
+    18.12,
+    20,
+    19.38,
+    20
+   ],
+   "tier": "T1",
+   "page": 83
+  },
+  "ZAF": {
+   "pillars": [
+    20,
+    18.57,
+    14.84,
+    12.84,
+    20
+   ],
+   "tier": "T2",
+   "page": 56
+  },
+  "NGA": {
+   "pillars": [
+    19.52,
+    18.88,
+    16.57,
+    13.15,
+    14.28
+   ],
+   "tier": "T3",
+   "page": 53
+  },
+  "KEN": {
+   "pillars": [
+    19.52,
+    19.07,
+    20,
+    20,
+    20
+   ],
+   "tier": "T1",
+   "page": 48
+  },
+  "SLE": {
+   "pillars": [
+    17.29,
+    1.39,
+    18.81,
+    6.95,
+    12.02
+   ],
+   "tier": "T3",
+   "page": 56
+  },
+  "CZE": {
+   "pillars": [
+    20,
+    15.3,
+    20,
+    18.36,
+    14.28
+   ],
+   "tier": "T2",
+   "page": 117,
+   "sample": "verificación aleatoria"
+  },
+  "MNG": {
+   "pillars": [
+    19.18,
+    6.64,
+    13.62,
+    10.43,
+    6.49
+   ],
+   "tier": "T3",
+   "page": 98,
+   "sample": "verificación aleatoria"
+  },
+  "VCT": {
+   "pillars": [
+    11.58,
+    0,
+    4.72,
+    3.78,
+    6.46
+   ],
+   "tier": "T4",
+   "page": 74,
+   "sample": "verificación aleatoria"
+  },
+  "YEM": {
+   "pillars": [
+    5.29,
+    1.9,
+    0,
+    0,
+    0
+   ],
+   "tier": "T5",
+   "page": 88,
+   "sample": "verificación aleatoria"
+  },
+  "COG": {
+   "pillars": [
+    14.12,
+    0,
+    3.9,
+    0.72,
+    8.87
+   ],
+   "tier": "T4",
+   "page": 42,
+   "sample": "verificación aleatoria"
+  },
+  "KIR": {
+   "pillars": [
+    16.8,
+    10.49,
+    14.34,
+    2.41,
+    11.6
+   ],
+   "tier": "T3",
+   "page": 95,
+   "sample": "verificación aleatoria"
+  },
+  "STP": {
+   "pillars": [
+    9.83,
+    1.39,
+    3.17,
+    0.96,
+    5.09
+   ],
+   "tier": "T4",
+   "page": 54,
+   "sample": "verificación aleatoria"
+  },
+  "UGA": {
+   "pillars": [
+    16.41,
+    18.21,
+    17.61,
+    13.59,
+    17.12
+   ],
+   "tier": "T3",
+   "page": 58,
+   "sample": "verificación aleatoria"
+  },
+  "SYR": {
+   "pillars": [
+    15.6,
+    8.74,
+    12.4,
+    9.17,
+    5.48
+   ],
+   "tier": "T4",
+   "page": 87,
+   "sample": "verificación aleatoria"
+  },
+  "LBN": {
+   "pillars": [
+    12.08,
+    1.39,
+    10.52,
+    5.02,
+    3.36
+   ],
+   "tier": "T4",
+   "page": 82,
+   "sample": "verificación aleatoria"
+  },
+  "AFG": {
+   "pillars": [
+    5.81,
+    3.29,
+    6.99,
+    2.32,
+    0
+   ],
+   "tier": "T5",
+   "page": 89,
+   "sample": "verificación aleatoria"
+  },
+  "BTN": {
+   "pillars": [
+    14.18,
+    16.43,
+    13.14,
+    9.71,
+    7.15
+   ],
+   "tier": "T3",
+   "page": 90,
+   "sample": "verificación aleatoria"
+  },
+  "CPV": {
+   "pillars": [
+    17.36,
+    7.92,
+    12.05,
+    2.19,
+    12.02
+   ],
+   "tier": "T4",
+   "page": 40,
+   "sample": "verificación aleatoria"
+  },
+  "MDG": {
+   "pillars": [
+    13.55,
+    2.88,
+    4.02,
+    5.58,
+    5.84
+   ],
+   "tier": "T4",
+   "page": 50,
+   "sample": "verificación aleatoria"
+  },
+  "COD": {
+   "pillars": [
+    17.28,
+    5.45,
+    14.51,
+    8.92,
+    10.45
+   ],
+   "tier": "T3",
+   "page": 43,
+   "sample": "verificación aleatoria"
   }
+ }
 }
