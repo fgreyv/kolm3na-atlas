@@ -39,12 +39,17 @@ def get(url):
 
 
 STAMP_KEYS = {"retrieved", "detail_retrieved", "snapshotRetrieved", "generated"}
+# Cloudflare Status cambia "updated_at" de la página y de componentes aunque no cambie ningún estado;
+# se ignora al comparar. Los cambios de estado (status) sí cuentan.
 STATUS = {}  # archivo -> "nuevo" | "actualizado" | "sin cambios" | "rechazado"
+
+
+IGNORE_CF_UPDATED = False
 
 
 def _strip(o):
     if isinstance(o, dict):
-        return {k: _strip(v) for k, v in o.items() if k not in STAMP_KEYS}
+        return {k: _strip(v) for k, v in o.items() if k not in STAMP_KEYS and not (IGNORE_CF_UPDATED and k == "updated_at")}
     if isinstance(o, list):
         return [_strip(v) for v in o]
     return o
@@ -54,6 +59,8 @@ def save(name, obj):
     """Escribe solo si el contenido cambió (ignorando sellos de tiempo). Así un refresco sin novedades
     no genera commits y el sello indica cuándo cambió la fuente por última vez."""
     path = DATA / name
+    global IGNORE_CF_UPDATED
+    IGNORE_CF_UPDATED = name.startswith("cloudflare-")
     if path.exists():
         try:
             if _strip(json.loads(path.read_text(encoding="utf-8"))) == _strip(obj):

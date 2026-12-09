@@ -136,7 +136,7 @@ necesario porque globe.gl inyecta estilos en tiempo de ejecución (probado: sin 
   países cuya suma de pilares no coincide con el total. Después se comprueba que todos los `data/*.json` sean JSON válido.
   Las fuentes rechazadas hacen fallar la ejecución (se ve en *Actions*), pero lo que sí se descargó bien se guarda.
 - **Commit solo si cambió el contenido:** los sellos de tiempo (`retrieved`, `snapshotRetrieved`, `generated`) no cuentan como
-  cambio, así que un día sin novedades no genera commit. Por eso el sello indica cuándo cambió la fuente por última vez.
+  cambio, En los archivos de Cloudflare también se ignoran los `updated_at` de la página y de los componentes, que cambian aunque ningún estado cambie; los cambios de estado sí cuentan. Así que un día sin novedades no genera commit. Por eso el sello indica cuándo cambió la fuente por última vez.
 - **Pages:** los commits hechos con el `GITHUB_TOKEN` no disparan la construcción de GitHub Pages, así que el workflow
   solicita la reconstrucción con `POST /repos/{owner}/{repo}/pages/builds` (permiso `pages: write`).
 - Permisos: `contents: write` y `pages: write`; acciones fijadas por SHA; grupo de concurrencia `update-atlas-data`; tiempo máximo 30 min.
