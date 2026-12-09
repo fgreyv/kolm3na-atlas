@@ -1,6 +1,6 @@
 {
  "version": 2,
- "status": "Operacionalización propuesta por el Atlas Kolm3na. No es una afirmación del libro: el libro define las capacidades; la asignación de indicadores NCSI/GCI a cada una es una propuesta del atlas, revisable.",
+ "status": "Operacionalización propuesta por el Atlas K de Complejidad Cibernética. No es una afirmación del libro: el libro define las capacidades; la asignación de indicadores NCSI/GCI a cada una es una propuesta del atlas, revisable.",
  "scoring": "Para cada capacidad: S_GCI = 100 × promedio de sus subindicadores GCI (0–1); S_NCSI = promedio del % de cumplimiento de sus indicadores NCSI. Capacidad = promedio de S_GCI y S_NCSI disponibles (si falta una fuente: parcial) − penalización asociada.",
  "gci_labels": {
   "LS1": "Derecho penal sustantivo sobre ciberdelito",
