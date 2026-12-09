@@ -50,6 +50,10 @@
           <option value="balance">Balance carbono − silicio</option>
           <option value="criticalidad">Equilibrio adaptación − robustez</option>
         </optgroup>
+        <optgroup label="Complejidad económica (exploratorio)">
+          <option value="eci">ECI · complejidad económica (Harvard)</option>
+          <option value="exposicion">Exposición sectorial a amenazas</option>
+        </optgroup>
       </select>
     </div>
     <div class="legend" id="legend" aria-live="polite"></div>
@@ -84,7 +88,7 @@
 
 <section class="tablewrap" aria-labelledby="tabla-h">
   <h2 id="tabla-h">Tabla completa</h2>
-  <p class="muted small">Pulsa un encabezado para ordenar (en KCRCI los parciales van al final); pulsa una fila (o Enter) para ver el país. “sin dato” = no hay valor en la fuente oficial; no se estima.</p>
+  <p class="muted small">Pulsa un encabezado para ordenar (en KCRCI los parciales van al final); pulsa una fila (o Enter) para ver el país. “sin dato” = no hay valor en la fuente oficial; no se estima. ECI y exposición sectorial: capa exploratoria (ver metodología, § 3); * = cobertura &lt; 75 %.</p>
   <div class="scroll"><table id="table"><caption class="sr">Países con KCRCI, componentes y capacidades</caption><thead><tr>
     <th scope="col" data-k="name"><button type="button">País</button></th>
     <th scope="col" data-k="kcrci"><button type="button">KCRCI</button></th>
@@ -99,6 +103,8 @@
     <th scope="col" data-k="carbono"><button type="button">Carbono</button></th>
     <th scope="col" data-k="silicio"><button type="button">Silicio</button></th>
     <th scope="col" data-k="pcf"><button type="button">Pen. plataf.</button></th>
+    <th scope="col" data-k="eci"><button type="button">ECI</button></th>
+    <th scope="col" data-k="exposicion"><button type="button">Exp. sect.</button></th>
   </tr></thead><tbody></tbody></table></div>
 </section>
 
@@ -136,11 +142,31 @@ Equilibrio adaptación − robustez = Adaptabilidad − Robustecimiento</pre>
   <p class="small muted" id="unmapped"></p>
   <p class="small">El equilibrio adaptación − robustez se inspira en que, según el libro, los sistemas adaptativos complejos se mueven entre la robustez y la adaptación y <q>al equilibrio entre estos se le conoce como criticalidad</q> (cap. 4, «Antifragilidad»). Valores cercanos a 0 indican equilibrio; negativos, más robustez (estructura) que adaptación.</p>
 
-  <h3>3. Fuentes</h3>
+  <h3 id="met-econ">3. Complejidad económica + amenazas por rubro (exploratorio)</h3>
+  <p class="small">Capa complementaria: <strong>no modifica el KCRCI ni las capacidades</strong>. Cruza qué exporta cada país con cuán atacados son, a nivel global, los rubros a los que pertenecen esas exportaciones.</p>
+  <ul class="small">
+    <li><strong>Complejidad económica ≈ variedad de capacidades productivas (carbono).</strong> El ECI de Harvard resume cuántas y cuán sofisticadas capacidades productivas revela la canasta exportadora; el atlas lo lee como un indicio de saber hacer humano acumulado (personas, redes, organizaciones), cercano a lo que el libro llama <q>lo humano (el carbono)</q> (Conclusiones).</li>
+    <li><strong>Dependencia de rubros muy atacados ≈ mayor exposición de silicio.</strong> Si lo que un país exporta se concentra en industrias que concentran incidentes, su base productiva depende más de sistemas y plataformas que son blanco frecuente.</li>
+    <li>Ambas equivalencias son <strong>interpretaciones del atlas</strong>, no afirmaciones del libro.</li>
+  </ul>
+  <pre class="formula">Peso(producto)      = exportación del producto / exportación total del país (bienes + servicios informados)
+p_f(i)              = valor_f(i) / máx_j valor_f(j)                 (fuente f, industria i; 0–1)
+Presión(rubro)      = promedio de p_f del cruce rubro → industria    (fuentes disponibles; si ninguna: sin dato)
+Exposición sectorial = 100 · Σ peso_rubro · Presión(rubro) / Σ peso_rubro con dato
+Cobertura           = Σ peso_rubro con dato   (&lt; 75 % → translúcido / «*»)
+Lectura: ECI por tercios del ranking oficial (alta/media/baja) · exposición por tercios entre países con cobertura ≥ 75 %</pre>
+  <div class="scroll"><table class="maptable" id="presstable"><caption class="sr">Presión de amenazas por rubro y cruce con industrias</caption><thead><tr></tr></thead><tbody></tbody></table></div>
+  <ul class="small" id="presssrc"></ul>
+  <p class="small muted" id="econsrc"></p>
+  <p class="small notice"><strong>Limitaciones:</strong> exportaciones ≠ huella digital (un país puede exportar cobre y tener su riesgo cibernético en la banca local); las estadísticas sectoriales son <strong>globales</strong> y reflejan el sesgo de cada fuente (clientes de IBM, contribuyentes de Verizon, reclamos de grupos de ransomware), no la situación del país; muchos rubros de bienes caen en «manufactura» y comparten presión; el cruce Harvard → industria es aproximado; correlación no implica causalidad. Uso exploratorio, no para decisiones de inversión ni de riesgo país.</p>
+
+  <h3>4. Fuentes</h3>
   <ul class="small">
     <li>NCSI: e-Governance Academy (Estonia), <a href="https://ncsi.ega.ee/ncsi-index/">ranking</a> y fichas por país (12 indicadores).</li>
     <li>GCI 2024: ITU, 5.ª edición, datos vía <a href="https://data360.worldbank.org/en/int/dataset/ITU_GCI">Banco Mundial Data360 (ITU_GCI)</a>, verificados contra el <a href="https://www.itu.int/dms_pub/itu-d/opb/hdb/D-HDB-GCI.01-2024-PDF-E.pdf">informe PDF</a>. ITU publica niveles, no ranking, y no respalda rankings alternativos.</li>
     <li>CISA KEV y Cloudflare Status (públicos). Fronteras: Natural Earth.</li>
+    <li>Complejidad económica: <a href="https://atlas.hks.harvard.edu/">The Growth Lab at Harvard University, The Atlas of Economic Complexity</a> (API GraphQL pública; datos comerciales CC0 1.0 en Harvard Dataverse, cita solicitada). Secundaria de referencia para contrastar: <a href="https://oec.world/">OEC</a> (no usada en el JSON).</li>
+    <li>Presión por rubro: <a href="https://www.ibm.com/reports/threat-intelligence">IBM X-Force Threat Intelligence Index 2026</a>, <a href="https://www.verizon.com/business/resources/T26/reports/2026-dbir-data-breach-investigations-report.pdf">Verizon DBIR 2026</a> (Tabla 3), <a href="https://www.ransomware.live/stats/2025">ransomware.live 2025</a>.</li>
     <li>El KCRCI y las capacidades son indicadores exploratorios del laboratorio, no métricas oficiales.</li>
   </ul>
   <p class="small muted" id="stamps"></p>

@@ -1,0 +1,454 @@
+{
+ "generated": "2026-12-09T21:30:14Z",
+ "status": "EXPLORATORIO / PROXY. Presión relativa de ataques por industria a nivel GLOBAL (no por país). No es una métrica oficial.",
+ "formula": [
+  "p_f(i) = valor_f(i) / max_j valor_f(j)  (por fuente f, industria i)",
+  "p_f(r) = promedio de p_f(i) de las industrias del cruce del rubro r (null si la fuente no las publica)",
+  "Presión(r) = promedio de los p_f(r) disponibles; null = «sin dato»",
+  "Exposición sectorial del país = Σ_r participación_r · Presión(r) / Σ_r participación_r  (solo rubros con Presión; se informa la cobertura = Σ participación con dato)"
+ ],
+ "context_not_used": {
+  "name": "ENISA Threat Landscape 2025 (jul 2024 – jun 2025, UE)",
+  "url": "https://www.enisa.europa.eu/sites/default/files/2025-11/ENISA%20Threat%20Landscape%202025.pdf",
+  "why": "No entra al cálculo: cubre solo la UE y su ranking está dominado por DDoS hacktivista contra la administración pública (38,2 %), que no es un rubro exportador; normalizar contra ese máximo distorsionaría el resto. Le siguen transporte 7,5 %, infraestructura digital 4,8 %, finanzas 4,5 % y manufactura 2,9 %."
+ },
+ "sources": {
+  "ibm_xforce_2026": {
+   "name": "IBM X-Force Threat Intelligence Index 2026",
+   "url": "https://www.ibm.com/reports/threat-intelligence",
+   "data_period": "año calendario 2025 (casos de respuesta a incidentes de X-Force)",
+   "published": "2026-02-25",
+   "metric": "% de incidentes por industria (secciones «Industry trends»)",
+   "scope": "global",
+   "values": {
+    "Manufacturing": 27.7,
+    "Finance and insurance": 27,
+    "Professional, business and consumer services": 9,
+    "Energy": 8,
+    "Transportation": 8,
+    "Retail": 6,
+    "Wholesale": 6,
+    "Healthcare": 4,
+    "Government": 3
+   }
+  },
+  "verizon_dbir_2026": {
+   "name": "Verizon 2026 Data Breach Investigations Report (DBIR)",
+   "url": "https://www.verizon.com/business/resources/T26/reports/2026-dbir-data-breach-investigations-report.pdf",
+   "data_period": "1 nov 2024 – 31 oct 2025",
+   "published": "2026",
+   "metric": "Número de incidentes por industria NAICS (Tabla 3, columna Incidents/Total; se excluye «Unknown»)",
+   "scope": "global (corpus de contribuyentes de Verizon)",
+   "values": {
+    "Accommodation (72)": 319,
+    "Administrative (56)": 422,
+    "Agriculture (11)": 223,
+    "Construction (23)": 843,
+    "Education (61)": 1302,
+    "Entertainment (71)": 587,
+    "Finance (52)": 3809,
+    "Healthcare (62)": 1492,
+    "Information (51)": 1703,
+    "Management (55)": 103,
+    "Manufacturing (31–33)": 3627,
+    "Mining (21)": 72,
+    "Other Services (81)": 900,
+    "Professional (54)": 3578,
+    "Public Administration (92)": 3634,
+    "Real Estate (53)": 505,
+    "Retail (44–45)": 997,
+    "Transportation (48–49)": 689,
+    "Utilities (22)": 638,
+    "Wholesale (42)": 1057
+   }
+  },
+  "ransomware_live_2025": {
+   "name": "ransomware.live — Ransomware Statistics 2025 (Sector Activity)",
+   "url": "https://www.ransomware.live/stats/2025",
+   "data_period": "1 ene – 31 dic 2025",
+   "published": "consultado 2026-12-09",
+   "metric": "Víctimas publicadas en sitios de filtración de ransomware por sector (12 sectores que muestra la página)",
+   "scope": "global (reclamos de grupos de ransomware; no verificados caso a caso)",
+   "values": {
+    "Manufacturing": 1570,
+    "Professional Services": 1245,
+    "Technology": 1230,
+    "Retail & E-Commerce": 719,
+    "Healthcare": 644,
+    "Financial Services": 516,
+    "Transportation": 383,
+    "Education": 353,
+    "Government & Defense": 348,
+    "Agriculture and Food Production": 315,
+    "Energy & Utilities": 235,
+    "Hospitality": 234
+   }
+  }
+ },
+ "normalized": {
+  "ibm_xforce_2026": {
+   "Manufacturing": 1.0,
+   "Finance and insurance": 0.9747,
+   "Professional, business and consumer services": 0.3249,
+   "Energy": 0.2888,
+   "Transportation": 0.2888,
+   "Retail": 0.2166,
+   "Wholesale": 0.2166,
+   "Healthcare": 0.1444,
+   "Government": 0.1083
+  },
+  "verizon_dbir_2026": {
+   "Accommodation (72)": 0.0837,
+   "Administrative (56)": 0.1108,
+   "Agriculture (11)": 0.0585,
+   "Construction (23)": 0.2213,
+   "Education (61)": 0.3418,
+   "Entertainment (71)": 0.1541,
+   "Finance (52)": 1.0,
+   "Healthcare (62)": 0.3917,
+   "Information (51)": 0.4471,
+   "Management (55)": 0.027,
+   "Manufacturing (31–33)": 0.9522,
+   "Mining (21)": 0.0189,
+   "Other Services (81)": 0.2363,
+   "Professional (54)": 0.9394,
+   "Public Administration (92)": 0.9541,
+   "Real Estate (53)": 0.1326,
+   "Retail (44–45)": 0.2617,
+   "Transportation (48–49)": 0.1809,
+   "Utilities (22)": 0.1675,
+   "Wholesale (42)": 0.2775
+  },
+  "ransomware_live_2025": {
+   "Manufacturing": 1.0,
+   "Professional Services": 0.793,
+   "Technology": 0.7834,
+   "Retail & E-Commerce": 0.458,
+   "Healthcare": 0.4102,
+   "Financial Services": 0.3287,
+   "Transportation": 0.2439,
+   "Education": 0.2248,
+   "Government & Defense": 0.2217,
+   "Agriculture and Food Production": 0.2006,
+   "Energy & Utilities": 0.1497,
+   "Hospitality": 0.149
+  }
+ },
+ "sectors": {
+  "0": {
+   "pressure": 0.984,
+   "n_sources": 3,
+   "by_source": {
+    "ibm_xforce_2026": 1.0,
+    "verizon_dbir_2026": 0.9522,
+    "ransomware_live_2025": 1.0
+   },
+   "crosswalk": {
+    "ibm_xforce_2026": [
+     "Manufacturing"
+    ],
+    "verizon_dbir_2026": [
+     "Manufacturing (31–33)"
+    ],
+    "ransomware_live_2025": [
+     "Manufacturing"
+    ]
+   },
+   "rationale": "Textiles, confección, calzado y muebles = manufactura (NAICS 313–316, 337)."
+  },
+  "1": {
+   "pressure": 0.13,
+   "n_sources": 2,
+   "by_source": {
+    "ibm_xforce_2026": null,
+    "verizon_dbir_2026": 0.0585,
+    "ransomware_live_2025": 0.2006
+   },
+   "crosswalk": {
+    "verizon_dbir_2026": [
+     "Agriculture (11)"
+    ],
+    "ransomware_live_2025": [
+     "Agriculture and Food Production"
+    ]
+   },
+   "rationale": "Agro, alimentos, madera y papel ≈ agricultura y producción de alimentos. IBM no publica esa industria (null). Aproximación: parte del sector Harvard (alimentos procesados, papel) es manufactura."
+  },
+  "2": {
+   "pressure": 0.984,
+   "n_sources": 3,
+   "by_source": {
+    "ibm_xforce_2026": 1.0,
+    "verizon_dbir_2026": 0.9522,
+    "ransomware_live_2025": 1.0
+   },
+   "crosswalk": {
+    "ibm_xforce_2026": [
+     "Manufacturing"
+    ],
+    "verizon_dbir_2026": [
+     "Manufacturing (31–33)"
+    ],
+    "ransomware_live_2025": [
+     "Manufacturing"
+    ]
+   },
+   "rationale": "Piedra, yeso, cemento, cerámica y vidrio (HS 68–70) = manufactura de minerales no metálicos (NAICS 327)."
+  },
+  "2p": {
+   "pressure": 0.568,
+   "n_sources": 3,
+   "by_source": {
+    "ibm_xforce_2026": 0.6444,
+    "verizon_dbir_2026": 0.4856,
+    "ransomware_live_2025": 0.5748
+   },
+   "crosswalk": {
+    "ibm_xforce_2026": [
+     "Manufacturing",
+     "Energy"
+    ],
+    "verizon_dbir_2026": [
+     "Manufacturing (31–33)",
+     "Mining (21)"
+    ],
+    "ransomware_live_2025": [
+     "Manufacturing",
+     "Energy & Utilities"
+    ]
+   },
+   "rationale": "Oro, plata, diamantes y joyería (HS 71): mezcla de extracción minera (NAICS 21) y refinación/joyería (NAICS 3314, 3399); se promedia minería/energía y manufactura. IBM y ransomware.live no separan minería: se usa «Energy»."
+  },
+  "3": {
+   "pressure": 0.152,
+   "n_sources": 3,
+   "by_source": {
+    "ibm_xforce_2026": 0.2888,
+    "verizon_dbir_2026": 0.0189,
+    "ransomware_live_2025": 0.1497
+   },
+   "crosswalk": {
+    "ibm_xforce_2026": [
+     "Energy"
+    ],
+    "verizon_dbir_2026": [
+     "Mining (21)"
+    ],
+    "ransomware_live_2025": [
+     "Energy & Utilities"
+    ]
+   },
+   "rationale": "Combustibles, minerales metalíferos y sales = extracción minera y de hidrocarburos (NAICS 21) / energía."
+  },
+  "4": {
+   "pressure": 0.984,
+   "n_sources": 3,
+   "by_source": {
+    "ibm_xforce_2026": 1.0,
+    "verizon_dbir_2026": 0.9522,
+    "ransomware_live_2025": 1.0
+   },
+   "crosswalk": {
+    "ibm_xforce_2026": [
+     "Manufacturing"
+    ],
+    "verizon_dbir_2026": [
+     "Manufacturing (31–33)"
+    ],
+    "ransomware_live_2025": [
+     "Manufacturing"
+    ]
+   },
+   "rationale": "Metales (fundición, refinación, productos metálicos) = manufactura (NAICS 331–332)."
+  },
+  "5": {
+   "pressure": 0.984,
+   "n_sources": 3,
+   "by_source": {
+    "ibm_xforce_2026": 1.0,
+    "verizon_dbir_2026": 0.9522,
+    "ransomware_live_2025": 1.0
+   },
+   "crosswalk": {
+    "ibm_xforce_2026": [
+     "Manufacturing"
+    ],
+    "verizon_dbir_2026": [
+     "Manufacturing (31–33)"
+    ],
+    "ransomware_live_2025": [
+     "Manufacturing"
+    ]
+   },
+   "rationale": "Químicos, farmacéuticos y plásticos = manufactura (NAICS 325–326)."
+  },
+  "6": {
+   "pressure": 0.984,
+   "n_sources": 3,
+   "by_source": {
+    "ibm_xforce_2026": 1.0,
+    "verizon_dbir_2026": 0.9522,
+    "ransomware_live_2025": 1.0
+   },
+   "crosswalk": {
+    "ibm_xforce_2026": [
+     "Manufacturing"
+    ],
+    "verizon_dbir_2026": [
+     "Manufacturing (31–33)"
+    ],
+    "ransomware_live_2025": [
+     "Manufacturing"
+    ]
+   },
+   "rationale": "Vehículos de transporte = manufactura de equipo de transporte (NAICS 336), no el sector transporte."
+  },
+  "7": {
+   "pressure": 0.984,
+   "n_sources": 3,
+   "by_source": {
+    "ibm_xforce_2026": 1.0,
+    "verizon_dbir_2026": 0.9522,
+    "ransomware_live_2025": 1.0
+   },
+   "crosswalk": {
+    "ibm_xforce_2026": [
+     "Manufacturing"
+    ],
+    "verizon_dbir_2026": [
+     "Manufacturing (31–33)"
+    ],
+    "ransomware_live_2025": [
+     "Manufacturing"
+    ]
+   },
+   "rationale": "Maquinaria e instrumentos = manufactura (NAICS 333, 3345)."
+  },
+  "8": {
+   "pressure": 0.984,
+   "n_sources": 3,
+   "by_source": {
+    "ibm_xforce_2026": 1.0,
+    "verizon_dbir_2026": 0.9522,
+    "ransomware_live_2025": 1.0
+   },
+   "crosswalk": {
+    "ibm_xforce_2026": [
+     "Manufacturing"
+    ],
+    "verizon_dbir_2026": [
+     "Manufacturing (31–33)"
+    ],
+    "ransomware_live_2025": [
+     "Manufacturing"
+    ]
+   },
+   "rationale": "Electrónicos = manufactura de equipos de computación y electrónica (NAICS 334)."
+  },
+  "9": {
+   "pressure": null,
+   "n_sources": 0,
+   "by_source": {
+    "ibm_xforce_2026": null,
+    "verizon_dbir_2026": null,
+    "ransomware_live_2025": null
+   },
+   "crosswalk": {},
+   "rationale": "«Otros» es heterogéneo (incluye discrepancias de datos comerciales, XXXX): sin cruce defendible → sin dato."
+  },
+  "svc_travel": {
+   "pressure": 0.116,
+   "n_sources": 2,
+   "by_source": {
+    "ibm_xforce_2026": null,
+    "verizon_dbir_2026": 0.0837,
+    "ransomware_live_2025": 0.149
+   },
+   "crosswalk": {
+    "verizon_dbir_2026": [
+     "Accommodation (72)"
+    ],
+    "ransomware_live_2025": [
+     "Hospitality"
+    ]
+   },
+   "rationale": "Viajes y turismo ≈ alojamiento y hospitalidad. IBM no la publica (null)."
+  },
+  "svc_transport": {
+   "pressure": 0.238,
+   "n_sources": 3,
+   "by_source": {
+    "ibm_xforce_2026": 0.2888,
+    "verizon_dbir_2026": 0.1809,
+    "ransomware_live_2025": 0.2439
+   },
+   "crosswalk": {
+    "ibm_xforce_2026": [
+     "Transportation"
+    ],
+    "verizon_dbir_2026": [
+     "Transportation (48–49)"
+    ],
+    "ransomware_live_2025": [
+     "Transportation"
+    ]
+   },
+   "rationale": "Servicios de transporte = transporte y logística."
+  },
+  "svc_ict": {
+   "pressure": 0.602,
+   "n_sources": 3,
+   "by_source": {
+    "ibm_xforce_2026": 0.3249,
+    "verizon_dbir_2026": 0.6933,
+    "ransomware_live_2025": 0.7882
+   },
+   "crosswalk": {
+    "ibm_xforce_2026": [
+     "Professional, business and consumer services"
+    ],
+    "verizon_dbir_2026": [
+     "Professional (54)",
+     "Information (51)"
+    ],
+    "ransomware_live_2025": [
+     "Professional Services",
+     "Technology"
+    ]
+   },
+   "rationale": "Servicios empresariales y TIC (código Harvard «ict») = servicios profesionales + información/tecnología."
+  },
+  "svc_financial": {
+   "pressure": 0.768,
+   "n_sources": 3,
+   "by_source": {
+    "ibm_xforce_2026": 0.9747,
+    "verizon_dbir_2026": 1.0,
+    "ransomware_live_2025": 0.3287
+   },
+   "crosswalk": {
+    "ibm_xforce_2026": [
+     "Finance and insurance"
+    ],
+    "verizon_dbir_2026": [
+     "Finance (52)"
+    ],
+    "ransomware_live_2025": [
+     "Financial Services"
+    ]
+   },
+   "rationale": "Seguros y finanzas = finanzas y seguros."
+  },
+  "svc_unspecified": {
+   "pressure": null,
+   "n_sources": 0,
+   "by_source": {
+    "ibm_xforce_2026": null,
+    "verizon_dbir_2026": null,
+    "ransomware_live_2025": null
+   },
+   "crosswalk": {},
+   "rationale": "Servicios no especificados: sin cruce defendible → sin dato."
+  }
+ }
+}

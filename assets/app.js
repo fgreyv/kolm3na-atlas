@@ -21,13 +21,16 @@
   var POP = { major_outage: 1, partial_outage: 0.5, degraded_performance: 0.25, under_maintenance: 0, operational: 0 };
   var SEQ = ['#5a2a1c', '#8a4b23', '#b9822f', '#e2b15a', '#f3f1ea'];
   var DIV = ['#5f8fb0', '#3b5566', '#2a2f2a', '#8a6a33', '#e2b15a'];
+  var PRESS = ['#3b5566', '#5d6b4a', '#b9822f', '#d1603d', '#f0a07a'];
   var LAYERS = {
     kcrci: { name: 'KCRCI', min: 0, max: 100, pal: SEQ, note: 'Índice compuesto NCSI + GCI − penalizaciones' },
     rob: { name: 'Robustecimiento', min: 0, max: 100, pal: SEQ }, ada: { name: 'Adaptabilidad', min: 0, max: 100, pal: SEQ },
     con: { name: 'Conservación', min: 0, max: 100, pal: SEQ }, ant: { name: 'Antifragilidad', min: 0, max: 100, pal: SEQ },
     carbono: { name: 'Carbono (lo humano)', min: 0, max: 100, pal: SEQ }, silicio: { name: 'Silicio (lo tecnológico)', min: 0, max: 100, pal: SEQ },
     balance: { name: 'Balance carbono − silicio', min: -50, max: 50, pal: DIV, lo: '← más silicio', hi: 'más carbono →' },
-    criticalidad: { name: 'Equilibrio adaptación − robustez', min: -50, max: 50, pal: DIV, lo: '← más robustez', hi: 'más adaptación →' }
+    criticalidad: { name: 'Equilibrio adaptación − robustez', min: -50, max: 50, pal: DIV, lo: '← más robustez', hi: 'más adaptación →' },
+    eci: { name: 'ECI · complejidad económica (Harvard)', min: -2.5, max: 2.5, pal: SEQ, dec: 2, lo: '← menos complejidad', hi: 'más complejidad →', econ: true },
+    exposicion: { name: 'Exposición sectorial a amenazas (0–100)', min: 0, max: 100, pal: PRESS, lo: '← rubros menos atacados', hi: 'más atacados →', econ: true }
   };
   var state = { rows: {}, sel: null, globe: null, scope: 'sa', layer: 'kcrci', sortK: 'kcrci', sortDir: -1 };
   var $ = function (id) { return document.getElementById(id); };
@@ -136,11 +139,136 @@
       r.criticalidad = isNum(r.ada) && isNum(r.rob) ? r.ada - r.rob : null;
       r.capPartial.balance = r.capPartial.carbono || r.capPartial.silicio;
       r.capPartial.criticalidad = r.capPartial.ada || r.capPartial.rob;
+      var e = econOf(id), ex = exposure(e);
+      r.eci = e && isNum(e.eci) ? e.eci : null; r.eci_rank = e ? e.eci_rank : null;
+      r.exposicion = ex ? 100 * ex.v : null; r.expCov = ex ? ex.cov : null;
+      r.capPartial.eci = false; r.capPartial.exposicion = !!ex && ex.cov < 0.75;
       state.rows[id] = r;
     });
   }
   function val(r) { return r ? r[state.layer] : null; }
   function isPartial(r) { return r && (state.layer === 'kcrci' ? r.partial : r.capPartial[state.layer]); }
+
+  /* ---------- complejidad económica + amenazas por rubro (exploratorio) ---------- */
+  function econOf(id) { return state.econ && state.econ.countries[id] || null; }
+  function pressOf(key) { var s = state.press && state.press.sectors[key]; return s && isNum(s.pressure) ? s.pressure : null; }
+  function exposure(e) {
+    if (!e || !state.press) return null;
+    var num = 0, cov = 0, best = null;
+    Object.keys(e.sector_shares).forEach(function (k) {
+      var p = pressOf(k), sh = e.sector_shares[k]; if (p === null) return;
+      num += sh * p; cov += sh; if (!best || sh * p > best.c) best = { k: k, c: sh * p, share: sh, p: p };
+    });
+    return cov > 0 ? { v: num / cov, cov: cov, best: best } : null;
+  }
+  function pressColor(p) { return isNum(p) ? color(p * 100, 1, LAYERS.exposicion) : '#3a3f39'; }
+  function inkFor(rgb) {
+    var m = /(\d+),(\d+),(\d+)/.exec(rgb); if (!m) return '#f3f1ea';
+    return (0.299 * m[1] + 0.587 * m[2] + 0.114 * m[3]) > 150 ? '#10120f' : '#f3f1ea';
+  }
+  function squarify(items, W, H) {
+    var out = [], x = 0, y = 0, w = W, h = H, total = items.reduce(function (a, i) { return a + i.v; }, 0), sc = W * H / total;
+    var rest = items.map(function (i) { return { it: i, a: i.v * sc }; }), row = [];
+    var worst = function (r, side) {
+      if (!r.length) return Infinity; var s = 0, mx = 0, mn = Infinity;
+      r.forEach(function (q) { s += q.a; mx = Math.max(mx, q.a); mn = Math.min(mn, q.a); });
+      return Math.max(side * side * mx / (s * s), s * s / (side * side * mn));
+    };
+    var place = function (r) {
+      var s = r.reduce(function (a, q) { return a + q.a; }, 0);
+      if (w >= h) { var cw = s / h, cy = y; r.forEach(function (q) { var ch = q.a / cw; out.push({ it: q.it, x: x, y: cy, w: cw, h: ch }); cy += ch; }); x += cw; w -= cw; }
+      else { var rh = s / w, cx = x; r.forEach(function (q) { var qw = q.a / rh; out.push({ it: q.it, x: cx, y: y, w: qw, h: rh }); cx += qw; }); y += rh; h -= rh; }
+    };
+    while (rest.length) {
+      var side = Math.min(w, h);
+      if (!row.length || worst(row.concat([rest[0]]), side) <= worst(row, side)) row.push(rest.shift());
+      else { place(row); row = []; }
+    }
+    if (row.length) place(row);
+    return out;
+  }
+  function tercile(list, v, hiGood) {
+    var a = list.filter(isNum).sort(function (x, y) { return x - y; }); if (!a.length || !isNum(v)) return null;
+    var lo = a[Math.floor(a.length / 3)], hi = a[Math.floor(2 * a.length / 3)];
+    return v >= hi ? 'alta' : v >= lo ? 'media' : 'baja';
+  }
+  function econReading(id, e, ex) {
+    var S = state.econ.sectors, parts = [], nR = state.econNRanked;
+    if (isNum(e.eci) && e.eci_rank) {
+      var t = e.eci_rank <= nR / 3 ? 'alta' : e.eci_rank <= 2 * nR / 3 ? 'media' : 'baja';
+      parts.push('Complejidad económica <strong>' + t + '</strong> (ECI ' + e.eci.toFixed(2) + ', puesto ' + e.eci_rank + ' de ' + nR + '): ' +
+        (t === 'alta' ? 'canasta exportadora que sugiere una <strong>gran variedad de capacidades productivas</strong>, lectura afín al <em>carbono</em> (saber hacer acumulado en personas y redes).'
+          : t === 'media' ? 'variedad intermedia de capacidades productivas (<em>carbono</em>).'
+            : 'canasta poco diversificada: <strong>menos capacidades productivas</strong> acumuladas (<em>carbono</em> por desarrollar).'));
+    } else parts.push('Sin ECI oficial: el país no está en el ranking de complejidad de Harvard; la lectura de capacidades productivas no aplica.');
+    var t1 = e.top[0];
+    if (t1 && t1.share >= 0.3) parts.push('Alta concentración: ' + esc(t1.name_es) + ' representa el ' + (t1.share * 100).toFixed(0) + ' % de lo exportado.');
+    if (ex) {
+      var all = Object.keys(state.rows).map(function (k) { var r = state.rows[k]; return r.expCov >= 0.75 ? r.exposicion : null; });
+      var te = tercile(all, ex.v * 100);
+      parts.push('Exposición sectorial <strong>' + (te || 's/d') + '</strong> frente al resto de países (' + (ex.v * 100).toFixed(0) + '/100)' +
+        (ex.best ? '; el mayor aporte viene de <em>' + esc(S[ex.best.k].name_es) + '</em> (' + (ex.best.share * 100).toFixed(0) + ' % de lo exportado, presión ' + ex.best.p.toFixed(2) + ')' : '') +
+        (te === 'alta' ? '. La dependencia de rubros muy atacados sugiere <strong>mayor exposición de <em>silicio</em></strong>.' : te === 'baja' ? '. Los rubros dominantes son relativamente menos atacados a nivel global (<em>silicio</em> menos expuesto, no inmune).' : '.') +
+        (ex.cov < 0.75 ? ' Cobertura baja (' + (ex.cov * 100).toFixed(0) + ' % de lo exportado tiene presión sectorial): leer con cautela.' : ''));
+    }
+    return '<p class="small econ-read">' + parts.join(' ') + '</p><p class="small muted">Lectura exploratoria generada solo a partir de los datos: exportaciones ≠ huella digital; la presión por rubro es global, no del país; correlación no implica causalidad.</p>';
+  }
+  function econHTML(id) {
+    if (!state.econ) return state.econErr ? '<p class="small muted">Capa económica no disponible: ' + esc(state.econErr) + '</p>' : '';
+    var e = econOf(id);
+    var head = '<details class="econ" id="econbox"' + (state.econOpen ? ' open' : '') + '><summary><span class="econ-t">Complejidad económica + amenazas por rubro</span>';
+    if (!e) return head + '<span class="small muted"> · sin dato</span></summary><p class="small muted">Harvard Growth Lab no publica comercio por producto para este territorio en ' + esc(state.econ.source.year) + ': sin dato.</p></details>';
+    var ex = exposure(e), S = state.econ.sectors;
+    head += '<span class="small muted"> · ECI ' + (isNum(e.eci) ? e.eci.toFixed(2) + ' (#' + e.eci_rank + ')' : 's/d') + ' · exposición ' + (ex ? (ex.v * 100).toFixed(0) : 's/d') + '</span></summary>';
+    var h = head + '<dl class="econ-dl"><dt>ECI ' + esc(e.year) + ' (Harvard)</dt><dd>' + (isNum(e.eci) ? e.eci.toFixed(2) + ' · puesto ' + e.eci_rank + '/' + state.econNRanked : '<span class="nodata">fuera del ranking oficial</span>') + '</dd>' +
+      '<dt>Exportaciones ' + esc(e.year) + '</dt><dd>US$ ' + (e.exports_usd / 1e9).toFixed(e.exports_usd < 1e10 ? 2 : 1) + ' mil millones' + (e.services_reported === false ? ' <span class="small muted">(sin servicios informados)</span>' : '') + '</dd>' +
+      '<dt>Top ' + e.top.length + ' productos</dt><dd>' + (e.top_share * 100).toFixed(0) + ' % de lo exportado</dd>' +
+      '<dt>Exposición sectorial</dt><dd>' + (ex ? (ex.v * 100).toFixed(1) + '/100 <span class="small muted">(cobertura ' + (ex.cov * 100).toFixed(0) + ' %)</span>' : '<span class="nodata">sin dato</span>') + '</dd></dl>';
+    var items = e.top.map(function (p) { return { v: p.share, p: p }; }), rest = 1 - e.top_share;
+    if (rest > 0.005) items.push({ v: rest, rest: true });
+    var cells = squarify(items, 100, 62).map(function (c) {
+      var p = c.it.p, pr = p ? pressOf(p.sector) : null, bg = c.it.rest ? 'rgba(58,63,57,0.6)' : pressColor(pr), big = c.w * c.h > 120 && c.w > 14;
+      var label = c.it.rest ? 'Resto' : p.name_es, tt = c.it.rest ? 'Resto de la canasta: ' + (rest * 100).toFixed(1) + ' %' :
+        p.name_es + (p.name_es_full ? ' — ' + p.name_es_full : '') + ' (HS ' + p.code + ') · ' + S[p.sector].name_es + ' · ' + (p.share * 100).toFixed(1) + ' % · PCI ' + (isNum(p.pci) ? p.pci.toFixed(2) : 's/d') + ' · presión ' + (pr === null ? 'sin dato' : pr.toFixed(2));
+      return '<div class="tm-c" data-x="' + c.x.toFixed(2) + '" data-y="' + (c.y / 0.62).toFixed(2) + '" data-w="' + c.w.toFixed(2) + '" data-h="' + (c.h / 0.62).toFixed(2) + '" data-bg="' + bg + '" title="' + esc(tt) + '">' +
+        (big ? '<span>' + esc(label) + '<br>' + ((c.it.v) * 100).toFixed(1) + ' %</span>' : '') + '</div>';
+    }).join('');
+    h += '<div class="treemap" role="img" aria-label="Mapa de árbol de los principales productos exportados por ' + esc(state.rows[id] ? state.rows[id].name : id) + ', coloreados por presión de amenazas del rubro; el detalle está en la tabla siguiente">' + cells + '</div>';
+    h += '<div class="press-legend small"><span>presión del rubro:</span><span>0</span><span class="press-bar" id="press-bar"></span><span>1</span><span class="sw sw-none"></span><span>sin dato</span></div>';
+    h += '<div class="scroll"><table class="econ-t"><caption class="sr">Principales productos exportados</caption><thead><tr><th scope="col">Producto (HS92)</th><th scope="col">Peso</th><th scope="col">PCI</th><th scope="col">Presión</th></tr></thead><tbody>' +
+      e.top.map(function (p) {
+        var pr = pressOf(p.sector);
+        return '<tr><th scope="row" title="' + esc(p.name_es_full || p.name_es) + '"><span class="dot" data-bg="' + pressColor(pr) + '"></span>' + esc(p.name_es) + '<br><span class="small muted">' + esc(p.code) + ' · ' + esc(S[p.sector].name_es) + '</span></th><td>' + (p.share * 100).toFixed(1) + ' %</td><td>' + (isNum(p.pci) ? p.pci.toFixed(2) : '<span class="nodata">s/d</span>') + '</td><td>' + (pr === null ? '<span class="nodata">sin dato</span>' : pr.toFixed(2)) + '</td></tr>';
+      }).join('') + '</tbody></table></div>';
+    h += econReading(id, e, ex);
+    h += '<p class="small muted">Fuente: <a href="https://atlas.hks.harvard.edu/">Harvard Growth Lab, Atlas of Economic Complexity</a> (HS92 4 dígitos + servicios, ' + esc(e.year) + '). Presión por rubro: IBM X-Force 2026, Verizon DBIR 2026, ransomware.live 2025 (ver <a href="#met-econ">metodología</a>).</p></details>';
+    return h;
+  }
+  function paintEcon() {
+    var box = $('econbox'); if (!box) return;
+    box.querySelectorAll('.tm-c').forEach(function (c) {
+      c.style.left = c.getAttribute('data-x') + '%'; c.style.top = c.getAttribute('data-y') + '%';
+      c.style.width = c.getAttribute('data-w') + '%'; c.style.height = c.getAttribute('data-h') + '%';
+      c.style.background = c.getAttribute('data-bg'); c.style.color = inkFor(c.getAttribute('data-bg'));
+    });
+    box.querySelectorAll('.dot').forEach(function (d) { d.style.background = d.getAttribute('data-bg'); });
+    var pb = $('press-bar'); if (pb) pb.style.background = 'linear-gradient(90deg,' + PRESS.join(',') + ')';
+    box.addEventListener('toggle', function () { state.econOpen = box.open; });
+  }
+  function renderPressTable() {
+    var P = state.press, S = state.econ && state.econ.sectors; if (!P || !S || !$('presstable')) return;
+    var src = Object.keys(P.sources);
+    document.querySelector('#presstable thead tr').innerHTML = '<th scope="col">Rubro (Harvard)</th>' + src.map(function (k) { return '<th scope="col">' + esc(P.sources[k].name.split(' — ')[0].replace('Threat Intelligence Index', 'X-Force').replace('Data Breach Investigations Report (DBIR)', 'DBIR')) + '</th>'; }).join('') + '<th scope="col">Presión</th><th scope="col">Cruce y criterio</th>';
+    document.querySelector('#presstable tbody').innerHTML = Object.keys(P.sectors).map(function (k) {
+      var s = P.sectors[k];
+      return '<tr><th scope="row">' + esc(S[k] ? S[k].name_es : k) + '</th>' + src.map(function (f) {
+        var v = s.by_source[f]; return '<td>' + (v === null ? '<span class="nodata">—</span>' : v.toFixed(2) + '<br><span class="muted">' + esc((s.crosswalk[f] || []).join(' + ')) + '</span>') + '</td>';
+      }).join('') + '<td><strong>' + (s.pressure === null ? '<span class="nodata">sin dato</span>' : s.pressure.toFixed(2)) + '</strong></td><td>' + esc(s.rationale) + '</td></tr>';
+    }).join('');
+    $('presssrc').innerHTML = src.map(function (k) { var s = P.sources[k]; return '<li><a href="' + esc(s.url) + '">' + esc(s.name) + '</a> · ' + esc(s.data_period) + ' · ' + esc(s.metric) + ' · alcance: ' + esc(s.scope) + '</li>'; }).join('') +
+      '<li>Contexto no usado en el cálculo: <a href="' + esc(P.context_not_used.url) + '">' + esc(P.context_not_used.name) + '</a>. ' + esc(P.context_not_used.why) + '</li>';
+    $('econsrc').innerHTML = 'Comercio y complejidad: ' + esc(state.econ.source.name) + ' · ' + esc(state.econ.source.classification) + ' · año ' + esc(state.econ.source.year) + ' (publicado ' + esc(String(state.econ.source.published).slice(0, 10)) + ', versión de datos ' + esc(state.econ.source.data_version) + ') · ' + Object.keys(state.econ.countries).length + ' países · generado ' + when(state.econ.generated) + '.';
+  }
 
   /* ---------- UI ---------- */
   function badge(feed) {
@@ -149,10 +277,11 @@
   }
   function renderLegend() {
     var L = LAYERS[state.layer], stops = L.pal.map(function (c, i) { return c + ' ' + (i * 100 / (L.pal.length - 1)) + '%'; }).join(',');
-    var ticks = [0, 0.25, 0.5, 0.75, 1].map(function (f) { var v = L.min + f * (L.max - L.min); return '<span>' + (v > 0 && L.min < 0 ? '+' : '') + Math.round(v) + '</span>'; }).join('');
+    var ticks = [0, 0.25, 0.5, 0.75, 1].map(function (f) { var v = L.min + f * (L.max - L.min); return '<span>' + (v > 0 && L.min < 0 ? '+' : '') + (L.dec ? v.toFixed(1) : Math.round(v)) + '</span>'; }).join('');
     $('legend').innerHTML = '<div class="legend-title">' + esc(L.name) + '</div><div class="legend-bar" id="legend-bar"></div><div class="legend-scale">' + ticks + '</div>' +
       (L.lo ? '<div class="legend-scale small"><span>' + esc(L.lo) + '</span><span>' + esc(L.hi) + '</span></div>' : '') +
-      '<div class="legend-row"><span class="sw sw-partial"></span> parcial: falta NCSI o GCI (tono translúcido)</div>' +
+      (L.econ ? (state.layer === 'exposicion' ? '<div class="legend-row"><span class="sw sw-partial"></span> cobertura &lt; 75 % de lo exportado (translúcido)</div>' : '') + '<div class="legend-row small">Harvard Growth Lab ' + (state.econ ? esc(state.econ.source.year) : '') + (state.layer === 'eci' ? ' · solo países del ranking oficial' : ' · presión global por rubro, exploratoria') + '</div>' :
+      '<div class="legend-row"><span class="sw sw-partial"></span> parcial: falta NCSI o GCI (tono translúcido)</div>') +
       '<div class="legend-row"><span class="sw sw-none"></span> sin dato / no evaluado</div>' +
       '<div class="legend-row"><span class="sw sw-dot"></span> Estado pequeño (punto)</div>' +
       '<div class="legend-note">Altura ∝ valor de la capa</div>';
@@ -192,7 +321,7 @@
     var r = state.rows[id]; state.sel = id;
     if (!r) {
       var f = state.geo.features.filter(function (x) { return x.properties.id === id; })[0];
-      $('detail').innerHTML = '<h2>' + esc(f ? f.properties.name_es : id) + '</h2><p class="muted">Territorio no evaluado por NCSI ni por ITU GCI 2024: sin dato.</p>'; return;
+      $('detail').innerHTML = '<h2>' + esc(f ? f.properties.name_es : id) + '</h2><p class="muted">Territorio no evaluado por NCSI ni por ITU GCI 2024: sin dato.</p>' + (econOf(id) ? econHTML(id) : ''); paintEcon(); return;
     }
     var c = r.c, p = c.gci_pillars;
     var h = '<h2>' + esc(r.name) + (r.partial ? '<span class="badge snap">parcial</span>' : '') + '</h2>' +
@@ -214,9 +343,11 @@
     h += '<h3 class="caps-h">Más Carbono, Menos Silicio</h3>' + bar('Carbono (lo humano)', r.carbono, r.capPartial.carbono) + bar('Silicio (lo tecnológico)', r.silicio, r.capPartial.silicio) +
       '<p class="small">Balance carbono − silicio: <strong>' + (isNum(r.balance) ? (r.balance > 0 ? '+' : '') + r.balance.toFixed(1) : 'sin dato') + '</strong> · Equilibrio adaptación − robustez: <strong>' + (isNum(r.criticalidad) ? (r.criticalidad > 0 ? '+' : '') + r.criticalidad.toFixed(1) : 'sin dato') + '</strong></p>';
     (c.notes || []).forEach(function (n) { h += '<p class="small muted">' + esc(n) + '</p>'; });
+    h += econHTML(id);
     h += '<p class="small muted">Fuentes: <a href="https://ncsi.ega.ee/ncsi-index/">NCSI</a>' + (c.ncsi_version ? ' (versión ' + esc(c.ncsi_version) + ')' : '') + ' · <a href="' + esc(state.rank.sources.gci.url) + '">ITU GCI 2024 (Data360)</a></p>';
     $('detail').innerHTML = h;
     $('detail').querySelectorAll('.cap-b span').forEach(function (s) { s.style.width = s.getAttribute('data-w') + '%'; });
+    paintEcon();
     $('country').value = id;
   }
   function renderTop() {
@@ -226,7 +357,7 @@
     $('toplabel').textContent = 'Ordenado por: ' + L.name + (state.scope === 'world' ? ' (sin parciales)' : '');
     $('top').innerHTML = ids.slice(0, state.scope === 'sa' ? 12 : 15).map(function (id) {
       var r = state.rows[id], v = val(r);
-      return '<li><button type="button" class="linkbtn" data-id="' + id + '">' + esc(r.name) + (isPartial(r) ? ' <span class="small muted">(parcial)</span>' : '') + '<span class="val">' + (L.min < 0 && v > 0 ? '+' : '') + v.toFixed(1) + '</span></button></li>';
+      return '<li><button type="button" class="linkbtn" data-id="' + id + '">' + esc(r.name) + (isPartial(r) ? ' <span class="small muted">(parcial)</span>' : '') + '<span class="val">' + (L.min < 0 && v > 0 ? '+' : '') + v.toFixed(L.dec || 1) + '</span></button></li>';
     }).join('');
   }
   function renderTable() {
@@ -241,7 +372,7 @@
     document.querySelector('#table tbody').innerHTML = ids.map(function (id) {
       var r = state.rows[id], cell = function (key) { return '<td>' + fmt(r[key]) + '</td>'; };
       return '<tr tabindex="0" data-id="' + id + '"><th scope="row">' + esc(r.name) + (r.partial ? ' <span class="small muted">(parcial)</span>' : '') + '</th>' + cell('kcrci') + '<td>' + fmt(r.ncsi, 2) + '</td><td>' + (r.ncsi_rank || '<span class="nodata">sin dato</span>') + '</td><td>' + fmt(r.gci, 2) + '</td><td>' + (r.gci_tier || '<span class="nodata">sin dato</span>') + '</td>' +
-        cell('rob') + cell('ada') + cell('con') + cell('ant') + cell('carbono') + cell('silicio') + '<td>' + (r.pcf === null ? '—' : r.pcf.toFixed(2)) + '</td></tr>';
+        cell('rob') + cell('ada') + cell('con') + cell('ant') + cell('carbono') + cell('silicio') + '<td>' + (r.pcf === null ? '—' : r.pcf.toFixed(2)) + '</td><td>' + fmt(r.eci, 2) + '</td><td>' + fmt(r.exposicion) + (r.capPartial.exposicion ? '*' : '') + '</td></tr>';
     }).join('');
   }
   function renderSelect() {
@@ -262,6 +393,7 @@
   function stamps() {
     var s = state.rank.sources, errs = [].concat(state.kev.errors, state.cfs.errors, state.cfi.errors);
     $('stamps').innerHTML = 'NCSI recuperado: ' + when(s.ncsi.retrieved) + ' · fichas NCSI: ' + when(s.ncsi.detail_retrieved) + ' · GCI (Data360): ' + when(s.gci.retrieved) + ' · rankings.json: ' + when(state.rank.generated) +
+      ' · comercio Harvard: ' + (state.econ ? esc(state.econ.source.year) + ' (generado ' + when(state.econ.generated) + ')' : 'no cargado') + ' · presión por rubro: ' + (state.press ? when(state.press.generated) : 'no cargada') +
       ' · KEV: ' + (state.kev.src ? esc(state.kev.src.label) : 'sin datos') + ' · Cloudflare: ' + (state.cfs.src ? esc(state.cfs.src.label) : 'sin datos') +
       (errs.length ? '<br>Intentos fallidos: ' + esc(errs.join(' · ')) : '');
   }
@@ -272,7 +404,7 @@
   function alt(r) { var L = LAYERS[state.layer], v = val(r); return isNum(v) ? 0.006 + (v - L.min) / (L.max - L.min) * 0.07 : 0.004; }
   function tip(id, fallback) {
     var r = state.rows[id], v = val(r), L = LAYERS[state.layer];
-    return '<div class="gtip"><b>' + esc(r ? r.name : fallback) + '</b><br>' + esc(L.name) + ': ' + (isNum(v) ? (L.min < 0 && v > 0 ? '+' : '') + v.toFixed(1) : 'sin dato') + (isPartial(r) ? ' (parcial)' : '') + '</div>';
+    return '<div class="gtip"><b>' + esc(r ? r.name : fallback) + '</b><br>' + esc(L.name) + ': ' + (isNum(v) ? (L.min < 0 && v > 0 ? '+' : '') + v.toFixed(L.dec || 1) : 'sin dato') + (isPartial(r) ? ' (parcial)' : '') + '</div>';
   }
   function smallPoints() { return Object.keys(state.rows).filter(function (id) { return state.rows[id].c.point; }).map(function (id) { return { id: id, lat: state.rows[id].c.point.lat, lng: state.rows[id].c.point.lng }; }); }
   function initGlobe() {
@@ -367,6 +499,7 @@
       state.kev = { data: null, src: null, errors: [] }; state.cfs = { data: null, src: null, errors: [] }; state.cfi = { data: null, src: null, errors: [] };
       var h = location.hash.replace('#', '').toUpperCase(); state.sel = /^[A-Z]{3}$/.test(h) && state.rank.countries[h] ? h : 'CHL';
       var lq = Q.get('capa'); if (lq && LAYERS[lq]) { state.layer = lq; $('layer').value = lq; }
+      state.econOpen = Q.get('econ') === '1';
       compute(); renderSelect(); renderMapTable(); renderLegend(); bind();
       try {
         if (Q.get('modo') === '2d') init2D('forzada por parámetro');
@@ -375,6 +508,11 @@
         else { initGlobe(); $('loading').hidden = true; }
       } catch (e) { init2D('error del globo: ' + e.message); }
       renderAll(); paint();
+      Promise.all([fetchJSON('data/economic-complexity.json', 30000), fetchJSON('data/sector-threat-pressure.json')]).then(function (x) {
+        state.econ = x[0]; state.press = x[1];
+        state.econNRanked = x[0].source.n_ranked || Object.keys(x[0].countries).filter(function (k) { return x[0].countries[k].eci_rank; }).length;
+        renderAll(); renderPressTable(); renderLegend(); paint(); document.body.setAttribute('data-econ', '1');
+      }).catch(function (err) { state.econErr = err.message; renderDetail(state.sel); document.body.setAttribute('data-econ', 'error'); });
       return Promise.all([firstOk(FEEDS.kev), firstOk(FEEDS.cfSummary), firstOk(FEEDS.cfIncidents)]);
     })
     .then(function (f) {

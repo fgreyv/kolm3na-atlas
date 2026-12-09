@@ -5,7 +5,7 @@ ciber resilientes del modelo Kolm3na** (robustecimiento, adaptabilidad, conserva
 **Más Carbono, Menos Silicio**. Indicador exploratorio del laboratorio informal 0rnitorrinco Labs, derivado del libro
 [*Más Carbono, Menos Silicio – Cuaderno uno*](https://fgreyv.github.io/mas-carbono-menos-silicio/).
 
-**Sitio:** https://fgreyv.github.io/kolm3na-atlas/ · parámetros: `?capa=rob|ada|con|ant|carbono|silicio|balance|criticalidad`,
+**Sitio:** https://fgreyv.github.io/kolm3na-atlas/ · parámetros: `?capa=rob|ada|con|ant|carbono|silicio|balance|criticalidad|eci|exposicion`, `?econ=1` (abre la sección económica),
 `?modo=2d`, `#CHL` (país inicial), `?kev=directo` (intenta cisa.gov; ver CORS).
 
 Sitio estático sin build. Globe.gl y fronteras van en el repositorio (`vendor/`, `data/`): no depende de CDNs para dibujar.
@@ -79,6 +79,53 @@ la frase del cap. 4: los sistemas adaptativos complejos se mueven entre la robus
 estos se le conoce como criticalidad». La lente carbono/silicio sigue la conclusión del libro de «desplazar el foco
 tradicionalmente centrado en la tecnología (el silicio) hacia una visión que privilegie lo humano (el carbono)». Todas las
 citas fueron verificadas literalmente contra `docs/` del repositorio del libro.
+
+## Capa «Complejidad Económica + Amenazas por Rubro» (exploratoria)
+
+Capa complementaria que **no modifica el KCRCI ni las capacidades**. Al seleccionar un país, el panel muestra una sección
+plegable con su ECI (y puesto en el ranking oficial de Harvard), sus 10 principales productos exportados (peso, PCI y presión
+de amenazas del rubro) como mapa de árbol y tabla, un índice de **exposición sectorial** y una lectura Kolm3na breve generada
+solo con los datos. El globo y la tabla suman dos capas/columnas: `eci` y `exposicion`.
+
+**Lectura Kolm3na (interpretación del atlas, no del libro):** complejidad económica ≈ variedad de capacidades productivas
+(saber hacer humano acumulado, *carbono*); dependencia de rubros muy atacados ≈ mayor exposición de *silicio*.
+
+| Archivo | Contenido | Origen |
+|---|---|---|
+| `data/economic-complexity.json` | ISO3 → ECI, rank, exportaciones, top 10 productos (HS92 4 dígitos + servicios: código, nombre, rubro, peso, PCI), participación por rubro, HHI | Harvard Growth Lab, Atlas of Economic Complexity — API GraphQL pública (`/api/graphql` y `/api/countries/graphql`), año 2024 |
+| `data/sector-threat-pressure.json` | rubro → presión 0–1, valores por fuente, cruce rubro → industria y criterio | IBM X-Force 2026, Verizon DBIR 2026 (Tabla 3), ransomware.live 2025 |
+
+**Fórmulas**
+```
+Peso(producto)       = exportación del producto / exportación total del país (bienes + servicios informados), año 2024
+p_f(i)               = valor_f(i) / máx_j valor_f(j)          por fuente f e industria i (0–1)
+Presión(rubro)       = promedio de p_f del cruce rubro → industria (solo fuentes que publican esa industria; si ninguna: null = «sin dato»)
+Exposición sectorial = 100 · Σ peso_rubro · Presión(rubro) / Σ peso_rubro con dato      cobertura = Σ peso_rubro con dato (< 75 % → «*»)
+```
+Rubros: los 10 sectores de bienes de Harvard (el capítulo HS 71 —oro, plata, diamantes, joyería— se separa como «2p» porque
+mezcla minería y manufactura) y las 5 categorías de servicios. «Otros» y «servicios no especificados» quedan sin dato.
+ECI: solo países del ranking oficial de complejidad (145); el resto muestra «fuera del ranking oficial». Secundaria: OEC
+(oec.world) sirve para contrastar manualmente; no se usa en el JSON.
+
+**Actualizar**
+```bash
+python3 scripts/update_economic_complexity.py            # último año publicado por Harvard (~6 min, 1 consulta por país)
+python3 scripts/update_economic_complexity.py --year 2024 --countries CHL,ARG   # prueba rápida
+python3 scripts/build_sector_pressure.py                 # tras editar SOURCES/CROSSWALK con la nueva edición de cada informe
+git add data scripts && git commit -m "Actualiza capa de complejidad económica" && git push
+```
+Para la presión por rubro, cuando salga una nueva edición (IBM ~feb., DBIR ~abr.–may., ransomware.live anual) transcribe
+los valores en `SOURCES` de `scripts/build_sector_pressure.py`, cita URL y período, y vuelve a generar. Harvard publica
+datos una vez al año, así que no hace falta un refresco diario. Si se quiere automatizar, se podría añadir al paso
+semanal del workflow (`.github/workflows/update-data.yml`) un `python3 scripts/update_economic_complexity.py` con la misma
+validación de «no sobrescribir si viene incompleto» (el script ya sale con error si obtiene menos de la mitad de los países);
+no se hizo para no tocar el workflow.
+
+**Limitaciones:** exportaciones ≠ huella digital; las estadísticas sectoriales son globales y arrastran el sesgo de cada
+fuente (clientes de IBM, contribuyentes de Verizon, reclamos de grupos de ransomware), no la situación de cada país;
+la mayoría de los bienes cae en «manufactura» y comparte presión; el cruce Harvard → industria es aproximado; correlación
+no implica causalidad. ENISA Threat Landscape 2025 se cita como contexto pero no entra al cálculo (solo UE y dominado por
+DDoS contra administración pública). Datos de Harvard: CC0 1.0 en Harvard Dataverse (doi:10.7910/DVN/T4CHWJ), con cita solicitada: *Growth Lab at Harvard University. The Atlas of Economic Complexity. https://atlas.hks.harvard.edu*.
 
 ## Datos y verificación
 
@@ -169,4 +216,5 @@ Candidatos: EPSS (`api.first.org/data/v1/epss`), estados de AWS/Azure/GCP. Cloud
 
 ## Licencias
 Código: MIT. Textos: CC BY-NC-SA 4.0. Datos: según cada fuente (NCSI © e-Governance Academy; GCI © ITU, CC BY-NC-SA 3.0 IGO
-vía Banco Mundial; KEV y Cloudflare Status, información pública). globe.gl © Vasco Asturiano (MIT).
+vía Banco Mundial; KEV y Cloudflare Status, información pública; Atlas of Economic Complexity (Harvard Growth Lab;
+datos CC0 1.0, cita solicitada); cifras sectoriales citadas de IBM, Verizon y ransomware.live). globe.gl © Vasco Asturiano (MIT).
