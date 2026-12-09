@@ -28,7 +28,9 @@ h2{font-size:1rem;margin:0 0 .5rem;color:var(--laton);font-weight:600}
 .sw-none{background:#3a3f39}
 .viewtoggle{position:absolute;right:1rem;top:1rem;display:flex;gap:.4rem}
 button{background:var(--musgo);color:var(--papel);border:1px solid var(--linea);border-radius:6px;padding:.35rem .7rem;font:inherit;font-size:.82rem;cursor:pointer}
-button:hover,button[aria-pressed=true],.tab.active{border-color:var(--laton);color:var(--laton)}
+button[aria-pressed=true],.tab.active{border-color:var(--laton);color:var(--laton)}
+@media (hover:hover){button:hover{border-color:var(--laton);color:var(--laton)}}
+button[aria-pressed=true]{background:rgba(226,177,90,.14)}
 .panel{border-left:1px solid var(--linea);background:var(--musgo);padding:1rem;overflow-y:auto;max-height:calc(100vh - 64px)}
 .lbl{display:block;font-size:.8rem;color:var(--muted);margin-bottom:.25rem}
 select{width:100%;background:var(--tinta);color:var(--papel);border:1px solid var(--linea);border-radius:6px;padding:.45rem;font:inherit}
@@ -108,3 +110,4 @@ table.econ-t tbody tr:hover{background:none;cursor:default}
 .econ-t .dot{display:inline-block;width:9px;height:9px;border-radius:2px;margin-right:.3rem}
 .econ-read{margin:.5rem 0 .2rem}
 table.econ-t td{white-space:nowrap}
+#map2d path.sel{stroke:#f3f1ea;stroke-width:1.2}
