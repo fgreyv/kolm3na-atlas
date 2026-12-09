@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; connect-src 'self' https://www.cisa.gov https://raw.githubusercontent.com https://www.cloudflarestatus.com; worker-src 'self' blob:; object-src 'none'; base-uri 'self'; form-action 'none'">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<title>Atlas Kolm3na de Complejidad Cibernética · KCRCI</title>
+<meta name="description" content="Atlas interactivo del Índice Kolm3na de Resiliencia Cibernética Compleja (KCRCI): NCSI + ITU GCI 2024, penalizado por estrés de plataformas críticas (Cloudflare) y presión de amenazas (CISA KEV).">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<header class="top">
+  <div class="brand">
+    <span class="mark">K3</span>
+    <div>
+      <h1>Atlas Kolm3na de Complejidad Cibernética</h1>
+      <p class="sub">Índice Kolm3na de Resiliencia Cibernética Compleja (KCRCI) · laboratorio informal 0rnitorrinco Labs</p>
+    </div>
+  </div>
+  <nav class="links">
+    <a href="https://fgreyv.github.io/mas-carbono-menos-silicio/04-modelo-kolm3na/">Modelo Kolm3na</a>
+    <a href="#metodo">Método</a>
+    <a href="https://github.com/fgreyv/kolm3na-atlas">Código y datos</a>
+  </nav>
+</header>
+
+<main class="layout">
+  <section class="stage" aria-label="Globo">
+    <div id="globe" role="img" aria-label="Globo terráqueo con países coloreados según KCRCI"></div>
+    <div id="map2d" hidden></div>
+    <div id="loading" class="loading">Cargando globo y datos…</div>
+    <div class="legend" id="legend">
+      <div class="legend-title">KCRCI (0–100)</div>
+      <div class="legend-bar"></div>
+      <div class="legend-scale"><span>0</span><span>25</span><span>50</span><span>75</span><span>100</span></div>
+      <div class="legend-row"><span class="sw sw-partial"></span> parcial: falta NCSI o GCI (tono translúcido)</div>
+      <div class="legend-row"><span class="sw sw-none"></span> sin dato</div>
+      <div class="legend-note">Altura del país ∝ KCRCI</div>
+    </div>
+    <div class="viewtoggle">
+      <button type="button" id="btn-sa">América del Sur</button>
+      <button type="button" id="btn-world">Mundo</button>
+      <button type="button" id="btn-rotate" aria-pressed="true">Rotación</button>
+    </div>
+  </section>
+
+  <aside class="panel" aria-label="Panel lateral">
+    <label class="lbl" for="country">País</label>
+    <select id="country"></select>
+
+    <div id="detail" class="card detail" aria-live="polite"></div>
+
+    <div class="card">
+      <h2>Señales en línea <span class="muted small">(real vs. ruido)</span></h2>
+      <div id="signals"></div>
+    </div>
+
+    <div class="card">
+      <div class="tabs" role="tablist">
+        <button type="button" role="tab" class="tab active" data-scope="sa">Top América del Sur</button>
+        <button type="button" role="tab" class="tab" data-scope="world">Top mundial</button>
+      </div>
+      <ol id="top" class="top-list"></ol>
+    </div>
+  </aside>
+</main>
+
+<section class="tablewrap" aria-label="Tabla de países">
+  <h2>Tabla completa</h2>
+  <p class="muted small">Ordenable por columna. Los países con “sin dato” no tienen un valor verificado en la fuente oficial; no se estiman.</p>
+  <div class="scroll"><table id="table"><thead><tr>
+    <th data-k="name">País</th><th data-k="kcrci">KCRCI</th><th data-k="base">Base</th>
+    <th data-k="ncsi">NCSI</th><th data-k="ncsi_rank">Rank NCSI</th><th data-k="gci">GCI 2024</th><th data-k="gci_tier">Nivel GCI</th>
+    <th data-k="pcf">Pen. plataforma</th><th data-k="pkev">Pen. amenazas</th></tr></thead><tbody></tbody></table></div>
+</section>
+
+<section id="metodo" class="method">
+  <h2>Método del KCRCI</h2>
+  <pre class="formula">Base   = (0,55 · NCSI + 0,40 · GCI2024) / 0,95
+KCRCI  = max(0, Base − P_plataforma − P_amenazas)
+
+P_amenazas   = min(8, 0,15 · KEV₃₀ + 0,35 · KEVransom₃₀)          (global, CISA KEV)
+P_plataforma = min(4, Σ impacto de incidentes Cloudflare sin resolver)   (global)
+             + min(3, Σ estado de PoPs Cloudflare del país)              (local)
+  impacto: none 0,5 · minor 1 · major 2 · critical 3
+  PoP: major_outage 1 · partial_outage 0,5 · degraded_performance 0,25 · under_maintenance 0</pre>
+  <ul class="small">
+    <li><strong>El 5 % restante:</strong> no se asigna a ninguna fuente. Las ponderaciones 55/40 se renormalizan dividiendo por 0,95 (equivale a 57,9 % NCSI y 42,1 % GCI), de modo que la base queda en 0–100. Queda reservado para un componente futuro (p. ej., capacidad local de respuesta).</li>
+    <li><strong>Parcial:</strong> si falta NCSI o GCI verificado, la base usa solo el componente disponible y el país se marca como “parcial”. Si faltan ambos: “sin dato”.</li>
+    <li><strong>KEV no está geolocalizado:</strong> la presión de amenazas es la misma para todos los países; mide el clima global de explotación activa, no la exposición de cada país.</li>
+    <li><strong>Ruido:</strong> el total histórico del catálogo KEV y los mantenimientos programados de Cloudflare se muestran como contexto pero no penalizan.</li>
+    <li>NCSI: e-Governance Academy (Estonia), ranking público <a href="https://ncsi.ega.ee/ncsi-index/">ncsi.ega.ee</a>. GCI 2024: ITU, 5.ª edición; ITU publica niveles (tiers), no un ranking, y no respalda rankings alternativos. El puntaje GCI aquí es la suma de los cinco pilares del perfil de país del informe.</li>
+    <li>El KCRCI es un indicador exploratorio del laboratorio, no una métrica oficial de NCSI ni de ITU.</li>
+  </ul>
+  <p class="small muted" id="stamps"></p>
+</section>
+
+<footer class="foot small muted">
+  Kolm3na · <a href="https://fgreyv.github.io/mas-carbono-menos-silicio/">Más Carbono, Menos Silicio</a> · Freddy V. Grey ·
+  Globo: <a href="https://github.com/vasturiano/globe.gl">globe.gl</a> (MIT) · Fronteras: Natural Earth (dominio público).
+  Las fronteras representadas no implican posición alguna.
+</footer>
+
+<script src="vendor/globe.gl-2.46.2.min.js"></script>
+<script src="assets/app.js"></script>
+</body>
+</html>
