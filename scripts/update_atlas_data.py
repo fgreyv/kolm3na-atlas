@@ -15,7 +15,7 @@ Fuentes:
         data/gci2024_profiles.json = transcripción manual de perfiles del PDF, usada como verificación cruzada
 No usa credenciales ni secretos.
 """
-import argparse, datetime as dt, html, json, re, sys, urllib.request
+import argparse, datetime as dt, html, json, os, re, sys, urllib.request
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -38,9 +38,47 @@ def get(url):
         return r.read().decode("utf-8")
 
 
+STAMP_KEYS = {"retrieved", "detail_retrieved", "snapshotRetrieved", "generated"}
+STATUS = {}  # archivo -> "nuevo" | "actualizado" | "sin cambios" | "rechazado"
+
+
+def _strip(o):
+    if isinstance(o, dict):
+        return {k: _strip(v) for k, v in o.items() if k not in STAMP_KEYS}
+    if isinstance(o, list):
+        return [_strip(v) for v in o]
+    return o
+
+
 def save(name, obj):
-    (DATA / name).write_text(json.dumps(obj, ensure_ascii=False, separators=(",", ":")) + "\n", encoding="utf-8")
+    """Escribe solo si el contenido cambió (ignorando sellos de tiempo). Así un refresco sin novedades
+    no genera commits y el sello indica cuándo cambió la fuente por última vez."""
+    path = DATA / name
+    if path.exists():
+        try:
+            if _strip(json.loads(path.read_text(encoding="utf-8"))) == _strip(obj):
+                STATUS[name] = "sin cambios"; print("sin cambios", name); return
+            STATUS[name] = "actualizado"
+        except Exception:  # noqa: BLE001  archivo previo ilegible: se reemplaza
+            STATUS[name] = "nuevo"
+    else:
+        STATUS[name] = "nuevo"
+    path.write_text(json.dumps(obj, ensure_ascii=False, separators=(",", ":")) + "\n", encoding="utf-8")
     print("ok", name)
+
+
+def reject(name, reason):
+    STATUS[name] = "rechazado"; print(f"RECHAZADO {name}: {reason}. Se conserva el archivo anterior.", file=sys.stderr)
+
+
+def prev_count(name, *keys):
+    try:
+        d = json.loads((DATA / name).read_text(encoding="utf-8"))
+        for k in keys:
+            d = d[k]
+        return len(d) if isinstance(d, (list, dict)) else d
+    except Exception:  # noqa: BLE001
+        return None
 
 
 def iso2to3():
@@ -61,8 +99,9 @@ def update_ncsi():
             print("sin ISO3 para", iso2, name, file=sys.stderr); continue
         out[iso3] = {"name": html.unescape(name).strip(), "rank": int(rank), "score": float(score),
                      "ddl": float(ddl.group(1)) if ddl else None}
-    if len(out) < 100:
-        sys.exit(f"NCSI: solo {len(out)} filas; ¿cambió el HTML? No se sobrescribe.")
+    prev = prev_count("ncsi.json", "countries")
+    if len(out) < 100 or (prev and len(out) < 0.9 * prev):
+        reject("ncsi.json", f"solo {len(out)} filas (antes {prev}); ¿cambió el HTML?"); return
     save("ncsi.json", {"source": NCSI_URL, "retrieved": now(), "count": len(out), "countries": out})
 
 
@@ -95,6 +134,11 @@ def update_ncsi_detail():
             "categories": {k: round(100 * int(c[2]) / int(c[3]), 2) for k, c in zip(NCSI_CATS, cats)},
             "raw": [[int(c[2]), int(c[3])] for c in cats]}
         time.sleep(0.4)
+    prev = prev_count("ncsi_detail.json", "countries")
+    if len(out) < 100 or (prev and len(out) < 0.9 * prev):
+        reject("ncsi_detail.json", f"solo {len(out)} fichas (antes {prev}); problemas: {problems[:5]}"); return
+    if problems:
+        print(f"aviso ncsi-detail: {len(problems)} fichas con problemas: {problems[:10]}", file=sys.stderr)
     save("ncsi_detail.json", {"source": "https://ncsi.ega.ee/country/<iso2>/", "retrieved": now(),
                               "categories": NCSI_CATS, "count": len(out), "problems": problems, "countries": out})
 
@@ -129,8 +173,10 @@ def update_gci():
             print("aviso: suma de pilares != total", iso3, file=sys.stderr)
         out[iso3] = {"name": v["_name"], "overall": total, "tier": tier(v["GCI_OVRL_SCRE"]), "pillars": pil,
                      "sub": {k: round(v[c], 4) for k, c in GCI_SUB.items() if c in v}}
-    if len(out) < 190:
-        sys.exit(f"GCI: solo {len(out)} países; no se sobrescribe.")
+    prev = prev_count("gci2024.json", "countries")
+    bad = [k for k, v in out.items() if abs(sum(v["pillars"].values()) - v["overall"]) > 0.06]
+    if len(out) < 190 or (prev and len(out) < 0.9 * prev) or len(bad) > 5:
+        reject("gci2024.json", f"{len(out)} países (antes {prev}), {len(bad)} con suma de pilares != total"); return
     save("gci2024.json", {"source": "https://data360.worldbank.org/en/int/dataset/ITU_GCI",
                           "files": WB.format("<INDICADOR>"), "original": "ITU, Global Cybersecurity Index 2024",
                           "license": "CC BY-NC-SA 3.0 IGO", "retrieved": now(), "count": len(out), "countries": out})
@@ -138,15 +184,25 @@ def update_gci():
 
 def update_kev():
     d = json.loads(get(KEV_URL))
-    vul = [{k: v.get(k) for k in KEV_FIELDS} for v in d["vulnerabilities"]]
+    vul = [{k: v.get(k) for k in KEV_FIELDS} for v in d.get("vulnerabilities", []) if v.get("cveID")]
+    prev = prev_count("kev.json", "vulnerabilities")
+    if len(vul) < 1000 or (prev and len(vul) < 0.9 * prev) or d.get("count", len(vul)) != len(d.get("vulnerabilities", [])):
+        reject("kev.json", f"{len(vul)} vulnerabilidades (antes {prev})"); return
     save("kev.json", {"title": d.get("title"), "catalogVersion": d.get("catalogVersion"),
                       "dateReleased": d.get("dateReleased"), "count": len(vul),
                       "snapshotRetrieved": now(), "source": KEV_URL, "vulnerabilities": vul})
 
 
 def update_cloudflare():
-    s = json.loads(get(CF_SUMMARY)); s["snapshotRetrieved"] = now(); save("cloudflare-summary.json", s)
+    s = json.loads(get(CF_SUMMARY))
+    prev = prev_count("cloudflare-summary.json", "components")
+    if len(s.get("components", [])) < 100 or (prev and len(s["components"]) < 0.7 * prev):
+        reject("cloudflare-summary.json", f"{len(s.get('components', []))} componentes (antes {prev})")
+    else:
+        s["snapshotRetrieved"] = now(); save("cloudflare-summary.json", s)
     i = json.loads(get(CF_INCIDENTS))
+    if not isinstance(i.get("incidents"), list):
+        reject("cloudflare-incidents.json", "sin lista de incidentes"); return
     for inc in i.get("incidents", []):  # recorta cuerpo de updates para aligerar
         inc["incident_updates"] = [{"status": u.get("status"), "created_at": u.get("created_at")}
                                    for u in inc.get("incident_updates", [])[:3]]
@@ -164,6 +220,8 @@ def merge():
         names[f["properties"]["id"]] = f["properties"]
     names.update(small)
     order = ["legal", "technical", "organizational", "capacity", "cooperation"]
+    if any(v == "rechazado" for k, v in STATUS.items() if k in ("ncsi.json", "gci2024.json", "ncsi_detail.json")):
+        reject("rankings.json", "una fuente de rankings fue rechazada"); return
     out = {}
     for iso3 in sorted(set(ncsi["countries"]) | set(gci["countries"])):
         n = ncsi["countries"].get(iso3); g = gci["countries"].get(iso3); d = det["countries"].get(iso3)
@@ -223,6 +281,7 @@ if __name__ == "__main__":
     ap = argparse.ArgumentParser()
     ap.add_argument("--only", choices=["ncsi", "ncsi-detail", "gci", "kev", "cloudflare", "merge"])
     ap.add_argument("--geo")
+    ap.add_argument("--fail-on-reject", action="store_true", help="código de salida 1 si alguna fuente fue rechazada")
     a = ap.parse_args()
     if a.geo:
         build_geo(a.geo); sys.exit()
@@ -231,4 +290,15 @@ if __name__ == "__main__":
         if k == "ncsi-detail" and a.only != k:
             continue  # ~162 descargas (7 min): solo con --only ncsi-detail
         if a.only in (None, k) or (a.only in ("ncsi", "gci", "ncsi-detail") and k == "merge"):
-            fn()
+            try:
+                fn()
+            except Exception as e:  # noqa: BLE001  error de red o formato: no sobrescribir
+                reject({"ncsi": "ncsi.json", "ncsi-detail": "ncsi_detail.json", "gci": "gci2024.json", "kev": "kev.json",
+                        "cloudflare": "cloudflare-*.json", "merge": "rankings.json"}[k], f"{type(e).__name__}: {e}")
+    print("resumen:", json.dumps(STATUS, ensure_ascii=False))
+    summary = os.environ.get("GITHUB_STEP_SUMMARY")
+    if summary:
+        with open(summary, "a", encoding="utf-8") as f:
+            f.write("### Resultado de actualización\n\n" + "\n".join(f"- {k}: {v}" for k, v in STATUS.items()) + "\n")
+    if a.fail_on_reject and "rechazado" in STATUS.values():
+        sys.exit(1)

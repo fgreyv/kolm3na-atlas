@@ -126,19 +126,31 @@ necesario porque globe.gl inyecta estilos en tiempo de ejecución (probado: sin 
 
 ## Actualizar datos
 
+### Automático (GitHub Actions)
+`.github/workflows/update-data.yml`, diario a las **09:00 UTC (06:00 hora de Chile, UTC-3)** y manual desde la pestaña
+*Actions → Actualizar datos del Atlas → Run workflow* (opción `fast` o `weekly`).
+- **Diario (lun–sáb):** CISA KEV y Cloudflare Status (`--only kev`, `--only cloudflare`).
+- **Semanal (domingo):** además ranking NCSI, fichas NCSI (12 indicadores, ~7 min) y GCI 2024, y regenera `rankings.json`.
+- **Validaciones:** cada fuente se rechaza (y se conserva el archivo anterior) si está vacía o rota, si tiene menos del 90 %
+  de registros que el archivo previo (Cloudflare: 70 %), si KEV tiene menos de 1000 entradas o si el GCI tiene más de 5
+  países cuya suma de pilares no coincide con el total. Después se comprueba que todos los `data/*.json` sean JSON válido.
+  Las fuentes rechazadas hacen fallar la ejecución (se ve en *Actions*), pero lo que sí se descargó bien se guarda.
+- **Commit solo si cambió el contenido:** los sellos de tiempo (`retrieved`, `snapshotRetrieved`, `generated`) no cuentan como
+  cambio, así que un día sin novedades no genera commit. Por eso el sello indica cuándo cambió la fuente por última vez.
+- **Pages:** los commits hechos con el `GITHUB_TOKEN` no disparan la construcción de GitHub Pages, así que el workflow
+  solicita la reconstrucción con `POST /repos/{owner}/{repo}/pages/builds` (permiso `pages: write`).
+- Permisos: `contents: write` y `pages: write`; acciones fijadas por SHA; grupo de concurrencia `update-atlas-data`; tiempo máximo 30 min.
+
+### Manual
 ```bash
 python3 scripts/update_atlas_data.py                    # NCSI ranking + GCI (Data360) + KEV + Cloudflare + rankings.json
 python3 scripts/update_atlas_data.py --only ncsi-detail # 12 indicadores NCSI por país (~7 min, 162 descargas)
 python3 scripts/update_atlas_data.py --only kev         # o ncsi | gci | cloudflare | merge
+python3 scripts/update_atlas_data.py --fail-on-reject   # sale con código 1 si alguna fuente fue rechazada
 git add data && git commit -m "Actualiza datos del atlas" && git push
 ```
 Solo biblioteca estándar de Python; sin credenciales. Para cambiar la asignación de capacidades edita
 `data/capabilities.json` (no requiere tocar código).
-
-### Refresco automático (pendiente)
-No hay GitHub Actions. Para agregarlo: `.github/workflows/update-data.yml` con `schedule` (p. ej. `cron: "0 10 * * *"`),
-`actions/checkout`, `actions/setup-python`, ejecutar el script y hacer commit de `data/` con `permissions: contents: write`
-(subir workflows con `gh` requiere el scope `workflow`).
 
 ### Conectar más feeds
 1. Agrega la fuente a `FEEDS` en `assets/app.js` (`[{url,label,live:true}, {url:'data/x.json',label:'instantánea',live:false}]`; `firstOk` usa la primera que responde).

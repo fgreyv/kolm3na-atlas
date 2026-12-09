@@ -1,0 +1,122 @@
+name: Actualizar datos del Atlas
+
+on:
+  schedule:
+    - cron: "0 9 * * *"          # diario 09:00 UTC = 06:00 hora de Chile (UTC-3)
+  workflow_dispatch:
+    inputs:
+      scope:
+        description: "Qué refrescar"
+        type: choice
+        default: fast
+        options: [fast, weekly]
+
+permissions:
+  contents: write
+  pages: write          # para solicitar la reconstrucción de GitHub Pages
+
+concurrency:
+  group: update-atlas-data
+  cancel-in-progress: false
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - name: Checkout
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: true
+
+      - name: Python
+        uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: "3.12"
+
+      - name: Decidir alcance
+        id: scope
+        run: |
+          # Manual: lo que elija el usuario. Programado: domingo = semanal (NCSI, GCI, fichas NCSI), resto = rápido (KEV, Cloudflare).
+          if [ "${{ github.event_name }}" = "workflow_dispatch" ]; then
+            echo "scope=${{ inputs.scope }}" >> "$GITHUB_OUTPUT"
+          elif [ "$(date -u +%u)" = "7" ]; then
+            echo "scope=weekly" >> "$GITHUB_OUTPUT"
+          else
+            echo "scope=fast" >> "$GITHUB_OUTPUT"
+          fi
+          echo "Alcance: $(grep '^scope=' "$GITHUB_OUTPUT" | cut -d= -f2)" >> "$GITHUB_STEP_SUMMARY"
+
+      - name: Feeds rápidos (CISA KEV, Cloudflare Status)
+        if: steps.scope.outputs.scope == 'fast'
+        run: |
+          set +e; rc=0
+          python3 scripts/update_atlas_data.py --only kev --fail-on-reject || rc=1
+          python3 scripts/update_atlas_data.py --only cloudflare --fail-on-reject || rc=1
+          echo "rc=$rc" >> "$GITHUB_OUTPUT"
+          exit 0
+        id: fast
+
+      - name: Refresco semanal (NCSI, fichas NCSI, GCI 2024, KEV, Cloudflare, rankings)
+        if: steps.scope.outputs.scope == 'weekly'
+        id: weekly
+        run: |
+          set +e; rc=0
+          python3 scripts/update_atlas_data.py --fail-on-reject || rc=1
+          python3 scripts/update_atlas_data.py --only ncsi-detail --fail-on-reject || rc=1
+          echo "rc=$rc" >> "$GITHUB_OUTPUT"
+          exit 0
+
+      - name: Validar JSON del repositorio
+        run: |
+          python3 - <<'PY'
+          import json, sys
+          from pathlib import Path
+          bad = []
+          for p in sorted(Path("data").glob("*.json")):
+              try:
+                  json.loads(p.read_text(encoding="utf-8"))
+              except Exception as e:
+                  bad.append(f"{p}: {e}")
+          kev = json.loads(Path("data/kev.json").read_text())
+          if len(kev.get("vulnerabilities", [])) < 1000: bad.append("kev.json con menos de 1000 entradas")
+          rk = json.loads(Path("data/rankings.json").read_text())
+          if len(rk.get("countries", {})) < 190: bad.append("rankings.json con menos de 190 países")
+          if bad:
+              print("\n".join(bad)); sys.exit(1)
+          print("JSON válidos")
+          PY
+
+      - name: Commit si cambiaron los datos
+        id: commit
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data
+          if git diff --cached --quiet; then
+            echo "changed=false" >> "$GITHUB_OUTPUT"
+            echo "Sin cambios en data/: no se crea commit." >> "$GITHUB_STEP_SUMMARY"
+          else
+            git diff --cached --stat
+            git commit -m "Actualiza datos del atlas (${{ steps.scope.outputs.scope }})"
+            for i in 1 2 3; do
+              git pull --rebase origin main && git push origin HEAD:main && break
+              sleep 10
+            done
+            echo "changed=true" >> "$GITHUB_OUTPUT"
+            echo "Commit: $(git rev-parse --short HEAD)" >> "$GITHUB_STEP_SUMMARY"
+          fi
+
+      - name: Reconstruir GitHub Pages si hubo commit
+        if: steps.commit.outputs.changed == 'true'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh api -X POST "repos/${GITHUB_REPOSITORY}/pages/builds"
+          echo "Reconstrucción de Pages solicitada." >> "$GITHUB_STEP_SUMMARY"
+
+      - name: Fallar si alguna fuente fue rechazada
+        if: steps.fast.outputs.rc == '1' || steps.weekly.outputs.rc == '1'
+        run: |
+          echo "Alguna fuente fue rechazada por las validaciones (se conservaron los datos anteriores)."
+          exit 1
