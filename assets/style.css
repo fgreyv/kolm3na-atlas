@@ -130,4 +130,5 @@ table.econ-t td{white-space:nowrap}
 .cmp-t thead th{text-align:right}.cmp-t thead th:first-child{text-align:left}
 .cmp-export{display:flex;gap:.5rem;flex-wrap:wrap;margin-top:.6rem}
 button:disabled{opacity:.5;cursor:not-allowed}
-@media (max-width:900px){.cmp-grid{grid-template-columns:1fr}}
+.cmp-grid>*{min-width:0}
+@media (max-width:900px){.cmp-grid{grid-template-columns:minmax(0,1fr)}}
