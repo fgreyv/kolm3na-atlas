@@ -137,6 +137,18 @@ DDoS contra administración pública). Datos de Harvard: CC0 1.0 en Harvard Data
 - **Exportar:** PNG del radar (1040×940, generado en el navegador desde el SVG) y CSV de la tabla (UTF-8 con BOM, mismos encabezados y textos que la tabla).
 - **Enlace compartible:** `#comparar=CHL,URY,BRA` (también `#compare=`). Sin enlace, compara el país de mayor KCRCI del mundo con el de mayor KCRCI de América del Sur.
 
+## Playbook de capacidades (`data/playbook.json`)
+
+- **Regla de activación:** una capacidad (Robustecimiento, Adaptabilidad, Conservación, Antifragilidad, Carbono, Silicio) activa el playbook si es **< 70** o **< media de su nivel GCI 2024** (sin nivel: solo el umbral). Sin dato: no se activa.
+- **Contenido por capacidad (ES/EN):**
+  - qué significa un valor bajo en el Atlas;
+  - indicadores clave: los subindicadores GCI y categorías NCSI asignados en `data/capabilities.json`, con los valores del país;
+  - **3 recomendaciones** de buena práctica general derivadas de las definiciones de los indicadores [NCSI](https://ncsi.ega.ee/indicators/) y GCI 2024, cada una con sus códigos (p. ej. `NCSI 9.2`, `GCI TS1`), **sin estadísticas**.
+- **Países de referencia calculados en el navegador:** los 3 con valor mayor (no parcial) en la misma capacidad, dentro del mismo nivel GCI y dentro del mismo continente. No se escriben a mano.
+- Se muestra en la ficha del país (desplegable «Capacity playbook») y en el comparador (fila «Playbook (triggered)» y una ficha por país).
+- `python3 scripts/check_playbook.py` valida la estructura y que cada referencia pertenezca a la capacidad.
+- Es orientación general, no asesoría.
+
 ## Idiomas / Languages (EN | ES)
 
 - **Inglés por defecto.** Selector **EN | ES** en la cabecera (botones con `aria-pressed`). La preferencia se guarda en `localStorage['k3-lang']`; `?lang=en` o `?lang=es` la sobrescribe para esa visita (no se guarda hasta pulsar el selector). Al cambiar se actualizan `<html lang>`, `<title>` y la meta descripción.
