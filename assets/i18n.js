@@ -3,7 +3,7 @@
    data-i18n-attr="atributo:clave;atributo2:clave2" → atributos · bloques largos: <div data-l="en"> / <div data-l="es" hidden>. */
 window.K3_STR = {
   en: {
-    'nav.compare': 'Compare',
+    'nav.compare': 'Compare', 'nav.org': 'For organizations',
     'cmp.h': 'Compare countries',
     'cmp.note': 'Choose 2 to 5 countries. The radar shows the six Kolm3na dimensions (0–100) and the table repeats the exact values computed by the Atlas; “no data” is never drawn as 0. The address bar keeps a shareable link (#comparar=FRA,URY…).',
     'cmp.add.lbl': 'Add a country', 'cmp.add': 'Add', 'cmp.addsel': "Add the panel's country", 'cmp.chips': 'Countries being compared',
@@ -39,7 +39,7 @@ window.K3_STR = {
     'model.url': 'https://fgreyv.github.io/mas-carbono-menos-silicio/en/04-kolm3na-model/'
   },
   es: {
-    'nav.compare': 'Comparar',
+    'nav.compare': 'Comparar', 'nav.org': 'Para organizaciones',
     'cmp.h': 'Comparar países',
     'cmp.note': 'Elige de 2 a 5 países. El radar muestra las seis dimensiones Kolm3na (0–100) y la tabla repite los valores exactos calculados por el Atlas; “sin dato” nunca se dibuja como 0. La barra de direcciones guarda un enlace para compartir (#comparar=FRA,URY…).',
     'cmp.add.lbl': 'Agregar un país', 'cmp.add': 'Agregar', 'cmp.addsel': 'Agregar el país del panel', 'cmp.chips': 'Países en comparación',
