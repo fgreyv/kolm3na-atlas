@@ -149,6 +149,13 @@ DDoS contra administración pública). Datos de Harvard: CC0 1.0 en Harvard Data
 - `python3 scripts/check_playbook.py` valida la estructura y que cada referencia pertenezca a la capacidad.
 - Es orientación general, no asesoría.
 
+## Para organizaciones / For organizations
+
+- Página imprimible **`organizaciones.html`** (EN por defecto, selector EN | ES con la misma preferencia `k3-lang` y `?lang=`), enlazada desde el menú del Atlas. Botón «Imprimir / guardar PDF»; con CSS de impresión: fondo blanco, sin menús, tablas sin cortes, lista de autoevaluación en página nueva (A4 o Carta).
+- Markdown: [`docs/organizaciones.md`](docs/organizaciones.md) (ES) y [`docs/organizations.md`](docs/organizations.md) (EN).
+- Contenido: del índice país a la organización; las **cuatro capacidades** y las **siete fases** del modelo Kolm3na con nombres, énfasis y objetivos **citados literalmente** del capítulo 4 (ES `docs/`, EN `docs/en/` del libro); lista de autoevaluación por fase y por capacidad (Sí / Parcial / No / Notas). Es una herramienta de reflexión, no una certificación.
+- Se genera con `python3 scripts/build_org_guide.py --book <clon de fgreyv/mas-carbono-menos-silicio>`; con `--book` el script verifica que cada cita exista en el libro y falla si alguna no coincide. Las definiciones de capacidades salen de `data/capabilities.json`.
+
 ## Idiomas / Languages (EN | ES)
 
 - **Inglés por defecto.** Selector **EN | ES** en la cabecera (botones con `aria-pressed`). La preferencia se guarda en `localStorage['k3-lang']`; `?lang=en` o `?lang=es` la sobrescribe para esa visita (no se guarda hasta pulsar el selector). Al cambiar se actualizan `<html lang>`, `<title>` y la meta descripción.

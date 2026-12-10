@@ -752,6 +752,7 @@
     });
     document.querySelectorAll('[data-l]').forEach(function (el) { el.hidden = el.getAttribute('data-l') !== state.lang; });
     var lm = $('lnk-model'); if (lm) lm.href = D['model.url'];
+    var lo = $('lnk-org'); if (lo) lo.href = 'organizaciones.html' + (state.lang === 'es' ? '?lang=es' : '');
     if (!state.cap) $('loading').textContent = D['loading']; // solo mientras cargan los datos base
     $('lang-en').setAttribute('aria-pressed', String(state.lang === 'en')); $('lang-es').setAttribute('aria-pressed', String(state.lang === 'es'));
   }
