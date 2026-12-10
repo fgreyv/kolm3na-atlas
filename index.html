@@ -139,6 +139,7 @@
       </div>
     </div>
   </div>
+  <div id="cmp-play" class="cmp-play"></div>
 </section>
 
 <section id="metodologia" class="method" aria-labelledby="met-h">
@@ -245,7 +246,16 @@ Lectura: ECI por tercios del ranking oficial (alta/media/baja) · exposición po
   <div data-l="en">
   <p class="small notice"><strong>Limitations:</strong> exports ≠ digital footprint (a country may export copper and carry its cyber risk in local banking); sector statistics are <strong>global</strong> and reflect each source's bias (IBM clients, Verizon contributors, ransomware-group claims), not the country's situation; many goods sectors fall into “manufacturing” and share pressure; the Harvard → industry crosswalk is approximate; correlation does not imply causation. Exploratory use only, not for investment or country-risk decisions.</p>
 
-  <h3>4. Sources</h3>
+  <h3>4. Capacity playbook</h3>
+  <ul class="small">
+    <li><strong>Rule:</strong> a capacity triggers the playbook when it is <strong>below 70</strong> or <strong>below the mean of the countries in the same GCI 2024 tier</strong> (countries without a tier: only the 70 threshold). Capacities with no data never trigger it.</li>
+    <li><strong>Content</strong> (<code>data/playbook.json</code>): what a low value means in this atlas, the key indicators assigned to the capacity (with the country's own values), three recommendations and reference countries.</li>
+    <li><strong>Recommendations</strong> are general good practice derived from the definitions of the NCSI indicators (<a href="https://ncsi.ega.ee/indicators/">Description of indicators</a>) and the GCI 2024 sub-indicators; each one cites its indicator codes. They contain no statistics.</li>
+    <li><strong>Reference countries</strong> are computed in the browser from the data: the three countries with a higher, non-partial value in the same capacity within the same GCI tier and within the same continent.</li>
+    <li>This is <strong>general guidance, not advice</strong> or an assessment of any country.</li>
+  </ul>
+
+  <h3>5. Sources</h3>
   <ul class="small">
     <li>NCSI: e-Governance Academy (Estonia), <a href="https://ncsi.ega.ee/ncsi-index/">ranking</a> and country profiles (12 indicators).</li>
     <li>GCI 2024: ITU, 5th edition, data via <a href="https://data360.worldbank.org/en/int/dataset/ITU_GCI">World Bank Data360 (ITU_GCI)</a>, checked against the <a href="https://www.itu.int/dms_pub/itu-d/opb/hdb/D-HDB-GCI.01-2024-PDF-E.pdf">PDF report</a>. ITU publishes tiers, not a ranking, and does not endorse alternative rankings.</li>
@@ -259,7 +269,16 @@ Lectura: ECI por tercios del ranking oficial (alta/media/baja) · exposición po
   <div data-l="es" lang="es" hidden>
   <p class="small notice"><strong>Limitaciones:</strong> exportaciones ≠ huella digital (un país puede exportar cobre y tener su riesgo cibernético en la banca local); las estadísticas sectoriales son <strong>globales</strong> y reflejan el sesgo de cada fuente (clientes de IBM, contribuyentes de Verizon, reclamos de grupos de ransomware), no la situación del país; muchos rubros de bienes caen en «manufactura» y comparten presión; el cruce Harvard → industria es aproximado; correlación no implica causalidad. Uso exploratorio, no para decisiones de inversión ni de riesgo país.</p>
 
-  <h3>4. Fuentes</h3>
+  <h3>4. Playbook de capacidades</h3>
+  <ul class="small">
+    <li><strong>Regla:</strong> una capacidad activa el playbook si es <strong>menor que 70</strong> o <strong>menor que la media de los países de su mismo nivel GCI 2024</strong> (países sin nivel: solo el umbral de 70). Las capacidades sin dato nunca lo activan.</li>
+    <li><strong>Contenido</strong> (<code>data/playbook.json</code>): qué significa un valor bajo en este atlas, los indicadores clave asignados a la capacidad (con los valores del país), tres recomendaciones y países de referencia.</li>
+    <li><strong>Las recomendaciones</strong> son buenas prácticas generales derivadas de las definiciones de los indicadores NCSI (<a href="https://ncsi.ega.ee/indicators/">Description of indicators</a>) y de los subindicadores GCI 2024; cada una cita sus códigos. No contienen estadísticas.</li>
+    <li><strong>Los países de referencia</strong> se calculan en el navegador a partir de los datos: los tres países con valor mayor y no parcial en la misma capacidad dentro del mismo nivel GCI y dentro del mismo continente.</li>
+    <li>Es <strong>orientación general, no asesoría</strong> ni una evaluación de ningún país.</li>
+  </ul>
+
+  <h3>5. Fuentes</h3>
   <ul class="small">
     <li>NCSI: e-Governance Academy (Estonia), <a href="https://ncsi.ega.ee/ncsi-index/">ranking</a> y fichas por país (12 indicadores).</li>
     <li>GCI 2024: ITU, 5.ª edición, datos vía <a href="https://data360.worldbank.org/en/int/dataset/ITU_GCI">Banco Mundial Data360 (ITU_GCI)</a>, verificados contra el <a href="https://www.itu.int/dms_pub/itu-d/opb/hdb/D-HDB-GCI.01-2024-PDF-E.pdf">informe PDF</a>. ITU publica niveles, no ranking, y no respalda rankings alternativos.</li>

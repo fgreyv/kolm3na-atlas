@@ -132,3 +132,17 @@ table.econ-t td{white-space:nowrap}
 button:disabled{opacity:.5;cursor:not-allowed}
 .cmp-grid>*{min-width:0}
 @media (max-width:900px){.cmp-grid{grid-template-columns:minmax(0,1fr)}}
+/* playbook */
+.pb{margin-top:.9rem;border-top:1px solid var(--linea);padding-top:.5rem}
+.pb summary{cursor:pointer;font-size:.86rem}
+.pb-t{color:var(--laton);font-weight:600}
+.pb-cap{border-left:3px solid var(--laton);padding:.2rem .6rem;margin:.6rem 0;background:var(--musgo)}
+.pb-cap h4{margin:.2rem 0;font-size:.86rem}
+.pb-rec{padding-left:1.2rem;margin:.3rem 0}.pb-rec li{margin:.2rem 0}
+.pb-ind{line-height:1.45}
+.pb-go{display:inline;width:auto;color:var(--laton);text-decoration:underline;font-size:inherit;padding:0}
+.cmp-play{margin-top:1rem;display:grid;grid-template-columns:repeat(auto-fill,minmax(min(300px,100%),1fr));gap:.4rem 1rem}
+.cmp-play h3{grid-column:1/-1;margin-bottom:0}
+.cmp-pb h4{margin:.6rem 0 0;font-size:.9rem}
+.cmp-pb .pb{margin-top:.3rem}
+.cmp-play>*{min-width:0}

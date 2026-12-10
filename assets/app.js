@@ -159,6 +159,7 @@
       r.capPartial.eci = false; r.capPartial.exposicion = !!ex && ex.cov < 0.75;
       state.rows[id] = r;
     });
+    state.tierMean = tierMeans();
   }
   function val(r) { return r ? r[state.layer] : null; }
   function isPartial(r) { return r && (state.layer === 'kcrci' ? r.partial : r.capPartial[state.layer]); }
@@ -360,6 +361,7 @@
       '<p class="small">' + L2('Balance carbono − silicio: ', 'Carbon − silicon balance: ') + '<strong>' + (isNum(r.balance) ? (r.balance > 0 ? '+' : '') + r.balance.toFixed(1) : L2('sin dato', 'no data')) + '</strong>' + L2(' · Equilibrio adaptación − robustez: ', ' · Adaptation − robustness balance: ') + '<strong>' + (isNum(r.criticalidad) ? (r.criticalidad > 0 ? '+' : '') + r.criticalidad.toFixed(1) : L2('sin dato', 'no data')) + '</strong></p>';
     if (state.lang === 'es') (c.notes || []).forEach(function (n) { h += '<p class="small muted">' + esc(n) + '</p>'; });
     else if ((c.notes || []).length) h += '<p class="small muted">' + L2('', 'Data verification notes are available in Spanish (switch to ES).') + '</p>';
+    h += playbookHTML(id, false);
     h += econHTML(id);
     h += '<p class="small muted">' + L2('Fuentes: ', 'Sources: ') + '<a href="https://ncsi.ega.ee/ncsi-index/">NCSI</a>' + (c.ncsi_version ? L2(' (versión ', ' (version ') + esc(c.ncsi_version) + ')' : '') + ' · <a href="' + esc(state.rank.sources.gci.url) + '">ITU GCI 2024 (Data360)</a></p>';
     $('detail').innerHTML = h;
@@ -563,6 +565,7 @@
     CMP_AXES.forEach(function (k) { rows.push(row(dname(capDef(k)), function (r) { return n(r[k]) + (r.capPartial[k] && isNum(r[k]) ? pt : ''); })); });
     rows.push(row(L2('Balance carbono − silicio', 'Carbon − silicon balance'), function (r) { return sg(r.balance); }));
     rows.push(row(L2('Equilibrio adaptación − robustez', 'Adaptation − robustness balance'), function (r) { return sg(r.criticalidad); }));
+    rows.push(row(L2('Playbook (activado)', 'Playbook (triggered)'), function (r) { return pbShort(r.id); }));
     rows.push(row('ECI (Harvard)', function (r) { return n(r.eci, 2); }));
     rows.push(row(L2('Exposición sectorial (0–100)', 'Sector exposure (0–100)'), function (r) { return n(r.exposicion) + (r.capPartial.exposicion ? ' *' : ''); }));
     return { head: [L2('Indicador', 'Indicator')].concat(R.map(function (r) { return r.name; })), rows: rows };
@@ -648,11 +651,92 @@
     $('cmp-chips').addEventListener('click', function (e) { var b = e.target.closest('.chip-x'); if (b) cmpRemove(b.getAttribute('data-id')); });
     $('cmp-png').addEventListener('click', cmpPNG);
     $('cmp-csv').addEventListener('click', cmpCSV);
+    var go = function (e) { var b = e.target.closest('.pb-go'); if (b) { select(b.getAttribute('data-id'), true); $('panel').scrollIntoView({ behavior: 'smooth' }); } };
+    $('detail').addEventListener('click', go); $('cmp-play').addEventListener('click', go);
   }
   function initCompare() {
     var h = cmpHashIds();
     if (h) { var ids = h.filter(function (id) { return state.rows[id]; }); state.cmpUser = true; cmpSet(ids, false); if (ids.length < 2) cmpMsg(L2('El enlace trae menos de 2 países válidos: agrega otro.', 'The link has fewer than 2 valid countries: add another one.')); else if (h.length > 5) cmpMsg(L2('El enlace trae más de 5 países: se muestran los 5 primeros.', 'The link has more than 5 countries: the first 5 are shown.')); setTimeout(function () { $('comparar').scrollIntoView(); }, 300); }
     else cmpSet(cmpDefault(), false);
+  }
+
+  /* ---------- playbook de capacidades (orientación general; ver data/playbook.json) ---------- */
+  var CONT_ES = { 'Africa': 'África', 'Asia': 'Asia', 'Europe': 'Europa', 'North America': 'América del Norte', 'South America': 'América del Sur', 'Oceania': 'Oceanía', 'Antarctica': 'Antártida', 'Seven seas (open ocean)': 'Siete mares' };
+  var contIdx = null;
+  function continentOf(id) {
+    if (!contIdx) { contIdx = {}; state.geo.features.forEach(function (f) { contIdx[f.properties.id] = f.properties.continent; }); }
+    return contIdx[id] || null;
+  }
+  function tierMeans() {
+    var m = {};
+    Object.keys(state.rows).forEach(function (id) {
+      var r = state.rows[id]; if (!r.gci_tier) return;
+      CMP_AXES.forEach(function (k) { if (isNum(r[k])) { var t = (m[r.gci_tier] = m[r.gci_tier] || {}); (t[k] = t[k] || []).push(r[k]); } });
+    });
+    Object.keys(m).forEach(function (t) { Object.keys(m[t]).forEach(function (k) { var a = m[t][k]; m[t][k] = a.reduce(function (x, y) { return x + y; }, 0) / a.length; }); });
+    return m;
+  }
+  /* Regla: capacidad < umbral (70) o < media de su nivel GCI 2024. Sin dato: no se activa. */
+  function pbTriggers(id) {
+    var r = state.rows[id], P = state.pb; if (!r || !P) return [];
+    var th = P.rule.threshold, out = [], TM = state.tierMean || {};
+    CMP_AXES.forEach(function (k) {
+      var v = r[k]; if (!isNum(v)) return;
+      var tm = r.gci_tier && TM[r.gci_tier] ? TM[r.gci_tier][k] : null, low = v < th, below = isNum(tm) && v < tm;
+      if (low || below) out.push({ k: k, v: v, tm: tm, low: low, below: below });
+    });
+    return out;
+  }
+  /* Países de referencia calculados: mayor valor en la misma capacidad, sin dato parcial, mismo nivel GCI y mismo continente. */
+  function pbRefs(id, k) {
+    var r = state.rows[id], cont = continentOf(id);
+    var cand = Object.keys(state.rows).filter(function (x) { var q = state.rows[x]; return x !== id && isNum(q[k]) && !q.capPartial[k] && q[k] > r[k]; });
+    var by = function (a, b) { return state.rows[b][k] - state.rows[a][k]; };
+    return { tier: r.gci_tier ? cand.filter(function (x) { return state.rows[x].gci_tier === r.gci_tier; }).sort(by).slice(0, 3) : [],
+      reg: cont ? cand.filter(function (x) { return continentOf(x) === cont; }).sort(by).slice(0, 3) : [], cont: cont };
+  }
+  function keyIndicators(id, d) {
+    var c = state.rows[id].c, en = state.lang === 'en', nd = L2('sin dato', 'no data');
+    var gl = en ? state.cap.gci_labels_en : state.cap.gci_labels, nl = en ? state.cap.ncsi_labels_en : state.cap.ncsi_labels;
+    var g = d.gci.map(function (k) { var v = c.gci_sub && c.gci_sub[k]; return esc(k + ' ' + gl[k]) + ' <span class="muted">' + (isNum(v) ? (100 * v).toFixed(0) : nd) + '</span>'; });
+    var n = d.ncsi.map(function (k) { var v = c.ncsi_cats && c.ncsi_cats[k]; return esc(nl[k]) + ' <span class="muted">' + (isNum(v) ? v.toFixed(0) + ' %' : nd) + '</span>'; });
+    return '<strong>GCI 2024:</strong> ' + g.join(' · ') + '<br><strong>NCSI:</strong> ' + n.join(' · ');
+  }
+  function refList(ids, k) {
+    return ids.length ? ids.map(function (x) { return '<button type="button" class="linkbtn pb-go" data-id="' + x + '">' + esc(state.rows[x].name) + ' ' + state.rows[x][k].toFixed(1) + '</button>'; }).join(', ') : '<span class="muted">' + L2('ninguno con valor mayor', 'none with a higher value') + '</span>';
+  }
+  function playbookHTML(id, open) {
+    var P = state.pb, r = state.rows[id]; if (!P || !r) return '';
+    var tr = pbTriggers(id), en = state.lang === 'en';
+    var h = '<details class="pb"' + (open ? ' open' : '') + '><summary><span class="pb-t">' + L2('Playbook de capacidades', 'Capacity playbook') + '</span> <span class="small muted">· ' +
+      (tr.length ? tr.length + L2(tr.length === 1 ? ' activada' : ' activadas', ' triggered') : L2('ninguna activada', 'none triggered')) + '</span></summary>';
+    if (!tr.length) h += '<p class="small muted">' + L2('Ninguna capacidad está bajo 70 ni bajo la media de su nivel GCI 2024.', 'No capacity is below 70 or below its GCI 2024 tier mean.') + '</p>';
+    tr.forEach(function (t) {
+      var d = capDef(t.k), pc = P.capabilities[t.k], refs = pbRefs(id, t.k);
+      var why = [t.low ? L2('menor que ', 'below ') + P.rule.threshold : null, t.below ? L2('bajo la media del nivel ' + r.gci_tier + ' (' + t.tm.toFixed(1) + ')', 'below the ' + r.gci_tier + ' tier mean (' + t.tm.toFixed(1) + ')') : null].filter(Boolean).join(L2(' y ', ' and '));
+      var cont = refs.cont ? (en ? refs.cont : CONT_ES[refs.cont] || refs.cont) : null;
+      h += '<div class="pb-cap" data-k="' + t.k + '"><h4>' + esc(dname(d)) + ' · ' + t.v.toFixed(1) + '</h4>' +
+        '<p class="small muted">' + L2('Activado: ', 'Triggered: ') + esc(why) + '.</p>' +
+        '<p class="small">' + esc(pc.meaning[state.lang]) + '</p>' +
+        '<p class="small pb-ind">' + keyIndicators(id, d) + '</p>' +
+        '<ol class="small pb-rec">' + pc.recommendations.map(function (x) { return '<li>' + esc(x[state.lang]) + ' <span class="muted">(' + esc(x.refs.join(', ')) + ')</span></li>'; }).join('') + '</ol>' +
+        '<p class="small"><strong>' + L2('Referencias calculadas', 'Computed references') + '</strong> — ' + (r.gci_tier ? L2('nivel ', 'tier ') + esc(r.gci_tier) + ': ' + refList(refs.tier, t.k) : L2('sin nivel GCI', 'no GCI tier')) +
+        (cont ? ' · ' + esc(cont) + ': ' + refList(refs.reg, t.k) : '') + '</p></div>';
+    });
+    h += '<p class="small muted">' + L2('Orientación general derivada de las definiciones de indicadores NCSI y GCI 2024 (códigos entre paréntesis); no es asesoría ni una evaluación del país. Regla y fuentes en la metodología, § 4.', 'General guidance derived from the NCSI and GCI 2024 indicator definitions (codes in brackets); not advice or a country assessment. Rule and sources in the methodology, § 4.') + '</p></details>';
+    return h;
+  }
+  function pbShort(id) {
+    var t = pbTriggers(id);
+    return state.pb ? (t.length ? t.map(function (x) { return dname(capDef(x.k)).replace(/ \(.*\)$/, ''); }).join(', ') : '—') : L2('cargando', 'loading');
+  }
+  function renderComparePlaybook() {
+    var box = $('cmp-play'); if (!box) return;
+    if (!state.pb || state.cmp.length < 2) { box.innerHTML = ''; return; }
+    box.innerHTML = '<h3>' + L2('Playbook por país', 'Playbook by country') + '</h3>' + state.cmp.map(function (id, j) {
+      return '<div class="cmp-pb"><h4><span class="chip-sw" data-bg="' + CMP_COL[j] + '"></span>' + esc(state.rows[id].name) + '</h4>' + playbookHTML(id, false) + '</div>';
+    }).join('');
+    box.querySelectorAll('[data-bg]').forEach(function (e) { e.style.background = e.getAttribute('data-bg'); });
   }
 
   /* ---------- idioma ---------- */
@@ -724,6 +808,7 @@
         else { initGlobe(); $('loading').hidden = true; }
       } catch (e) { init2D(L2('error del globo: ', 'globe error: ') + e.message); }
       renderAll(); setRegion(SA.indexOf(state.sel) >= 0 ? 'sa' : 'world', false); select(state.sel, true, true); initCompare();
+      fetchJSON('data/playbook.json').then(function (pb) { state.pb = pb; renderDetail(state.sel); renderCompare(); }).catch(function (err) { state.pbErr = err.message; });
       Promise.all([fetchJSON('data/economic-complexity.json', 30000), fetchJSON('data/sector-threat-pressure.json')]).then(function (x) {
         state.econ = x[0]; state.press = x[1];
         state.econNRanked = x[0].source.n_ranked || Object.keys(x[0].countries).filter(function (k) { return x[0].countries[k].eci_rank; }).length;
