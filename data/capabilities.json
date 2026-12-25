@@ -1,0 +1,266 @@
+{
+ "version": 5,
+ "status": "Operacionalización propuesta por el Atlas K de Complejidad Cibernética. No es una afirmación del libro: el libro define las capacidades; la asignación de indicadores NCSI/GCI a cada una es una propuesta del atlas, revisable.",
+ "scoring": "Para cada capacidad: S_GCI = 100 × promedio de sus subindicadores GCI (0–1); S_NCSI = promedio del % de cumplimiento de sus indicadores NCSI. Capacidad = promedio de S_GCI y S_NCSI disponibles (si falta una fuente: parcial) − penalización asociada.",
+ "gci_labels": {
+  "LS1": "Derecho penal sustantivo sobre ciberdelito",
+  "LS2": "Regulación de ciberseguridad/ciberdelito (incl. infraestructura crítica)",
+  "TS1": "CERT/CSIRT nacional",
+  "TS2": "CERT/CSIRT sectoriales",
+  "TS3": "Marco nacional de estándares",
+  "OS1": "Estrategia nacional",
+  "OS2": "Agencia responsable",
+  "OS3": "Métricas de ciberseguridad",
+  "CDS1": "Campañas de concienciación",
+  "CDS2": "Formación de profesionales",
+  "CDS3": "Programas académicos",
+  "CDS4": "Programas de I+D",
+  "CDS5": "Industria nacional de ciberseguridad",
+  "CDS6": "Incentivos del gobierno",
+  "CS1": "Acuerdos bilaterales",
+  "CS2": "Participación en mecanismos internacionales",
+  "CS3": "Acuerdos multilaterales",
+  "CS4": "Alianzas público-privadas",
+  "CS5": "Cooperación interagencial"
+ },
+ "ncsi_labels": {
+  "policy": "1. Política de ciberseguridad",
+  "global_contribution": "2. Contribución global",
+  "education": "3. Educación y desarrollo profesional",
+  "research": "4. Investigación y desarrollo",
+  "cii": "5. Infraestructura crítica de información",
+  "digital_enablers": "6. Habilitadores digitales",
+  "threat_analysis": "7. Análisis de amenazas y concienciación",
+  "personal_data": "8. Protección de datos personales",
+  "incident_response": "9. Respuesta a incidentes",
+  "crisis_management": "10. Gestión de crisis",
+  "cybercrime": "11. Lucha contra el ciberdelito",
+  "military": "12. Ciberdefensa militar"
+ },
+ "capabilities": [
+  {
+   "id": "rob",
+   "name": "Robustecimiento",
+   "book_ref": "Cap. 4, «Capacidades ciber resilientes» › Robustecimiento",
+   "book_quote": "Capacidad de resistir perturbaciones externas sin colapsar, fortaleciendo las estructuras internas (tecnológicas, humanas) para soportar impactos iniciales",
+   "rationale": "El libro vincula la robustez con la formalización de estructuras (funciones, roles y políticas) y con defensas frente a amenazas conocidas. Se asignan marco legal, estrategia, agencia y estándares; la presión de vulnerabilidades conocidas y explotadas (KEV) resta.",
+   "gci": [
+    "LS1",
+    "LS2",
+    "TS3",
+    "OS1",
+    "OS2"
+   ],
+   "ncsi": [
+    "policy",
+    "digital_enablers",
+    "personal_data",
+    "cybercrime"
+   ],
+   "penalty": "kev",
+   "name_en": "Robustening",
+   "book_ref_en": "Ch. 4, «Cyber-resilient capacities» › Robustening",
+   "book_quote_en": "Capacity to resist external perturbations without collapsing, strengthening the internal structures (technological, human) in order to withstand initial impacts",
+   "rationale_en": "The book links robustness to the formalisation of structures (functions, roles and policies) and to defences against known threats. Legal framework, strategy, agency and standards are assigned; the pressure of known exploited vulnerabilities (KEV) is subtracted."
+  },
+  {
+   "id": "ada",
+   "name": "Adaptabilidad",
+   "book_ref": "Cap. 4, «Capacidades ciber resilientes» › Adaptabilidad",
+   "book_quote": "Capacidad de ajustar dinámicamente las respuestas internas frente a cambios en el entorno, permitiendo flexibilidad y evolución",
+   "rationale": "El libro la funda en la retroalimentación (Gershenson) y en planes que se actualizan tras incidentes. Se asignan las capacidades de detección y respuesta (CSIRT nacional, análisis de amenazas, respuesta a incidentes) y la coordinación con otros actores.",
+   "gci": [
+    "TS1",
+    "CS2",
+    "CS4",
+    "CS5"
+   ],
+   "ncsi": [
+    "threat_analysis",
+    "incident_response"
+   ],
+   "penalty": null,
+   "name_en": "Adaptability",
+   "book_ref_en": "Ch. 4, «Cyber-resilient capacities» › Adaptability",
+   "book_quote_en": "Capacity to dynamically adjust internal responses in the face of changes in the environment, allowing flexibility and evolution",
+   "rationale_en": "The book grounds it in feedback (Gershenson) and in plans updated after incidents. Detection and response capabilities (national CSIRT, threat analysis, incident response) and coordination with other actors are assigned."
+  },
+  {
+   "id": "con",
+   "name": "Conservación",
+   "book_ref": "Cap. 4, «Capacidades ciber resilientes» › Conservación",
+   "book_quote": "Capacidad de mantener funciones esenciales y estructuras críticas frente a perturbaciones, asegurando continuidad operativa",
+   "rationale": "El libro la relaciona con activos críticos y continuidad del negocio (ISO 22301, BIA, RTO) y la trata como la base del modelo. Se asignan infraestructura crítica y gestión de crisis (NCSI), CSIRT sectoriales y regulación de ciberseguridad (GCI; según el informe ITU, el pilar legal incluye regulaciones de infraestructura crítica). El estrés de plataformas críticas (Cloudflare) resta.",
+   "gci": [
+    "TS2",
+    "LS2"
+   ],
+   "ncsi": [
+    "cii",
+    "crisis_management"
+   ],
+   "penalty": "platform",
+   "name_en": "Conservation",
+   "book_ref_en": "Ch. 4, «Cyber-resilient capacities» › Conservation",
+   "book_quote_en": "Capacity to maintain essential functions and critical structures in the face of perturbations, ensuring operational continuity",
+   "rationale_en": "The book relates it to critical assets and business continuity (ISO 22301, BIA, RTO) and treats it as the base of the model. Critical infrastructure and crisis management (NCSI), sectoral CSIRTs and cybersecurity regulation (GCI; per the ITU report, the legal pillar includes critical-infrastructure regulation) are assigned. Stress on critical platforms (Cloudflare) is subtracted."
+  },
+  {
+   "id": "ant",
+   "name": "Antifragilidad",
+   "book_ref": "Cap. 4, «Capacidades ciber resilientes» › Antifragilidad",
+   "book_quote": "aquella capacidad de mejorar y fortalecerse ante el estrés, la incertidumbre y los cisnes negros",
+   "rationale": "El libro la describe como aprender de cada incidente para mejorar (p. ej., un phishing detectado entrena a las personas) y menciona factores que miden aprendizaje y crecimiento. Se asignan educación, formación, I+D, concienciación, industria, incentivos, métricas y cooperación entre países.",
+   "gci": [
+    "CDS1",
+    "CDS2",
+    "CDS3",
+    "CDS4",
+    "CDS5",
+    "CDS6",
+    "OS3",
+    "CS1",
+    "CS3"
+   ],
+   "ncsi": [
+    "education",
+    "research",
+    "global_contribution"
+   ],
+   "penalty": null,
+   "name_en": "Antifragility",
+   "book_ref_en": "Ch. 4, «Cyber-resilient capacities» › Antifragility",
+   "book_quote_en": "that capacity to improve and strengthen itself in the face of stress, uncertainty, and black swans",
+   "rationale_en": "The book describes it as learning from each incident to improve (e.g. a detected phishing trains people) and mentions factors that measure learning and growth. Education, training, R&D, awareness, industry, incentives, metrics and cooperation between countries are assigned."
+  }
+ ],
+ "lenses": [
+  {
+   "id": "carbono",
+   "name": "Carbono (lo humano)",
+   "book_ref": "Preliminares, «Sobre este libro»; Conclusiones",
+   "book_quote": "El carbono hace mención a lo humano, a lo vivo, a lo sintiente, a lo reflexivo",
+   "rationale": "Personas, cultura, formación, investigación y cooperación: pilares GCI de desarrollo de capacidades y cooperación; NCSI educación, I+D y contribución global.",
+   "gci": [
+    "CDS1",
+    "CDS2",
+    "CDS3",
+    "CDS4",
+    "CDS5",
+    "CDS6",
+    "CS1",
+    "CS2",
+    "CS3",
+    "CS4",
+    "CS5"
+   ],
+   "ncsi": [
+    "education",
+    "research",
+    "global_contribution"
+   ],
+   "name_en": "Carbon (the human)",
+   "book_ref_en": "Front matter, «About this book»; Conclusions",
+   "book_quote_en": "Carbon refers to the human, to the living, to the sentient, to the reflective",
+   "rationale_en": "People, culture, training, research and cooperation: GCI capacity-development and cooperation pillars; NCSI education, R&D and global contribution."
+  },
+  {
+   "id": "silicio",
+   "name": "Silicio (lo tecnológico)",
+   "book_ref": "Preliminares, «Sobre este libro»; Conclusiones",
+   "book_quote": "el Silicio hace mención a la tecnología, a lo digital, a lo artificial",
+   "rationale": "Capacidades técnicas: pilar GCI técnico (CSIRT, estándares); NCSI infraestructura crítica, habilitadores digitales y respuesta a incidentes.",
+   "gci": [
+    "TS1",
+    "TS2",
+    "TS3"
+   ],
+   "ncsi": [
+    "cii",
+    "digital_enablers",
+    "incident_response"
+   ],
+   "name_en": "Silicon (the technological)",
+   "book_ref_en": "Front matter, «About this book»; Conclusions",
+   "book_quote_en": "silicon, on the other hand, refers to technology, to the digital, to the artificial",
+   "rationale_en": "Technical capabilities: GCI technical pillar (CSIRT, standards); NCSI critical infrastructure, digital enablers and incident response."
+  }
+ ],
+ "unmapped": {
+  "ncsi": [
+   "military"
+  ],
+  "gci": []
+ },
+ "book_quote_en_note": "book_quote_en: wording of the book's English edition (https://fgreyv.github.io/mas-carbono-menos-silicio/en/), docs/en of fgreyv/mas-carbono-menos-silicio.",
+ "gci_labels_en": {
+  "LS1": "Substantive cybercrime law",
+  "LS2": "Cybersecurity/cybercrime regulation (incl. critical infrastructure)",
+  "TS1": "National CERT/CSIRT",
+  "TS2": "Sectoral CERTs/CSIRTs",
+  "TS3": "National standards framework",
+  "OS1": "National strategy",
+  "OS2": "Responsible agency",
+  "OS3": "Cybersecurity metrics",
+  "CDS1": "Awareness campaigns",
+  "CDS2": "Training of professionals",
+  "CDS3": "Academic programmes",
+  "CDS4": "R&D programmes",
+  "CDS5": "National cybersecurity industry",
+  "CDS6": "Government incentives",
+  "CS1": "Bilateral agreements",
+  "CS2": "Participation in international mechanisms",
+  "CS3": "Multilateral agreements",
+  "CS4": "Public-private partnerships",
+  "CS5": "Interagency cooperation"
+ },
+ "ncsi_labels_en": {
+  "policy": "1. Cybersecurity policy",
+  "global_contribution": "2. Global cybersecurity contribution",
+  "education": "3. Education and professional development",
+  "research": "4. Cybersecurity research and development",
+  "cii": "5. Cybersecurity of critical information infrastructure",
+  "digital_enablers": "6. Cybersecurity of digital enablers",
+  "threat_analysis": "7. Cyber threat analysis and awareness raising",
+  "personal_data": "8. Protection of personal data",
+  "incident_response": "9. Cyber incident response",
+  "crisis_management": "10. Cyber crisis management",
+  "cybercrime": "11. Fight against cybercrime",
+  "military": "12. Military cyber defence"
+ },
+ "shared_indicators": {
+  "gci": [
+   "LS2"
+  ],
+  "ncsi": [],
+  "note": "Indicadores que el atlas usa en dos capacidades a propósito: LS2 «Regulación de ciberseguridad/ciberdelito (incl. infraestructura crítica)» alimenta Robustecimiento (marco legal) y Conservación (infraestructura crítica). Cualquier otro indicador repetido entre capacidades es un error y check_alignment.py lo rechaza.",
+  "note_en": "Indicators the atlas intentionally uses in two capacities: LS2 «Cybersecurity/cybercrime regulation (incl. critical infrastructure)» feeds Robustening (legal framework) and Conservation (critical infrastructure). Any other indicator repeated between capacities is an error and check_alignment.py rejects it."
+ },
+ "changelog": [
+  {
+   "version": 1,
+   "date": "2026-12-02",
+   "note": "Versión inicial de la operacionalización (capacidades + lentes)."
+  },
+  {
+   "version": 2,
+   "date": "2026-12-09",
+   "note": "Primera revisión tras la Fase 1 del Atlas."
+  },
+  {
+   "version": 3,
+   "date": "2026-12-23",
+   "note": "Alineación con el modelo: se declara LS2 como indicador compartido entre rob y con (ya se usaba así; antes no estaba documentado) y se agrega data/book-phases.json con las 7 fases del cap. 4. No cambia ningún puntaje ni fórmula."
+  },
+  {
+   "version": 4,
+   "date": "2026-12-24",
+   "note": "KCRCI v3: se agrega P_cables = min(2, 2·(1−IRC/100)) con IRC = 100·ln(1+C)/ln(1+C_máx), C = cables submarinos con aterrizaje en el país (TeleGeography), restado por país; los países sin litoral o sin dato quedan en 0."
+  },
+  {
+   "version": 5,
+   "date": "2026-12-24",
+   "note": "KCRCI v4: se agrega P_tech = min(2, E/25) con E = exposición tecnológica (CISA KEV clasificado por tecnología y ponderado por FIRST EPSS, cruzado con SO y navegador dominantes de StatCounter), restado por país."
+  }
+ ]
+}

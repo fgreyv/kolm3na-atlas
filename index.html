@@ -1,0 +1,985 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'self' https://www.cisa.gov https://cdn.jsdelivr.net https://www.cloudflarestatus.com; object-src 'none'; base-uri 'self'; form-action 'none'">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<title>K Atlas of Cyber Complexity · KCRCI</title>
+<meta name="description" content="K Atlas of Cyber Complexity: K Index of Complex Cyber Resilience (KCRCI) and cyber-resilient capacities · 0rnitorrinco AI Lab. The four capacities of the Kolm3na model through the More Carbon, Less Silicon lens.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://fgreyv.github.io/kolm3na-atlas/">
+<meta property="og:title" content="K Atlas of Cyber Complexity · Atlas K de Complejidad Cibernética">
+<meta property="og:description" content="K Index of Complex Cyber Resilience (KCRCI) and cyber-resilient capacities · 0rnitorrinco AI Lab">
+<meta name="theme-color" content="#10120f">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<a class="skip" href="#panel" data-i18n="skip">Skip to the country panel</a>
+<header class="top">
+  <div class="brand">
+    <span class="mark" aria-hidden="true">K</span>
+    <div>
+      <h1 data-i18n="h1">K Atlas of Cyber Complexity</h1>
+      <p class="sub" data-i18n="sub">K Index of Complex Cyber Resilience (KCRCI) and cyber-resilient capacities · 0rnitorrinco AI Lab</p>
+    </div>
+  </div>
+  <nav class="links" aria-label="Links" data-i18n-attr="aria-label:nav.aria">
+    <a id="lnk-model" href="https://fgreyv.github.io/mas-carbono-menos-silicio/en/04-kolm3na-model/" data-i18n="nav.model">Kolm3na model</a>
+    <a href="#alineacion" data-i18n="nav.align">Alignment</a>
+    <a href="#wef" data-i18n="nav.wef">WEF readings</a>
+    <a href="#ooni" data-i18n="nav.ooni">Network (OONI)</a>
+    <a href="#ransomware" data-i18n="nav.ransom">Ransomware</a>
+    <a href="#radar" data-i18n="nav.radar">Attacks (Radar)</a>
+    <a href="#certificaciones" data-i18n="nav.iso">ISO certifications</a>
+    <a href="#ia" data-i18n="nav.ai">AI maturity</a>
+    <a href="#shadowserver" data-i18n="nav.ss">Shadowserver</a>
+    <a href="#comparar" data-i18n="nav.compare">Compare</a>
+    <a href="#economia" data-i18n="nav.econ">Economy</a>
+    <a href="#amenazas" data-i18n="nav.threats">Threats</a>
+    <a href="#cables" data-i18n="nav.cables">Submarine cables</a>
+    <a href="#aeropuertos" data-i18n="nav.air">Airports</a>
+    <a href="#puertos" data-i18n="nav.port">Seaports</a>
+    <a href="#digitalizacion" data-i18n="nav.dig">Digitalisation</a>
+    <a href="#tecnologia" data-i18n="nav.tec">Technology</a>
+    <a id="lnk-org" href="organizaciones.html" data-i18n="nav.org">For organizations</a>
+    <a href="#metodologia" data-i18n="nav.method">Methodology</a>
+    <span class="langtoggle" role="group" aria-label="Language" data-i18n-attr="aria-label:lang.aria">
+      <button type="button" id="lang-en" lang="en" aria-pressed="true" title="English">EN</button><span aria-hidden="true">|</span><button type="button" id="lang-es" lang="es" aria-pressed="false" title="Español">ES</button>
+    </span>
+  </nav>
+</header>
+
+<main class="layout">
+  <section class="stage" aria-label="Globe" data-i18n-attr="aria-label:stage.aria">
+    <div id="globe" role="img" aria-label="Globe with countries coloured by the selected layer" data-i18n-attr="aria-label:globe.aria"></div>
+    <div id="map2d" hidden></div>
+    <div id="loading" class="loading">Loading globe and data…</div>
+    <noscript><p class="loading">This page needs JavaScript to draw the globe. / Esta página necesita JavaScript para dibujar el globo. Data / datos: <a href="data/rankings.json">data/</a>.</p></noscript>
+    <div class="layerbox">
+      <label class="lbl" for="layer" data-i18n="layer.lbl">Globe layer</label>
+      <select id="layer">
+        <option value="kcrci" data-i18n="layer.kcrci">KCRCI (composite index)</option>
+        <optgroup label="Kolm3na capacities" data-i18n-attr="label:layer.g.caps">
+          <option value="rob" data-i18n="layer.rob">Robustening</option>
+          <option value="ada" data-i18n="layer.ada">Adaptability</option>
+          <option value="con" data-i18n="layer.con">Conservation</option>
+          <option value="ant" data-i18n="layer.ant">Antifragility</option>
+        </optgroup>
+        <optgroup label="More Carbon, Less Silicon" data-i18n-attr="label:layer.g.mcms">
+          <option value="carbono" data-i18n="layer.carbono">Carbon (the human)</option>
+          <option value="silicio" data-i18n="layer.silicio">Silicon (the technological)</option>
+          <option value="balance" data-i18n="layer.balance">Carbon − silicon balance</option>
+          <option value="criticalidad" data-i18n="layer.criticalidad">Adaptation − robustness balance</option>
+        </optgroup>
+        <optgroup label="Economic complexity (exploratory)" data-i18n-attr="label:layer.g.econ">
+          <option value="eci" data-i18n="layer.eci">ECI · economic complexity (Harvard)</option>
+          <option value="exposicion" data-i18n="layer.exposicion">Sector threat exposure</option>
+        </optgroup>
+        <optgroup label="Threat context (DShield)" data-i18n-attr="label:layer.g.threat">
+          <option value="ataques" data-i18n="layer.ataques">Attack origin (DShield)</option>
+          <option value="exptech" data-i18n="layer.exptech">Technology exposure (KEV×EPSS)</option>
+          <option value="ooni" data-i18n="layer.ooni">Network interference (OONI, % anomalies)</option>
+          <option value="ransom" data-i18n="layer.ransom">Ransomware victims (90 days)</option>
+          <option value="target" data-i18n="layer.target">Targeted attacks (Cloudflare Radar, %)</option>
+        </optgroup>
+        <optgroup label="ISO certifications (context)" data-i18n-attr="label:layer.g.iso">
+          <option value="iso27001" data-i18n="layer.iso27001">ISO/IEC 27001 certifications (index 0–100)</option>
+          <option value="iso22301" data-i18n="layer.iso22301">ISO 22301 certifications (continuity)</option>
+          <option value="iso20000" data-i18n="layer.iso20000">ISO/IEC 20000-1 certifications (IT services)</option>
+        </optgroup>
+        <optgroup label="AI maturity (context)" data-i18n-attr="label:layer.g.ai">
+          <option value="aim" data-i18n="layer.aim">AI maturity · composite index (0–100)</option>
+          <option value="gari" data-i18n="layer.gari">Government AI readiness (GARI 2026)</option>
+          <option value="vib" data-i18n="layer.vib">AI ecosystem (Stanford GVT 2024)</option>
+          <option value="euai" data-i18n="layer.euai">Enterprises using AI (Eurostat 2025, %)</option>
+          <option value="iso42001" data-i18n="layer.iso42001">ISO/IEC 42001 certified companies (index 0–100)</option>
+        </optgroup>
+        <optgroup label="Exposure &amp; compromise (Shadowserver)" data-i18n-attr="label:layer.g.ss">
+          <option value="sspop" data-i18n="layer.sspop">Exposed surface</option>
+          <option value="ssiot" data-i18n="layer.ssiot">Exposed IoT devices</option>
+          <option value="ssics" data-i18n="layer.ssics">Exposed ICS/OT</option>
+          <option value="sssnmp" data-i18n="layer.sssnmp">Exposed SNMP</option>
+          <option value="sstelnet" data-i18n="layer.sstelnet">Exposed telnet</option>
+          <option value="ssweb" data-i18n="layer.ssweb">Vulnerable web (CVE)</option>
+          <option value="ssexch" data-i18n="layer.ssexch">Vulnerable Exchange</option>
+          <option value="sstun" data-i18n="layer.sstun">Unauthenticated tunnels</option>
+          <option value="ssloop" data-i18n="layer.ssloop">Loop DoS vulnerable</option>
+          <option value="sssink" data-i18n="layer.sssink">Infected hosts (sinkhole)</option>
+          <option value="ssiotc" data-i18n="layer.ssiotc">Compromised IoT</option>
+          <option value="sswebc" data-i18n="layer.sswebc">Compromised websites</option>
+          <option value="ssbeacon" data-i18n="layer.ssbeacon">C2 / post-exploitation</option>
+          <option value="sshoney" data-i18n="layer.sshoney">Observed attacks (honeypot)</option>
+          <option value="sshoneyd" data-i18n="layer.sshoneyd">Attacking devices (honeypot)</option>
+          <option value="ssddos" data-i18n="layer.ssddos">Amplification DDoS</option>
+          <option value="pcomp" data-i18n="layer.pcomp">P_compromiso (infected hosts, KCRCI v7, 0–2)</option>
+        </optgroup>
+        <optgroup label="Submarine cables (TeleGeography)" data-i18n-attr="label:layer.g.cables">
+          <option value="cables" data-i18n="layer.cables">Submarine cables (landings)</option>
+          <option value="pcables" data-i18n="layer.pcables">P_cables (0–2)</option>
+        </optgroup>
+        <optgroup label="Critical infrastructure (OurAirports)" data-i18n-attr="label:layer.g.air">
+          <option value="airports" data-i18n="layer.airports">IATA airports (OurAirports)</option>
+        </optgroup>
+        <optgroup label="Critical infrastructure (Natural Earth ports)" data-i18n-attr="label:layer.g.port">
+          <option value="ports" data-i18n="layer.ports">Seaports (Natural Earth)</option>
+        </optgroup>
+        <optgroup label="Critical infrastructure (PeeringDB)" data-i18n-attr="label:layer.g.dc">
+          <option value="datacenters" data-i18n="layer.datacenters">Data centres (PeeringDB)</option>
+        </optgroup>
+        <optgroup label="Digitalisation and internet speed (context)" data-i18n-attr="label:layer.g.dig">
+          <option value="nri" data-i18n="layer.nri">NRI · digital readiness (0–100)</option>
+          <option value="mobile" data-i18n="layer.mobile">Mobile speed (Mbps, Speedtest)</option>
+          <option value="fixed" data-i18n="layer.fixed">Fixed broadband speed (Mbps, Speedtest)</option>
+          <option value="cloud" data-i18n="layer.cloud">Enterprises using cloud (Eurostat, %)</option>
+          <option value="ai" data-i18n="layer.ai">Enterprises using AI (Eurostat, %)</option>
+        </optgroup>
+      </select>
+    </div>
+    <div class="legend" id="legend" aria-live="polite"></div>
+    <div id="cablecard" class="cablecard" hidden></div>
+    <div class="viewtoggle" role="group" aria-label="Region" data-i18n-attr="aria-label:region.aria">
+      <button type="button" id="btn-world" aria-pressed="false" data-i18n="region.world">World</button>
+      <button type="button" id="btn-rotate" aria-pressed="true" data-i18n="rotate">Rotation</button>
+      <label class="tgl-chk" for="chk-cables"><input type="checkbox" id="chk-cables" checked> <span data-i18n="layer.chk">Cables</span></label>
+    </div>
+  </section>
+
+  <aside class="panel" id="panel" aria-label="Country panel" data-i18n-attr="aria-label:panel.aria" tabindex="-1">
+    <label class="lbl" for="country" data-i18n="country.lbl">Country</label>
+    <select id="country"></select>
+
+    <div id="detail" class="card detail" aria-live="polite"></div>
+
+    <div class="card">
+      <h2><span data-i18n="signals.h">Live signals</span> <span class="muted small" data-i18n="signals.sub">(real vs. noise)</span></h2>
+      <div id="signals"></div>
+    </div>
+
+    <div class="card">
+      <div class="tabs" role="tablist" aria-label="Ranking" data-i18n-attr="aria-label:rank.aria">
+        <button type="button" role="tab" class="tab active" aria-selected="true" aria-controls="toppanel" id="tab-sa" data-scope="sa" data-i18n="tab.sa">Top South America</button>
+        <button type="button" role="tab" class="tab" aria-selected="false" aria-controls="toppanel" id="tab-world" data-scope="world" data-i18n="tab.world">Top world</button>
+      </div>
+      <p class="small muted" id="toplabel"></p>
+      <div id="toppanel" role="tabpanel" aria-labelledby="tab-sa"><ol id="top" class="top-list"></ol></div>
+    </div>
+  </aside>
+</main>
+
+<section class="tablewrap" aria-labelledby="tabla-h">
+  <h2 id="tabla-h" data-i18n="table.h">Full table</h2>
+  <p class="muted small" data-i18n="table.note">Click a header to sort (in KCRCI, partial countries go last); click a row (or press Enter) to view the country. “no data” = no value in the official source; nothing is estimated. ECI and sector exposure: exploratory layer (see methodology, § 3); * = coverage &lt; 75%.</p>
+  <div class="scroll"><table id="table"><caption class="sr" data-i18n="table.cap">Countries with KCRCI, components and capacities</caption><thead><tr>
+    <th scope="col" data-k="name"><button type="button" data-i18n="th.name">Country</button></th>
+    <th scope="col" data-k="kcrci"><button type="button">KCRCI</button></th>
+    <th scope="col" data-k="ncsi"><button type="button">NCSI</button></th>
+    <th scope="col" data-k="ncsi_rank"><button type="button" data-i18n="th.ncsi_rank">NCSI rank</button></th>
+    <th scope="col" data-k="gci"><button type="button">GCI 2024</button></th>
+    <th scope="col" data-k="gci_tier"><button type="button" data-i18n="th.gci_tier">Tier</button></th>
+    <th scope="col" data-k="rob"><button type="button" data-i18n="th.rob">Rob.</button></th>
+    <th scope="col" data-k="ada"><button type="button" data-i18n="th.ada">Adap.</button></th>
+    <th scope="col" data-k="con"><button type="button" data-i18n="th.con">Cons.</button></th>
+    <th scope="col" data-k="ant"><button type="button" data-i18n="th.ant">Antif.</button></th>
+    <th scope="col" data-k="carbono"><button type="button" data-i18n="th.carbono">Carbon</button></th>
+    <th scope="col" data-k="silicio"><button type="button" data-i18n="th.silicio">Silicon</button></th>
+    <th scope="col" data-k="pcf"><button type="button" data-i18n="th.pcf">Platf. pen.</button></th>
+    <th scope="col" data-k="eci"><button type="button">ECI</button></th>
+    <th scope="col" data-k="exposicion"><button type="button" data-i18n="th.exposicion">Sect. exp.</button></th>
+  </tr></thead><tbody></tbody></table></div>
+</section>
+
+<section id="comparar" class="compare" aria-labelledby="cmp-h">
+  <h2 id="cmp-h" data-i18n="cmp.h">Compare countries</h2>
+  <p class="small muted" data-i18n="cmp.note">Choose 2 to 5 countries. The radar shows the six Kolm3na dimensions (0–100) and the table repeats the exact values computed by the Atlas; “no data” is never drawn as 0. The address bar keeps a shareable link (#comparar=FRA,URY…).</p>
+  <div class="cmp-ctrl">
+    <div class="cmp-pick">
+      <label class="lbl" for="cmp-add" data-i18n="cmp.add.lbl">Add a country</label>
+      <select id="cmp-add"></select>
+    </div>
+    <button type="button" id="cmp-add-btn" data-i18n="cmp.add">Add</button>
+    <button type="button" id="cmp-add-sel" data-i18n="cmp.addsel">Add the panel's country</button>
+  </div>
+  <ul id="cmp-chips" class="chips" aria-label="Countries being compared" data-i18n-attr="aria-label:cmp.chips"></ul>
+  <p id="cmp-msg" class="small cmp-msg" role="status" aria-live="polite"></p>
+  <div class="cmp-grid">
+    <div class="cmp-fig" id="cmp-radar"></div>
+    <div>
+      <div class="scroll"><table id="cmp-table" class="cmp-t"><caption class="sr" data-i18n="cmp.cap">Country comparison: KCRCI, NCSI, GCI and Kolm3na dimensions</caption><thead></thead><tbody></tbody></table></div>
+      <p class="small muted" data-i18n="cmp.tnote">* sector exposure with coverage below 75%. ECI and sector exposure are an exploratory layer (methodology, § 3).</p>
+      <div class="cmp-export">
+        <button type="button" id="cmp-png" data-i18n="cmp.png">Download PNG (radar)</button>
+        <button type="button" id="cmp-csv" data-i18n="cmp.csv">Download CSV (table)</button>
+      </div>
+    </div>
+  </div>
+  <div id="cmp-play" class="cmp-play"></div>
+</section>
+
+<section id="amenazas" class="method" aria-labelledby="th-h">
+  <h2 id="th-h" data-i18n="th.h">Attack origin context (SANS ISC · DShield)</h2>
+  <div data-l="en">
+  <p class="small">DShield (SANS Internet Storm Center) runs a network of honeypots and publishes, for each country, how many <strong>distinct source IPs</strong> were observed attacking (<em>sources</em>), the unique destination IPs (<em>targets</em>), the number of <em>reports</em> and the mean <em>persistence</em> in days. The Atlas uses it as a <strong>country-level threat-origin signal</strong> and as a penalty in the KCRCI (<code>P_attacks</code>, see <a href="#metodologia">methodology § 1</a>): more attacking infrastructure hosted in a country raises its penalty. It is an <strong>origin</strong> (attackers) indicator, not a measure of attacks suffered; it does not replace the global KEV term.</p>
+  </div>
+  <div data-l="es" lang="es" hidden>
+  <p class="small">DShield (SANS Internet Storm Center) opera una red de honeypots y publica, por país, cuántas <strong>IP fuente distintas</strong> fueron observadas atacando (<em>sources</em>), las IP de destino únicas (<em>targets</em>), el número de <em>reportes</em> y la <em>persistencia</em> media en días. El Atlas lo usa como <strong>señal de origen de ataques por país</strong> y como penalización en el KCRCI (<code>P_ataques</code>, ver <a href="#metodologia">metodología § 1</a>): más infraestructura atacante alojada en un país sube su penalización. Es un indicador de <strong>origen</strong> (atacantes), no de ataques sufridos, y no reemplaza el término global de KEV.</p>
+  </div>
+  <p class="small muted" id="thsummary"></p>
+  <div class="scroll">
+    <table class="maptable" id="threatstable">
+      <caption class="sr" data-i18n="th.cap">Attack origin by country (DShield): attacking sources, targets, reports, persistence, share, index and penalty</caption>
+      <thead><tr>
+        <th scope="col" data-i18n="th.th.rank">#</th>
+        <th scope="col" data-i18n="th.th.country">Country</th>
+        <th scope="col" data-i18n="th.th.sources">Source IPs</th>
+        <th scope="col" data-i18n="th.th.targets">Unique target IPs</th>
+        <th scope="col" data-i18n="th.th.reports">Reports</th>
+        <th scope="col" data-i18n="th.th.pers">Persistence (days)</th>
+        <th scope="col" data-i18n="th.th.share">Share of sources</th>
+        <th scope="col" data-i18n="th.th.index">Index (0–100)</th>
+        <th scope="col" data-i18n="th.th.pen">P_attacks (0–4)</th>
+      </tr></thead>
+      <tbody></tbody>
+    </table>
+  </div>
+  <p class="small muted" data-i18n-html="th.note">Threat note.</p>
+</section>
+
+<section id="cables" class="method" aria-labelledby="cb-h">
+  <h2 id="cb-h" data-i18n="cb.h">Submarine cables (TeleGeography)</h2>
+  <div data-l="en">
+  <p class="small">The Atlas uses TeleGeography's public Submarine Cable Map (cables and landing stations) to show the physical layer of international connectivity. <strong>Cables</strong> counts the submarine systems with at least one landing in the country; <strong>landing points</strong> counts its landing stations. On the globe, the layer <em>Submarine cables (landings)</em> colours countries by number of cables and draws each cable route as a light line above the surface. The last two columns show the redundancy index (IRC) and the penalty (P_cables) <strong>applied</strong> to the KCRCI since v3 (2026-12-24, methodology § 8).</p>
+  </div>
+  <div data-l="es" lang="es" hidden>
+  <p class="small">El Atlas usa el mapa público de cables submarinos de TeleGeography (cables y estaciones de aterrizaje) para mostrar la capa física de la conectividad internacional. <strong>Cables</strong> cuenta los sistemas submarinos con al menos un aterrizaje en el país; <strong>puntos de aterrizaje</strong> cuenta sus estaciones. En el globo, la capa <em>Cables submarinos (aterrizajes)</em> colorea por número de cables y dibuja cada ruta como línea clara sobre la superficie. Las dos últimas columnas muestran el índice de redundancia (IRC) y la penalización (P_cables) <strong>aplicada</strong> al KCRCI desde la v3 (24-dic-2026, metodología § 8).</p>
+  </div>
+  <p class="small muted" id="cbsummary"></p>
+  <div class="scroll">
+    <table class="maptable" id="cablestable">
+      <caption class="sr" data-i18n="cb.cap">Submarine cables by country: cables with a landing, landing points, redundancy index (proposal) and P_cables (proposal)</caption>
+      <thead><tr>
+        <th scope="col" data-i18n="cb.th.rank">#</th>
+        <th scope="col" data-i18n="cb.th.country">Country</th>
+        <th scope="col" data-i18n="cb.th.cables">Cables</th>
+        <th scope="col" data-i18n="cb.th.lp">Landing points</th>
+        <th scope="col" data-i18n="cb.th.irc">IRC (0–100)</th>
+        <th scope="col" data-i18n="cb.th.pc">P_cables (0–2)</th>
+      </tr></thead>
+      <tbody></tbody>
+    </table>
+  </div>
+  <p class="small muted" data-i18n-html="cb.note">Cables note.</p>
+</section>
+
+<section id="aeropuertos" class="method" aria-labelledby="ap-h">
+  <h2 id="ap-h" data-i18n="ap.h">Critical infrastructure: airports (OurAirports)</h2>
+  <div data-l="en">
+  <p class="small">Separate block of <strong>physical critical infrastructure</strong>: airports with an IATA code (large and medium type) from <a href="https://ourairports.com/data/">OurAirports</a> (public domain), snapshot <code>data/airports.json</code> refreshed daily by <code>scripts/update_airports.py</code>. <strong>Capa de contexto: no entra en el KCRCI</strong> (the index measures cyber resilience; airports are shown as a separate infrastructure view). On the globe the layer <em>IATA airports (OurAirports)</em> colours countries by number of airports and marks them with amber dots; the landing stations of the selected country appear in green and its airports in amber.</p>
+  </div>
+  <div data-l="es" lang="es" hidden>
+  <p class="small">Bloque separado de <strong>infraestructura crítica física</strong>: aeropuertos con código IATA (tipo large y medium) de <a href="https://ourairports.com/data/">OurAirports</a> (dominio público), instantánea <code>data/airports.json</code> actualizada a diario por <code>scripts/update_airports.py</code>. <strong>Capa de contexto: no entra en el KCRCI</strong> (el índice mide resiliencia cibernética; los aeropuertos se muestran como vista de infraestructura aparte). En el globo la capa <em>Aeropuertos con IATA (OurAirports)</em> colorea los países por número de aeropuertos y los marca con puntos ámbar; las estaciones de aterrizaje del país seleccionado se ven en verde y sus aeropuertos en ámbar.</p>
+  </div>
+  <p class="small muted" id="airsummary"></p>
+  <div class="scroll">
+    <table class="maptable" id="airstable">
+      <caption class="sr" data-i18n="ap.cap">IATA airports by country: airports and those with scheduled service</caption>
+      <thead><tr>
+        <th scope="col" data-i18n="ap.th.rank">#</th>
+        <th scope="col" data-i18n="ap.th.country">Country</th>
+        <th scope="col" data-i18n="ap.th.airports">IATA airports</th>
+        <th scope="col" data-i18n="ap.th.sched">With scheduled service</th>
+      </tr></thead>
+      <tbody></tbody>
+    </table>
+  </div>
+  <p class="small muted" data-i18n-html="ap.note">Airports note.</p>
+</section>
+
+<section id="puertos" class="method" aria-labelledby="pt-h">
+  <h2 id="pt-h" data-i18n="pt.h">Critical infrastructure: seaports (Natural Earth)</h2>
+  <div data-l="en">
+  <p class="small">Second block of <strong>physical critical infrastructure</strong>: seaports from Natural Earth 1:10m («ports», public domain, 1,081 points with name and hierarchy), snapshot <code>data/ports.json</code> refreshed daily by <code>scripts/update_ports.py</code>. Country is assigned by point-in-polygon against <code>data/countries.geojson</code>: 772 of 1,081 fall inside an Atlas country (109 countries); the other 309 are small islands or territories not in the 1:110m polygons. <strong>Major</strong> = scalerank ≤ 5 (the highest tier). <strong>Context layer: not part of the KCRCI.</strong> On the globe the layer <em>Seaports (Natural Earth)</em> colours countries by number of ports and marks them with lavender dots.</p>
+  </div>
+  <div data-l="es" lang="es" hidden>
+  <p class="small">Segundo bloque de <strong>infraestructura crítica física</strong>: puertos marítimos de Natural Earth 1:10m («ports», dominio público, 1.081 puntos con nombre y jerarquía), instantánea <code>data/ports.json</code> actualizada a diario por <code>scripts/update_ports.py</code>. El país se asigna por punto-en-polígono contra <code>data/countries.geojson</code>: 772 de 1.081 caen dentro de un país del Atlas (109 países); los otros 309 son islas o territorios pequeños que no están en los polígonos 1:110m. <strong>Principales</strong> = scalerank ≤ 5 (la jerarquía más alta). <strong>Capa de contexto: no entra en el KCRCI.</strong> En el globo la capa <em>Puertos marítimos (Natural Earth)</em> colorea los países por número de puertos y los marca con puntos lavanda.</p>
+  </div>
+  <p class="small muted" id="portsummary"></p>
+  <div class="scroll">
+    <table class="maptable" id="portstable">
+      <caption class="sr" data-i18n="pt.cap">Seaports by country: ports and major ports</caption>
+      <thead><tr>
+        <th scope="col" data-i18n="pt.th.rank">#</th>
+        <th scope="col" data-i18n="pt.th.country">Country</th>
+        <th scope="col" data-i18n="pt.th.ports">Seaports</th>
+        <th scope="col" data-i18n="pt.th.major">Major ports</th>
+      </tr></thead>
+      <tbody></tbody>
+    </table>
+  </div>
+  <p class="small muted" data-i18n-html="pt.note">Ports note.</p>
+</section>
+
+<section id="digitalizacion" class="method" aria-labelledby="dg-h">
+  <h2 id="dg-h" data-i18n="dg.h">Digital readiness and internet speed (context)</h2>
+  <div data-l="en">
+  <p class="small">Two <strong>context</strong> measures of digitalisation, not part of the KCRCI: the <strong>Network Readiness Index (NRI)</strong> of Portulans Institute — 2025 edition, 127 economies, score 0–100 with four pillars (technology, people, governance, impact), ranking embedded in its public countries page, snapshot <code>data/nri.json</code> refreshed by <code>scripts/update_nri.py</code> — and the <strong>Ookla Speedtest Global Index</strong> (monthly median download speeds, Mbps, mobile and fixed broadband), read from its public page into <code>data/speedtest.json</code> by <code>scripts/update_speed.py</code>. The globe layers <em>NRI</em>, <em>Mobile speed</em> and <em>Fixed broadband speed</em> colour countries by these values. Counts differ by dataset (the Atlas shows every country; “no data” is never drawn as 0).</p>
+  </div>
+  <div data-l="es" lang="es" hidden>
+  <p class="small">Dos medidas de <strong>contexto</strong> de digitalización, fuera del KCRCI: el <strong>Network Readiness Index (NRI)</strong> de Portulans Institute — edición 2025, 127 economías, puntaje 0–100 con cuatro pilares (tecnología, personas, gobernanza, impacto), ranking incrustado en su página pública de países, instantánea <code>data/nri.json</code> actualizada por <code>scripts/update_nri.py</code> — y el <strong>Ookla Speedtest Global Index</strong> (medianas mensuales de descarga, Mbps, móvil y banda ancha fija), leído de su página pública a <code>data/speedtest.json</code> por <code>scripts/update_speed.py</code>. Las capas del globo <em>NRI</em>, <em>Velocidad móvil</em> y <em>Velocidad fija</em> colorean los países con esos valores. Los recuentos difieren por fuente (el Atlas muestra todos los países; “sin dato” nunca se dibuja como 0).</p>
+  </div>
+  <p class="small muted" id="digsummary"></p>
+  <div class="scroll">
+    <table class="maptable" id="digtable">
+      <caption class="sr" data-i18n="dg.cap">Digital readiness (NRI 2025) and internet speed (Ookla Speedtest) by country: NRI score and rank, mobile and fixed median download speed with ranks</caption>
+      <thead><tr>
+        <th scope="col" data-i18n="dg.th.nriRank">NRI rank</th>
+        <th scope="col" data-i18n="dg.th.country">Country</th>
+        <th scope="col" data-i18n="dg.th.nri">NRI 2025 (0–100)</th>
+        <th scope="col" data-i18n="dg.th.mobile">Mobile Mbps (rank)</th>
+        <th scope="col" data-i18n="dg.th.fixed">Fixed Mbps (rank)</th>
+      </tr></thead>
+      <tbody></tbody>
+    </table>
+  </div>
+  <p class="small muted" data-i18n-html="dg.note">Digitalisation note.</p>
+</section>
+
+<section id="tecnologia" class="method" aria-labelledby="tec-h">
+  <h2 id="tec-h" data-i18n="tec.h">Data centres and dominant software (context)</h2>
+  <div data-l="en">
+  <p class="small">Three <strong>context</strong> sources on the technology layer, not part of the KCRCI: <strong>data centres</strong> from PeeringDB (public API; 5,913 registered interconnection/colocation facilities in 168 countries, with the number of networks present as an importance proxy; not every hyperscale campus is listed), <strong>dominant software</strong> per country from StatCounter Global Stats (share of operating system and browser across all devices, monthly), and <strong>enterprise technology adoption</strong> from Eurostat (share of enterprises with 10+ persons using paid cloud and using AI; Europe only, 33 countries). Each script runs in the daily workflow and writes its own JSON.</p>
+  </div>
+  <div data-l="es" lang="es" hidden>
+  <p class="small">Tres fuentes de <strong>contexto</strong> sobre la capa tecnológica, fuera del KCRCI: <strong>centros de datos</strong> de PeeringDB (API pública; 5.913 instalaciones de interconexión/colocation registradas en 168 países, con el número de redes presentes como proxy de importancia; no todos los campus hiperescala están listados), <strong>software dominante</strong> por país de StatCounter Global Stats (cuota de sistema operativo y de navegador en todos los dispositivos, mensual), y <strong>adopción tecnológica en empresas</strong> de Eurostat (% de empresas de 10+ personas que usan cloud de pago y que usan IA; solo Europa, 33 países). Cada script corre en el workflow diario y escribe su propio JSON.</p>
+  </div>
+  <h3 data-i18n="tec.dc.h">Data centres (PeeringDB)</h3>
+  <p class="small muted" id="dcsummary"></p>
+  <div class="scroll">
+    <table class="maptable" id="dctable">
+      <caption class="sr" data-i18n="tec.dc.cap">Data centres by country (PeeringDB): facilities and networks present</caption>
+      <thead><tr>
+        <th scope="col" data-i18n="tec.th.rank">#</th>
+        <th scope="col" data-i18n="tec.th.country">Country</th>
+        <th scope="col" data-i18n="tec.dc.th.fac">Facilities</th>
+        <th scope="col" data-i18n="tec.dc.th.net">Networks present</th>
+      </tr></thead>
+      <tbody></tbody>
+    </table>
+  </div>
+  <h3 data-i18n="tec.sw.h">Dominant software and business technology adoption (StatCounter · Eurostat)</h3>
+  <p class="small muted" id="swsummary"></p>
+  <div class="scroll">
+    <table class="maptable" id="swtable">
+      <caption class="sr" data-i18n="tec.sw.cap">Dominant OS and browser (StatCounter) and enterprise cloud/AI adoption (Eurostat, Europe only) by country</caption>
+      <thead><tr>
+        <th scope="col" data-i18n="tec.th.country">Country</th>
+        <th scope="col" data-i18n="tec.sw.th.os">Dominant OS (%)</th>
+        <th scope="col" data-i18n="tec.sw.th.bw">Dominant browser (%)</th>
+        <th scope="col" data-i18n="tec.sw.th.cloud">Enterprises with cloud %</th>
+        <th scope="col" data-i18n="tec.sw.th.ai">Enterprises with AI %</th>
+      </tr></thead>
+      <tbody></tbody>
+    </table>
+  </div>
+  <h3 data-i18n="tec.ex.h">Technology exposure: exploited vulnerabilities × dominant software (CISA KEV × FIRST EPSS × StatCounter)</h3>
+  <div data-l="en">
+  <p class="small">Each CISA KEV vulnerability is classified by technology (OS: Windows, macOS, iOS, Android, Linux, ChromeOS; browser: Chrome, Edge, Safari, Firefox; the rest are grouped as “other”) and weighted by its <strong>FIRST EPSS</strong> probability of exploitation. The class weight is the sum of EPSS of its KEV entries, normalised inside its family. A country's exposure is <code>E = 100 · 0.5 · [Σ cuota_OS · w_OS + Σ cuota_browser · w_browser]</code> using StatCounter's top-3 shares: the share of recent exploitation pressure that matches the country's dominant OS and browser. <strong>Applied since KCRCI v4 (24-dic-2026): P_tech = min(2, E/25)</strong>. Limits: KEV lists exploited CVEs only (biased to widely used and to enterprise products); Safari and Android have no own entries in KEV (Apple flaws appear under iOS/macOS); EPSS is a daily probability, not a severity.</p>
+  </div>
+  <div data-l="es" lang="es" hidden>
+  <p class="small">Cada vulnerabilidad del catálogo CISA KEV se clasifica por tecnología (SO: Windows, macOS, iOS, Android, Linux, ChromeOS; navegador: Chrome, Edge, Safari, Firefox; el resto va a «otras») y se pondera por su probabilidad de explotación <strong>FIRST EPSS</strong>. El peso de la clase es la suma de EPSS de sus entradas KEV, normalizada dentro de su familia. La exposición de un país es <code>E = 100 · 0,5 · [Σ cuota_SO · w_SO + Σ cuota_navegador · w_navegador]</code> con el top 3 de StatCounter: la parte de la presión de explotación reciente que coincide con el SO y el navegador dominantes del país. <strong>Aplicado desde el KCRCI v4 (24-dic-2026): P_tech = min(2, E/25)</strong>. Límites: KEV solo lista CVE explotadas (sesgo a productos muy usados y corporativos); Safari y Android no tienen entradas propias en KEV (los fallos de Apple aparecen bajo iOS/macOS); EPSS es una probabilidad diaria, no una severidad.</p>
+  </div>
+  <p class="small muted" id="exsummary"></p>
+  <p class="small muted" id="exw"></p>
+  <div class="scroll">
+    <table class="maptable" id="extable">
+      <caption class="sr" data-i18n="tec.ex.cap">Technology exposure by country: E (0–100), OS and browser components and P_tech</caption>
+      <thead><tr>
+        <th scope="col" data-i18n="tec.th.rank">#</th>
+        <th scope="col" data-i18n="tec.th.country">Country</th>
+        <th scope="col" data-i18n="tec.ex.th.e">E (0–100)</th>
+        <th scope="col" data-i18n="tec.ex.th.os">OS component</th>
+        <th scope="col" data-i18n="tec.ex.th.bw">Browser component</th>
+        <th scope="col" data-i18n="tec.ex.th.pt">P_tech (0–2)</th>
+      </tr></thead>
+      <tbody></tbody>
+    </table>
+  </div>
+  <p class="small muted" data-i18n-html="tec.note">Technology note.</p>
+</section>
+
+<section id="economia" class="method" aria-labelledby="ec-h">
+  <h2 id="ec-h" data-i18n="ec.h">Economic complexity and sector exposure</h2>
+  <div data-l="en">
+  <p class="small">The economic layer of the Atlas, now in its own section: <strong>economic complexity</strong> (Harvard Growth Lab ECI, 2024) read as variety of productive capabilities (<em>carbon</em>), crossed with the <strong>sector threat exposure</strong> of what each country exports (<em>silicon</em>). It is complementary: <strong>it does not modify the KCRCI or the capacities</strong>. Sources and limits: <a href="#met-econ">methodology § 3</a>.</p>
+  </div>
+  <div data-l="es" lang="es" hidden>
+  <p class="small">La capa económica del Atlas, ahora en su propia sección: <strong>complejidad económica</strong> (ECI de Harvard Growth Lab, 2024) leída como variedad de capacidades productivas (<em>carbono</em>), cruzada con la <strong>exposición sectorial a amenazas</strong> de lo que exporta cada país (<em>silicio</em>). Es complementaria: <strong>no modifica el KCRCI ni las capacidades</strong>. Fuentes y límites: <a href="#met-econ">metodología § 3</a>.</p>
+  </div>
+
+  <h3 id="ec-mh" data-i18n="ec.matrix.h">ECI – KCRCI matrix: complexity vs. cyber resilience</h3>
+  <div class="scroll"><div id="ecmatrix" class="ecmatrix"></div></div>
+  <ul id="eclegend" class="ec-legend small"></ul>
+  <p class="small muted" data-i18n="ec.matrix.note">Matrix note.</p>
+
+  <h3 data-i18n="ec.table.h">Ranking by economic complexity (Harvard ECI)</h3>
+  <div class="cmp-export"><button type="button" id="ec-csv" data-i18n="ec.csv">Download CSV (economy)</button></div>
+  <div class="scroll">
+    <table class="maptable" id="ectable">
+      <caption class="sr" data-i18n="ec.cap">Economic complexity, sector exposure and coverage by country</caption>
+      <thead><tr>
+        <th scope="col" data-i18n="ec.th.country">Country</th>
+        <th scope="col" data-i18n="ec.th.eci">ECI</th>
+        <th scope="col" data-i18n="ec.th.rank">Rank</th>
+        <th scope="col" data-i18n="ec.th.exp">Sector exposure (0–100)</th>
+        <th scope="col" data-i18n="ec.th.cov">Coverage</th>
+        <th scope="col" data-i18n="ec.th.sector">Main pressured sector</th>
+      </tr></thead>
+      <tbody></tbody>
+    </table>
+  </div>
+  <p class="small muted" data-i18n="ec.note">Economy note.</p>
+</section>
+
+<section id="ooni" class="method" aria-labelledby="oo-h">
+  <h2 id="oo-h" data-i18n="oo.h">Network interference (OONI)</h2>
+  <div data-l="en">
+  <p class="small">Country-level network interference from <strong>OONI</strong> (Open Observatory of Network Interference): share of <em>web_connectivity</em> probe measurements flagged as <strong>anomalies</strong> over the last 90 days (public aggregation API, no key). An anomaly is a response that suggests blocking or tampering; it is not the same as confirmed censorship (the “confirmed” column is much smaller). <strong>Applied to the KCRCI (v5):</strong> <code>P_net = min(1, rate/10)</code>, inside the joint cap <code>P_osint ≤ 4</code> — see methodology § 11.</p>
+  </div>
+  <div data-l="es" lang="es" hidden>
+  <p class="small">Interferencia de red por país según <strong>OONI</strong> (Open Observatory of Network Interference): porcentaje de mediciones <em>web_connectivity</em> marcadas como <strong>anomalías</strong> en los últimos 90 días (API pública de agregación, sin clave). Una anomalía es una respuesta que sugiere bloqueo o manipulación; no equivale a censura confirmada (la columna «confirmadas» es mucho menor). <strong>Aplicado al KCRCI (v5):</strong> <code>P_net = min(1, tasa/10)</code>, dentro del tope conjunto <code>P_osint ≤ 4</code> — ver metodología § 11.</p>
+  </div>
+  <p class="small muted" id="oonisummary"></p>
+  <div class="scroll">
+    <table class="maptable" id="oonitable">
+      <caption class="sr" data-i18n="oo.cap">Network interference by country (OONI, last 90 days): measurements, anomaly rate, confirmed, failures and proposed P_net</caption>
+      <thead><tr>
+        <th scope="col" data-i18n="oo.th.rank">#</th>
+        <th scope="col" data-i18n="oo.th.country">Country</th>
+        <th scope="col" data-i18n="oo.th.measure">Measurements</th>
+        <th scope="col" data-i18n="oo.th.rate">Anomalies %</th>
+        <th scope="col" data-i18n="oo.th.conf">Confirmed</th>
+        <th scope="col" data-i18n="oo.th.fail">Failures</th>
+        <th scope="col" data-i18n="oo.th.pnet">P_net (0–1, applied)</th>
+      </tr></thead>
+      <tbody></tbody>
+    </table>
+  </div>
+  <p class="small muted" data-i18n-html="oo.note">OONI note.</p>
+</section>
+
+<section id="ransomware" class="method" aria-labelledby="rw-h">
+  <h2 id="rw-h" data-i18n="rw.h">Ransomware victims by country (ransomware.live)</h2>
+  <div data-l="en">
+  <p class="small">Victims claimed by ransomware groups, aggregated by country from the <strong>ransomware.live PRO API</strong> (90-day window, monthly batches; public key held as a GitHub secret, never in the repo). <strong>Applied to the KCRCI (v5):</strong> <code>R = 100·log10(1+v90)/log10(1+max v90)</code>, <code>P_ransom = min(1, R/100)</code> — halved from the § 11 proposal on approval, because its correlation with the previous KCRCI is 0.59 (double-penalty risk). Counts are claims, not payments.</p>
+  </div>
+  <div data-l="es" lang="es" hidden>
+  <p class="small">Víctimas reclamadas por grupos de ransomware, agrupadas por país a partir de la <strong>API PRO de ransomware.live</strong> (ventana de 90 días, lotes mensuales; la clave pública vive como secreto de GitHub, nunca en el repo). <strong>Aplicado al KCRCI (v5):</strong> <code>R = 100·log10(1+v90)/log10(1+máx v90)</code>, <code>P_ransom = min(1, R/100)</code> — reducida a la mitad respecto de la propuesta del § 11 al aprobarse, porque su correlación con el KCRCI anterior es 0,59 (riesgo de doble castigo). Los conteos son reclamos, no pagos.</p>
+  </div>
+  <p class="small muted" id="ransomsummary"></p>
+  <div class="scroll">
+    <table class="maptable" id="ransomtable">
+      <caption class="sr" data-i18n="rw.cap">Ransomware victims claimed by country (90 days): victims, records in the window, index R and applied P_ransom</caption>
+      <thead><tr>
+        <th scope="col" data-i18n="rw.th.rank">#</th>
+        <th scope="col" data-i18n="rw.th.country">Country</th>
+        <th scope="col" data-i18n="rw.th.v90">Victims (90 d)</th>
+        <th scope="col" data-i18n="rw.th.win">Records in window</th>
+        <th scope="col" data-i18n="rw.th.r">R (0–100)</th>
+        <th scope="col" data-i18n="rw.th.p">P_ransom (0–1, applied)</th>
+      </tr></thead>
+      <tbody></tbody>
+    </table>
+  </div>
+  <p class="small muted" data-i18n-html="rw.note">Ransomware note.</p>
+</section>
+
+<section id="radar" class="method" aria-labelledby="rd-h">
+  <h2 id="rd-h" data-i18n="rd.h">Targeted attacks by country (Cloudflare Radar)</h2>
+  <div data-l="en">
+  <p class="small">Layer-7 (application) attacks mitigated by Cloudflare, grouped by the <strong>target country</strong> over the last 90 days (Cloudflare Radar API; token held as a GitHub secret). <strong>Applied to the KCRCI (v5):</strong> <code>P_target = min(2, share/50)</code>. Radar covers only traffic behind Cloudflare, so shares describe that vantage point, not the universe of attacks.</p>
+  </div>
+  <div data-l="es" lang="es" hidden>
+  <p class="small">Ataques de capa 7 (aplicación) mitigados por Cloudflare, agrupados por <strong>país objetivo</strong> en los últimos 90 días (API de Cloudflare Radar; token como secreto de GitHub). <strong>Aplicado al KCRCI (v5):</strong> <code>P_target = min(2, share/50)</code>. Radar solo cubre tráfico detrás de Cloudflare, así que las cuotas describen ese punto de observación, no el universo de ataques.</p>
+  </div>
+  <p class="small muted" id="radarsummary"></p>
+  <div class="scroll">
+    <table class="maptable" id="radartable">
+      <caption class="sr" data-i18n="rd.cap">Layer-7 attacks by target country (Cloudflare Radar, 90 days): share of the global total and applied P_target</caption>
+      <thead><tr>
+        <th scope="col" data-i18n="rd.th.rank">#</th>
+        <th scope="col" data-i18n="rd.th.country">Country</th>
+        <th scope="col" data-i18n="rd.th.share">Share %</th>
+        <th scope="col" data-i18n="rd.th.p">P_target (0–2, applied)</th>
+      </tr></thead>
+      <tbody></tbody>
+    </table>
+  </div>
+  <p class="small muted" data-i18n-html="rd.note">Radar note.</p>
+</section>
+
+<section id="certificaciones" class="method" aria-labelledby="iso-h">
+  <h2 id="iso-h" data-i18n="iso.h">ISO certifications by country (ISO Survey 2025)</h2>
+  <div data-l="en">
+  <p class="small">Valid certificates and certified sites per country from the <strong>ISO Survey of Management System Standard Certifications 2025</strong> (as of 31 December 2025; ISO, compiled since 2025 with IAF CertSearch). Certificates are a voluntary, firm-level signal of management-system adoption: <strong>ISO/IEC 27001</strong> (information security), <strong>ISO 22301</strong> (business continuity), <strong>ISO/IEC 42001</strong> (AI management) and <strong>ISO/IEC 20000-1</strong> (IT service management) are shown. <strong>Context layer, not part of the KCRCI:</strong> these counts track the size and maturity of the economy (correlation of the 27001 index with the previous KCRCI is 0.79), so adding them as a penalty would double-count capacity. Index: <code>100 · log10(1 + certificates) / log10(1 + max certificates)</code>.</p>
+  </div>
+  <div data-l="es" lang="es" hidden>
+  <p class="small">Certificados válidos y sitios certificados por país del <strong>ISO Survey of Management System Standard Certifications 2025</strong> (a 31 de diciembre de 2025; ISO, compilado desde 2025 con IAF CertSearch). Un certificado es una señal voluntaria y de empresa sobre adopción de sistemas de gestión: se muestran <strong>ISO/IEC 27001</strong> (seguridad de la información), <strong>ISO 22301</strong> (continuidad del negocio), <strong>ISO/IEC 42001</strong> (gestión de IA) e <strong>ISO/IEC 20000-1</strong> (gestión de servicios TI). <strong>Capa de contexto, no entra al KCRCI:</strong> estos conteos siguen el tamaño y la madurez de la economía (la correlación del índice 27001 con el KCRCI anterior es 0,79), así que usarlos como penalización duplicaría capacidad. Índice: <code>100 · log10(1 + certificados) / log10(1 + máx certificados)</code>.</p>
+  </div>
+  <p class="small muted" id="isosummary"></p>
+  <div class="scroll">
+    <table class="maptable" id="isotable">
+      <caption class="sr" data-i18n="iso.cap">ISO certifications by country (ISO Survey 2025): ISO/IEC 27001 certificates and sites, ISO 22301, ISO/IEC 42001 and ISO/IEC 20000-1 certificates and log index</caption>
+      <thead><tr>
+        <th scope="col" data-i18n="iso.th.rank">#</th>
+        <th scope="col" data-i18n="iso.th.country">Country</th>
+        <th scope="col" data-i18n="iso.th.c27">ISO/IEC 27001 certificates</th>
+        <th scope="col" data-i18n="iso.th.s27">ISO/IEC 27001 sites</th>
+        <th scope="col" data-i18n="iso.th.c22">ISO 22301 cert.</th>
+        <th scope="col" data-i18n="iso.th.c42">ISO/IEC 42001 cert.</th>
+        <th scope="col" data-i18n="iso.th.c20">ISO/IEC 20000-1 cert.</th>
+        <th scope="col" data-i18n="iso.th.idx">27001 index (0–100)</th>
+      </tr></thead>
+      <tbody></tbody>
+    </table>
+  </div>
+  <p class="small muted" data-i18n-html="iso.note">ISO note.</p>
+</section>
+
+<section id="ia" class="method" aria-labelledby="ia-h">
+  <h2 id="ia-h" data-i18n="ia.h">AI maturity by country (context layer)</h2>
+  <div data-l="en">
+  <p class="small"><strong>AI maturity layer (context, not part of the KCRCI):</strong> three complementary readings of artificial intelligence per country — <strong>government readiness</strong> (Oxford Insights <em>Government AI Readiness Index</em> 2026: 196 governments, six pillars), <strong>ecosystem</strong> (Stanford HAI <em>Global AI Vibrancy Tool</em>: 36 core countries, 23 normalized indicators in seven pillars) and <strong>enterprise adoption</strong> (Eurostat: % of enterprises using AI, 33 European countries). A <strong>composite index</strong> (0–100) also adds <strong>ISO/IEC 42001 certified companies</strong> (logarithmic index; 0 if the country has no certificates) and is computed where at least two of the four components exist (195 countries; weights GARI 0.45 · Stanford 0.30 · Eurostat 0.25 · ISO/IEC 42001 0.15, renormalised). <strong>E_ia</strong> (0–100) is the AI diffusion/exposure reading (GARI public-sector adoption + development &amp; diffusion 0.50 · Stanford 0.30 · Eurostat ×2 0.20) and feeds the <strong>applied</strong> penalty P_ia (methodology § 14, <strong>KCRCI v6</strong>). ISO/IEC 42001 certifications are shown as the certified-management signal.</p>
+  </div>
+  <div data-l="es" lang="es" hidden>
+  <p class="small"><strong>Capa de madurez IA (contexto, no entra al KCRCI):</strong> tres lecturas complementarias de la inteligencia artificial por país — <strong>preparación estatal</strong> (Oxford Insights <em>Government AI Readiness Index</em> 2026: 196 gobiernos, seis pilares), <strong>ecosistema</strong> (Stanford HAI <em>Global AI Vibrancy Tool</em>: 36 países core, 23 indicadores normalizados en siete pilares) y <strong>adopción empresarial</strong> (Eurostat: % de empresas que usan IA, 33 países europeos). Un <strong>índice compuesto</strong> (0–100) suma también las <strong>empresas certificadas ISO/IEC 42001</strong> (índice logarítmico; 0 si el país no tiene certificados) y se calcula donde existen al menos dos de los cuatro componentes (195 países; pesos GARI 0,45 · Stanford 0,30 · Eurostat 0,25 · ISO/IEC 42001 0,15, renormalizados). <strong>E_ia</strong> (0–100) es la lectura de difusión/exposición IA (adopción pública + desarrollo y difusión de GARI 0,50 · Stanford 0,30 · Eurostat ×2 0,20) y alimenta la penalización <strong>aplicada</strong> P_ia (metodología § 14, <strong>KCRCI v6</strong>). Las certificaciones ISO/IEC 42001 se muestran como señal de gestión certificada.</p>
+  </div>
+  <p class="small muted" id="iasummary"></p>
+  <div class="scroll">
+    <table class="maptable" id="iatable">
+      <caption class="sr" data-i18n="ia.cap">AI maturity by country: composite index, GARI 2026, governance, resilience, diffusion E_ia, Stanford GVT, enterprises using AI and ISO/IEC 42001</caption>
+      <thead><tr>
+        <th scope="col" data-i18n="ia.th.rank">#</th>
+        <th scope="col" data-i18n="ia.th.country">Country</th>
+        <th scope="col" data-i18n="ia.th.m">AI maturity</th>
+        <th scope="col" data-i18n="ia.th.gari">GARI 2026</th>
+        <th scope="col" data-i18n="ia.th.gov">Governance</th>
+        <th scope="col" data-i18n="ia.th.res">Resilience</th>
+        <th scope="col" data-i18n="ia.th.e">Diffusion E_ia</th>
+        <th scope="col" data-i18n="ia.th.vib">Stanford GVT</th>
+        <th scope="col" data-i18n="ia.th.eu">Enterprises AI</th>
+        <th scope="col" data-i18n="ia.th.iso42">ISO/IEC 42001</th>
+      </tr></thead>
+      <tbody></tbody>
+    </table>
+  </div>
+  <p class="small muted" data-i18n-html="ia.note">AI note.</p>
+</section>
+
+<section id="shadowserver" class="method" aria-labelledby="ss-h">
+  <h2 id="ss-h" data-i18n="ss.h">Exposure and compromise by country (Shadowserver dashboard, context layers)</h2>
+  <div data-l="en">
+  <p class="small">Public aggregates from <a href="https://dashboard.shadowserver.org/">The Shadowserver Foundation dashboard</a> (non-profit; 100+ daily community reports): a <strong>daily snapshot of the exposed attack surface, the compromise and the observed attack activity per country</strong>, as unique IPv4 addresses in the last day. 16 context layers: <strong>exposure</strong> (visible endpoints, exposed IoT devices, ICS/OT, SNMP, telnet, vulnerable web applications, vulnerable Exchange, unauthenticated tunnels, Loop DoS), <strong>compromise</strong> (hosts infected and connecting to sinkholes, compromised IoT, compromised websites with webshells, C2 and post-exploitation frameworks) and <strong>attack activity</strong> (honeypot observations by source country, attacking devices, amplification DDoS victims). Map colour uses a logarithmic index <code>100·log10(1+c)/log10(1+max c)</code> per dataset; the table shows raw counts and the panel shows each country's share of the world total. <strong>Context layers: they do not enter the KCRCI</strong>, except sinkhole normalised per Internet users, which feeds <strong>P_compromiso</strong> (KCRCI v7; methodology § 16).</p>
+  </div>
+  <div data-l="es" lang="es" hidden>
+  <p class="small">Agregados públicos del <a href="https://dashboard.shadowserver.org/">tablero de The Shadowserver Foundation</a> (sin fines de lucro; 100+ reportes diarios comunitarios): un <strong>snapshot diario de la superficie expuesta, el compromiso y la actividad de ataque observada por país</strong>, como direcciones IPv4 únicas del último día. 16 capas de contexto: <strong>exposición</strong> (endpoints visibles, dispositivos IoT expuestos, ICS/OT, SNMP, telnet, aplicaciones web vulnerables, Exchange vulnerable, túneles sin autenticación, Loop DoS), <strong>compromiso</strong> (hosts infectados que se conectan a sinkholes, IoT comprometidos, sitios comprometidos con webshells, C2 y frameworks post-explotación) y <strong>actividad de ataque</strong> (observaciones de honeypot por país origen, dispositivos atacantes, víctimas de DDoS de amplificación). El color del globo usa un índice logarítmico <code>100·log10(1+c)/log10(1+max c)</code> por dataset; la tabla muestra los conteos crudos y el panel la cuota del país en el total mundial. <strong>Capas de contexto: no entran al KCRCI</strong>, salvo sinkhole normalizado por usuarios de Internet, que alimenta <strong>P_compromiso</strong> (KCRCI v7; metodología § 16).</p>
+  </div>
+  <p class="small muted" id="sssummary"></p>
+  <div class="scroll">
+    <table class="maptable" id="sstable">
+      <caption class="sr" data-i18n="ss.cap">Exposure and compromise by country (Shadowserver): exposed surface, IoT, ICS/OT, SNMP, telnet, vulnerable web, Exchange, tunnels, Loop DoS, infected hosts, compromised IoT, compromised websites, C2, observed attacks, attacking devices and amplification DDoS</caption>
+      <thead><tr>
+        <th scope="col" data-i18n="ss.th.rank">#</th>
+        <th scope="col" data-i18n="ss.th.country">Country</th>
+        <th scope="col" data-i18n="ss.ds.population">Exposed surface</th>
+        <th scope="col" data-i18n="ss.ds.iot">Exposed IoT devices</th>
+        <th scope="col" data-i18n="ss.ds.ics">Exposed ICS/OT</th>
+        <th scope="col" data-i18n="ss.ds.snmp">Exposed SNMP</th>
+        <th scope="col" data-i18n="ss.ds.telnet">Exposed telnet</th>
+        <th scope="col" data-i18n="ss.ds.webvuln">Vulnerable web (CVE)</th>
+        <th scope="col" data-i18n="ss.ds.exchange">Vulnerable Exchange</th>
+        <th scope="col" data-i18n="ss.ds.tunnel">Unauthenticated tunnels</th>
+        <th scope="col" data-i18n="ss.ds.loopdos">Loop DoS vulnerable</th>
+        <th scope="col" data-i18n="ss.ds.sinkhole">Infected hosts (sinkhole)</th>
+        <th scope="col" data-i18n="ss.ds.iotcomp">Compromised IoT</th>
+        <th scope="col" data-i18n="ss.ds.webcomp">Compromised websites</th>
+        <th scope="col" data-i18n="ss.ds.beacon">C2 / post-exploitation</th>
+        <th scope="col" data-i18n="ss.ds.honeypot">Observed attacks (honeypot)</th>
+        <th scope="col" data-i18n="ss.ds.honeypotdev">Attacking devices (honeypot)</th>
+        <th scope="col" data-i18n="ss.ds.ddosamp">Amplification DDoS</th>
+        <th scope="col" data-i18n="ss.th.pcomp">P_comp. (v7)</th>
+      </tr></thead>
+      <tbody></tbody>
+    </table>
+  </div>
+  <p class="small muted" data-i18n-html="ss.note">Shadowserver note.</p>
+</section>
+
+<section id="alineacion" class="method" aria-labelledby="al-h">
+  <h2 id="al-h" data-i18n="al.h">Alignment with the Kolm3na model and the book</h2>
+  <div data-l="en">
+  <p class="small">The Atlas is an <strong>instrument</strong> derived from <em>Más Carbono, Menos Silicio – Cuaderno uno</em>. This table makes the bridge explicit: the seven phases of the Kolm3na model (chapter 4), what the book states about each one (literal quote), the capacities each phase feeds and the Atlas indicators behind them. The Atlas never replaces the book as a source: it operationalises its capacities with national indicators and says so.</p>
+  </div>
+  <div data-l="es" lang="es" hidden>
+  <p class="small">El Atlas es un <strong>instrumento</strong> derivado de <em>Más Carbono, Menos Silicio – Cuaderno uno</em>. Esta tabla hace explícito el puente: las siete fases del modelo Kolm3na (capítulo 4), lo que el libro sostiene de cada una (cita literal), las capacidades que alimenta cada fase y los indicadores del Atlas detrás de ellas. El Atlas nunca reemplaza al libro como fuente: operacionaliza sus capacidades con indicadores nacionales y lo declara.</p>
+  </div>
+  <div class="scroll">
+    <table class="maptable" id="altable">
+      <caption class="sr" data-i18n="al.cap">Seven phases of the Kolm3na model (chapter 4) mapped to the Atlas capacities</caption>
+      <thead><tr>
+        <th scope="col" data-i18n="al.th.phase">Phase (ch. 4)</th>
+        <th scope="col" data-i18n="al.th.cmmi">CMMI (book)</th>
+        <th scope="col" data-i18n="al.th.quote">What the book says (literal quote)</th>
+        <th scope="col" data-i18n="al.th.caps">Capacities it feeds</th>
+        <th scope="col" data-i18n="al.th.ind">Indicators in the Atlas</th>
+      </tr></thead>
+      <tbody></tbody>
+    </table>
+  </div>
+  <div data-l="en">
+  <h3>What the Atlas measures and what it does not</h3>
+  <ul class="small">
+    <li><strong>It measures</strong> formal national commitments and capacities reported to NCSI (e-Governance Academy) and GCI 2024 (ITU), plus live signals of exploited vulnerabilities (CISA KEV) and platform incidents (Cloudflare).</li>
+    <li><strong>It does not measure</strong> the culture, maturity or real operation of any organisation, nor any specific company; the capacities are an <strong>operationalization proposed by the atlas</strong>, not an assertion of the book.</li>
+    <li>The assignment is <strong>versioned and checked</strong>: <code>scripts/check_alignment.py</code> verifies that every quote exists in the book, that every indicator has a destination and that shared indicators are declared (LS2). Changes are logged in the changelog of <code>data/capabilities.json</code>.</li>
+  </ul>
+  </div>
+  <div data-l="es" lang="es" hidden>
+  <h3>Qué mide el Atlas y qué no</h3>
+  <ul class="small">
+    <li><strong>Mide</strong> compromisos y capacidades formales de los Estados reportados al NCSI (e-Governance Academy) y al GCI 2024 (UIT), más señales en vivo de vulnerabilidades explotadas (CISA KEV) e incidentes de plataforma (Cloudflare).</li>
+    <li><strong>No mide</strong> la cultura, madurez ni operación real de ninguna organización, ni de ninguna empresa en particular; las capacidades son una <strong>operacionalización propuesta por el atlas</strong>, no una afirmación del libro.</li>
+    <li>La asignación está <strong>versionada y verificada</strong>: <code>scripts/check_alignment.py</code> comprueba que cada cita exista en el libro, que cada indicador tenga destino y que los indicadores compartidos estén declarados (LS2). Los cambios quedan en el changelog de <code>data/capabilities.json</code>.</li>
+  </ul>
+  </div>
+  <p class="small muted" data-i18n-html="al.note">Note.</p>
+  <p class="small muted" id="alversion"></p>
+
+  <h3 data-i18n="al.wef.h">WEF Cyber Resilience Compass 2025 (University of Oxford) — seven pathways read across the Kolm3na capacities</h3>
+  <div data-l="en">
+  <p class="small">The <em>Cyber Resilience Compass</em> white paper (World Economic Forum with the University of Oxford, 24 April 2025) is a qualitative framework: seven pathways of front-line practice, no scores. It is used here as a cross-reading of the Kolm3na capacities and as a source of practices for the playbook — never as a national indicator (see methodology § 9).</p>
+  </div>
+  <div data-l="es" lang="es" hidden>
+  <p class="small">El white paper <em>Cyber Resilience Compass</em> (Foro Económico Mundial con la Universidad de Oxford, 24 de abril de 2025) es un marco cualitativo: siete caminos de práctica de frontera, sin puntajes. Aquí se usa como lectura transversal de las capacidades Kolm3na y como fuente de prácticas para el playbook — nunca como indicador país (ver metodología § 9).</p>
+  </div>
+  <div class="scroll">
+    <table class="maptable" id="weftable">
+      <caption class="sr" data-i18n="al.wef.cap">WEF Cyber Resilience Compass pathways mapped to Kolm3na capacities</caption>
+      <thead><tr>
+        <th scope="col" data-i18n="al.wef.th.path">Compass pathway</th>
+        <th scope="col" data-i18n="al.wef.th.caps">Kolm3na capacities / lenses</th>
+        <th scope="col" data-i18n="al.wef.th.practice">Practice in one line</th>
+      </tr></thead>
+      <tbody></tbody>
+    </table>
+  </div>
+  <p class="small muted" id="wefver"></p>
+</section>
+
+<section id="wef" class="method" aria-labelledby="wef-h">
+  <h2 id="wef-h" data-i18n="wef.h">WEF readings (global context)</h2>
+  <div data-l="en">
+  <p class="small">Headline figures from the <strong>Global Cybersecurity Outlook 2026</strong> (World Economic Forum with Accenture, January 2026). They come from an executive survey, not from a country index, and are reproduced as short citations with attribution (WEF, CC BY-NC-ND 4.0). They are <strong>context only</strong>: they do not enter the KCRCI and are not comparable across countries.</p>
+  </div>
+  <div data-l="es" lang="es" hidden>
+  <p class="small">Cifras titulares del <strong>Global Cybersecurity Outlook 2026</strong> (Foro Económico Mundial con Accenture, enero 2026). Provienen de una encuesta a executives, no de un índice país, y se reproducen como citas breves con atribución (WEF, CC BY-NC-ND 4.0). Son <strong>solo contexto</strong>: no entran al KCRCI ni son comparables entre países.</p>
+  </div>
+  <p class="small muted" id="wefsummary"></p>
+  <ul class="small" id="wefstats"></ul>
+  <p class="small muted" data-i18n-html="wef.note">WEF note.</p>
+</section>
+
+<section id="metodologia" class="method" aria-labelledby="met-h">
+  <h2 id="met-h" data-i18n="met.h">Methodology</h2>
+
+  <div data-l="en">
+  <h3>1. KCRCI</h3>
+  <pre class="formula">Base   = (0.55 · NCSI + 0.40 · GCI2024) / 0.95
+KCRCI  = max(0, Base − P_platform − P_threats − P_attacks − P_cables − P_tech − P_osint − P_ia − P_compromiso)
+
+P_threats  = min(8, 0.15 · KEV₃₀ + 0.35 · KEVransom₃₀)                 (global, CISA KEV)
+P_attacks  = min(4, A / 25),  A = 100 · log10(1 + sources) / log10(1 + max sources)   (country, DShield)
+P_cables   = min(2, 2 · (1 − IRC/100)),  IRC = 100 · ln(1 + C) / ln(1 + C_max)        (country, TeleGeography)
+P_tech     = min(2, E / 25),  E = 100 · 0.5 · [Σ_os share · w + Σ_browser share · w] (country, KEV × EPSS × StatCounter)
+P_osint    = min(4, P_net + P_ransom + P_target)                      (country, KCRCI v5)
+  P_net    = min(1, anomaly_rate_90d / 10)                            (OONI)
+  P_ransom = min(1, R / 100),  R = 100 · log10(1 + v90) / log10(1 + max v90)   (ransomware.live)
+  P_target = min(2, share / 50)                                        (Cloudflare Radar, 90 d)
+P_ia       = min(1, E_ia / 100)                                       (país, KCRCI v6)
+  E_ia     = difusión GARI (pub, dev) 0,50 + Stanford GVT 0,30 + Eurostat ×2 0,20 (renormalizado)
+P_compromiso = min(2, E_sink / 50)                                    (país, KCRCI v7)
+  E_sink   = 100·log10(1 + r)/log10(1 + máx r), r = hosts infectados (sinkhole) por 1000 usuarios de Internet (Banco Mundial; ≥50 000 usuarios)
+P_ia       = min(1, E_ia / 100)                                       (country, KCRCI v6)
+  E_ia     = GARI diffusion (pub, dev) 0.50 + Stanford GVT 0.30 + Eurostat ×2 0.20 (renormalised)
+P_compromiso = min(2, E_sink / 50)                                    (country, KCRCI v7)
+  E_sink   = 100·log10(1 + r)/log10(1 + max r), r = sinkhole infected hosts per 1000 Internet users (World Bank; ≥50 000 users)
+P_platform = min(4, Σ impact of unresolved Cloudflare incidents)       (global)
+           + min(3, Σ status of the country's Cloudflare PoPs)          (local)
+  impact: none 0.5 · minor 1 · major 2 · critical 3
+  PoP: major_outage 1 · partial_outage 0.5 · degraded_performance 0.25 · under_maintenance 0</pre>
+  <ul class="small">
+    <li><strong>The remaining 5%</strong> is not assigned to any source: 55/40 is renormalised by dividing by 0.95 (= 57.9% NCSI and 42.1% GCI) so the base stays within 0–100.</li>
+    <li><strong>Partial:</strong> if NCSI or GCI is missing, only the available component is used and the country is marked “partial” (translucent tone; it does not enter the world top). If both are missing: “no data”.</li>
+    <li><strong>KEV is not geolocated:</strong> P_threats is the same for every country.</li>
+    <li><strong>P_attacks (KCRCI v2, 2026-12-23):</strong> country-level penalty from DShield attacking sources (see § 7). Countries without DShield data get P_attacks = 0.</li>
+    <li><strong>P_tech (KCRCI v4, 2026-12-24):</strong> country-level penalty for the technology exposure E (see § 10): CISA KEV vulnerabilities classified by technology and weighted by FIRST EPSS, intersected with the dominant OS and browser of the country (StatCounter). E is 0–100; P_tech = min(2, E/25).</li>
+    <li><strong>P_cables (KCRCI v3, 2026-12-24):</strong> country-level penalty for low redundancy of submarine cable landings (TeleGeography, see § 8): C = cables with a landing in the country, IRC = 100 · ln(1+C)/ln(1+C_max), P_cables = min(2, 2·(1−IRC/100)). Landlocked countries or countries without data get P_cables = 0 (not penalised; documented limitation).</li>
+    <li><strong>P_osint (KCRCI v5, 2026-12-24):</strong> joint cap of 4 points on three OSINT penalties (see § 11): P_net (OONI network interference), P_ransom (ransomware victims claimed, halved to min(1, R/100) because its correlation with the previous KCRCI is 0.59), P_target (Cloudflare Radar layer-7 attacks by target country). Countries without data in a source get 0 for that term.</li>
+    <li><strong>P_ia (KCRCI v6, 2026-12-25):</strong> AI diffusion/exposure penalty (see § 14): P_ia = min(1, E_ia/100), where E_ia (0–100) is the weighted diffusion reading (GARI public-sector adoption and development &amp; diffusion 0.50 · Stanford GVT 0.30 · Eurostat ×2 0.20, renormalised). Applied at half scale because its correlation with the previous KCRCI is 0.82. Countries without E_ia (Vatican) get 0 and are not marked partial.</li>
+    <li><strong>P_compromiso (KCRCI v7, 2026-12-26):</strong> confirmed compromise penalty (see § 16): P_compromiso = min(2, E_sink/50), where E_sink (0–100) is the logarithmic index of sinkhole infected hosts per 1000 Internet users (World Bank; countries with ≥50 000 Internet users). Correlation with KCRCI v6 is −0.04, so it enters at full scale. Countries below the threshold or without data get 0 and are not marked partial.</li>
+    <li><strong>Noise:</strong> the historical KEV total and Cloudflare maintenance windows are shown as context and do not penalise.</li>
+  </ul>
+
+  <h3>2. Kolm3na capacities and the More Carbon, Less Silicon lens</h3>
+  <p class="small">The book defines four cyber-resilient capacities and a model that <q>interconnects the personal (individuals), organizational (processes, structures), and state (regulatory frameworks, global environment) dimensions</q> (ch. 4, “Soul of the Kolm3na model”). It also proposes <q>shifting the focus, traditionally centered on technology (silicon), toward a vision that privileges the human (carbon)</q> (Conclusions).</p>
+  <p class="small notice"><strong>Important:</strong> the assignment of indicators to each capacity is an <strong>operationalisation proposed by this atlas</strong>, not a claim made by the book. National indicators (NCSI, GCI) measure state commitments and capacities, not the culture of each organisation.</p>
+  <pre class="formula">S_GCI(c)  = 100 · mean(GCI sub-indicators assigned to c)        (each 0–1)
+S_NCSI(c) = mean(% fulfilment of NCSI indicators assigned to c)
+Capacity(c) = mean(available S_GCI, S_NCSI) − penalty(c)
+  Robustening − P_threats · Conservation − P_platform · Adaptability and Antifragility without penalty
+Carbon, Silicon: same as a capacity, without penalty
+Carbon − silicon balance = Carbon − Silicon               (−100 … +100)
+Adaptation − robustness balance = Adaptability − Robustening</pre>
+  </div>
+  <div data-l="es" lang="es" hidden>
+  <h3>1. KCRCI</h3>
+  <pre class="formula">Base   = (0,55 · NCSI + 0,40 · GCI2024) / 0,95
+KCRCI  = max(0, Base − P_plataforma − P_amenazas − P_ataques − P_cables − P_tech − P_osint − P_ia − P_compromiso)
+
+P_amenazas   = min(8, 0,15 · KEV₃₀ + 0,35 · KEVransom₃₀)               (global, CISA KEV)
+P_ataques    = min(4, A / 25),  A = 100 · log10(1 + sources) / log10(1 + máx sources)   (país, DShield)
+P_cables     = min(2, 2 · (1 − IRC/100)),  IRC = 100 · ln(1 + C) / ln(1 + C_máx)        (país, TeleGeography)
+P_tech       = min(2, E / 25),  E = 100 · 0,5 · [Σ_os cuota · w + Σ_nav cuota · w]      (país, KEV × EPSS × StatCounter)
+P_osint      = min(4, P_net + P_ransom + P_target)                    (país, KCRCI v5)
+  P_net      = min(1, tasa_anomalías_90d / 10)                        (OONI)
+  P_ransom   = min(1, R / 100),  R = 100 · log10(1 + v90) / log10(1 + máx v90)   (ransomware.live)
+  P_target   = min(2, share / 50)                                      (Cloudflare Radar, 90 d)
+P_plataforma = min(4, Σ impacto de incidentes Cloudflare sin resolver)   (global)
+             + min(3, Σ estado de los PoPs Cloudflare del país)          (local)
+  impacto: none 0,5 · minor 1 · major 2 · critical 3
+  PoP: major_outage 1 · partial_outage 0,5 · degraded_performance 0,25 · under_maintenance 0</pre>
+  <ul class="small">
+    <li><strong>El 5 % restante</strong> no se asigna a ninguna fuente: 55/40 se renormaliza dividiendo por 0,95 (= 57,9 % NCSI y 42,1 % GCI) para que la base quede en 0–100.</li>
+    <li><strong>Parcial:</strong> si falta NCSI o GCI, se usa solo el componente disponible y el país se marca “parcial” (tono translúcido; no entra al top mundial). Si faltan ambos: “sin dato”.</li>
+    <li><strong>KEV no está geolocalizado:</strong> P_amenazas es igual para todos los países.</li>
+    <li><strong>P_ataques (KCRCI v2, 23-dic-2026):</strong> penalización por país según las IP fuente atacantes de DShield (ver § 7). Los países sin dato DShield quedan con P_ataques = 0.</li>
+    <li><strong>P_tech (KCRCI v4, 24-dic-2026):</strong> penalización por país por la exposición tecnológica E (ver § 10): vulnerabilidades del catálogo CISA KEV clasificadas por tecnología y ponderadas por FIRST EPSS, cruzadas con el SO y el navegador dominantes del país (StatCounter). E va de 0 a 100; P_tech = min(2, E/25).</li>
+    <li><strong>P_cables (KCRCI v3, 24-dic-2026):</strong> penalización por país por baja redundancia de aterrizajes de cables submarinos (TeleGeography, ver § 8): C = cables con aterrizaje en el país, IRC = 100 · ln(1+C)/ln(1+C_máx), P_cables = min(2, 2·(1−IRC/100)). Los países sin litoral o sin dato quedan con P_cables = 0 (no se penalizan; limitación documentada).</li>
+    <li><strong>P_osint (KCRCI v5, 24-dic-2026):</strong> tope conjunto de 4 puntos sobre tres penalizaciones OSINT (ver § 11): P_net (interferencia de red OONI), P_ransom (víctimas reclamadas de ransomware, reducida a min(1, R/100) porque su correlación con el KCRCI anterior es 0,59), P_target (ataques L7 por país objetivo de Cloudflare Radar). Los países sin dato en una fuente quedan con 0 en ese término.</li>
+    <li><strong>P_ia (KCRCI v6, 25-dic-2026):</strong> penalización por difusión/exposición de IA (ver § 14): P_ia = min(1, E_ia/100), donde E_ia (0–100) es la lectura ponderada de difusión (adopción pública y desarrollo y difusión de GARI 0,50 · Stanford GVT 0,30 · Eurostat ×2 0,20, renormalizado). Se aplica a la mitad porque su correlación con el KCRCI anterior es 0,82. Los países sin E_ia (Vaticano) quedan en 0 y no se marcan parciales.</li>
+    <li><strong>P_compromiso (KCRCI v7, 26-dic-2026):</strong> penalización por compromiso ya observado (ver § 16): P_compromiso = min(2, E_sink/50), donde E_sink (0–100) es el índice logarítmico de hosts infectados (sinkhole) por 1000 usuarios de Internet (Banco Mundial; países con ≥50 000 usuarios de Internet). La correlación con el KCRCI v6 es −0,04, así que entra completa. Los países bajo el umbral o sin dato quedan en 0 y no se marcan parciales.</li>
+    <li><strong>Ruido:</strong> el total histórico KEV y los mantenimientos de Cloudflare se muestran como contexto, no penalizan.</li>
+  </ul>
+
+  <h3>2. Capacidades Kolm3na y mirada Más Carbono, Menos Silicio</h3>
+  <p class="small">El libro define cuatro capacidades ciber resilientes y un modelo que <q>interconecta las dimensiones personales (individuos), organizacionales (procesos, estructuras) y estatales (marcos normativos, entorno global)</q> (cap. 4, «Alma del modelo Kolm3na»). Propone además <q>desplazar el foco tradicionalmente centrado en la tecnología (el silicio) hacia una visión que privilegie lo humano (el carbono)</q> (Conclusiones).</p>
+  <p class="small notice"><strong>Importante:</strong> la asignación de indicadores a cada capacidad es una <strong>operacionalización propuesta por este atlas</strong>, no una afirmación del libro. Los indicadores nacionales (NCSI, GCI) miden compromisos y capacidades de Estado, no la cultura de cada organización.</p>
+  <pre class="formula">S_GCI(c)  = 100 · promedio(subindicadores GCI asignados a c)     (cada uno 0–1)
+S_NCSI(c) = promedio(% de cumplimiento de indicadores NCSI asignados a c)
+Capacidad(c) = promedio(S_GCI, S_NCSI disponibles) − penalización(c)
+  Robustecimiento − P_amenazas · Conservación − P_plataforma · Adaptabilidad y Antifragilidad sin penalización
+Carbono, Silicio: igual que una capacidad, sin penalización
+Balance carbono − silicio = Carbono − Silicio            (−100 … +100)
+Equilibrio adaptación − robustez = Adaptabilidad − Robustecimiento</pre>
+  </div>
+  <div class="scroll"><table class="maptable" id="maptable"><caption class="sr" data-i18n="met.maptable.cap">Assignment of indicators to capacities</caption>
+    <thead><tr><th scope="col" data-i18n="met.th.cap">Capacity / lens</th><th scope="col" data-i18n="met.th.quote">Definition in the book (quote)</th><th scope="col" data-i18n="met.th.gci">GCI 2024 sub-indicators</th><th scope="col" data-i18n="met.th.ncsi">NCSI indicators</th><th scope="col" data-i18n="met.th.pen">Penalty</th></tr></thead><tbody></tbody></table></div>
+  <p class="small muted" id="unmapped"></p>
+  <div data-l="en">
+  <p class="small">The adaptation − robustness balance is inspired by the book's view that complex adaptive systems move between robustness and adaptation and <q>the equilibrium between these is known as criticality</q> (ch. 4, “Antifragility”). Values close to 0 indicate balance; negative values, more robustness (structure) than adaptation.</p>
+  </div>
+  <div data-l="es" lang="es" hidden>
+  <p class="small">El equilibrio adaptación − robustez se inspira en que, según el libro, los sistemas adaptativos complejos se mueven entre la robustez y la adaptación y <q>al equilibrio entre estos se le conoce como criticalidad</q> (cap. 4, «Antifragilidad»). Valores cercanos a 0 indican equilibrio; negativos, más robustez (estructura) que adaptación.</p>
+  </div>
+
+  <h3 id="met-econ" data-i18n="met.h3econ">3. Economic complexity + threats by sector (exploratory)</h3>
+  <div data-l="en">
+  <p class="small">Complementary layer: <strong>it does not modify the KCRCI or the capacities</strong>. It crosses what each country exports with how heavily, globally, the sectors those exports belong to are attacked.</p>
+  <ul class="small">
+    <li><strong>Economic complexity ≈ variety of productive capabilities (carbon).</strong> Harvard's ECI summarises how many and how sophisticated the productive capabilities revealed by the export basket are; the atlas reads it as a hint of accumulated human know-how (people, networks, organisations), close to what the book calls <q>the human (carbon)</q> (Conclusions).</li>
+    <li><strong>Dependence on heavily attacked sectors ≈ greater silicon exposure.</strong> If a country's exports are concentrated in industries that concentrate incidents, its productive base depends more on systems and platforms that are frequent targets.</li>
+    <li>Both equivalences are <strong>interpretations of the atlas</strong>, not claims made by the book.</li>
+  </ul>
+  <pre class="formula">Weight(product)    = product exports / country's total exports (goods + reported services)
+p_f(i)             = value_f(i) / max_j value_f(j)                  (source f, industry i; 0–1)
+Pressure(sector)   = mean of p_f over the sector → industry crosswalk (available sources; if none: no data)
+Sector exposure    = 100 · Σ sector_weight · Pressure(sector) / Σ sector_weight with data
+Coverage           = Σ sector_weight with data   (&lt; 75% → translucent / “*”)
+Reading: ECI by thirds of the official ranking (high/medium/low) · exposure by thirds among countries with coverage ≥ 75%</pre>
+  </div>
+  <div data-l="es" lang="es" hidden>
+  <p class="small">Capa complementaria: <strong>no modifica el KCRCI ni las capacidades</strong>. Cruza qué exporta cada país con cuán atacados son, a nivel global, los rubros a los que pertenecen esas exportaciones.</p>
+  <ul class="small">
+    <li><strong>Complejidad económica ≈ variedad de capacidades productivas (carbono).</strong> El ECI de Harvard resume cuántas y cuán sofisticadas capacidades productivas revela la canasta exportadora; el atlas lo lee como un indicio de saber hacer humano acumulado (personas, redes, organizaciones), cercano a lo que el libro llama <q>lo humano (el carbono)</q> (Conclusiones).</li>
+    <li><strong>Dependencia de rubros muy atacados ≈ mayor exposición de silicio.</strong> Si lo que un país exporta se concentra en industrias que concentran incidentes, su base productiva depende más de sistemas y plataformas que son blanco frecuente.</li>
+    <li>Ambas equivalencias son <strong>interpretaciones del atlas</strong>, no afirmaciones del libro.</li>
+  </ul>
+  <pre class="formula">Peso(producto)      = exportación del producto / exportación total del país (bienes + servicios informados)
+p_f(i)              = valor_f(i) / máx_j valor_f(j)                 (fuente f, industria i; 0–1)
+Presión(rubro)      = promedio de p_f del cruce rubro → industria    (fuentes disponibles; si ninguna: sin dato)
+Exposición sectorial = 100 · Σ peso_rubro · Presión(rubro) / Σ peso_rubro con dato
+Cobertura           = Σ peso_rubro con dato   (&lt; 75 % → translúcido / «*»)
+Lectura: ECI por tercios del ranking oficial (alta/media/baja) · exposición por tercios entre países con cobertura ≥ 75 %</pre>
+  </div>
+  <div class="scroll"><table class="maptable" id="presstable"><caption class="sr" data-i18n="met.presstable.cap">Threat pressure by sector and industry crosswalk</caption><thead><tr><th scope="col">Sector (Harvard)</th><th scope="col">IBM X-Force 2026</th><th scope="col">Verizon DBIR 2026</th><th scope="col">ransomware.live 2025</th><th scope="col">Pressure</th><th scope="col">Crosswalk and rationale</th></tr></thead><tbody></tbody></table></div>
+  <ul class="small" id="presssrc"></ul>
+  <p class="small muted" id="econsrc"></p>
+  <div data-l="en">
+  <p class="small notice"><strong>Limitations:</strong> exports ≠ digital footprint (a country may export copper and carry its cyber risk in local banking); sector statistics are <strong>global</strong> and reflect each source's bias (IBM clients, Verizon contributors, ransomware-group claims), not the country's situation; many goods sectors fall into “manufacturing” and share pressure; the Harvard → industry crosswalk is approximate; correlation does not imply causation. Exploratory use only, not for investment or country-risk decisions.</p>
+
+  <h3>4. Capacity playbook</h3>
+  <ul class="small">
+    <li><strong>Rule:</strong> a capacity triggers the playbook when it is <strong>below 70</strong> or <strong>below the mean of the countries in the same GCI 2024 tier</strong> (countries without a tier: only the 70 threshold). Capacities with no data never trigger it.</li>
+    <li><strong>Content</strong> (<code>data/playbook.json</code>): what a low value means in this atlas, the key indicators assigned to the capacity (with the country's own values), three recommendations and reference countries.</li>
+    <li><strong>Recommendations</strong> are general good practice derived from the definitions of the NCSI indicators (<a href="https://ncsi.ega.ee/indicators/">Description of indicators</a>) and the GCI 2024 sub-indicators; each one cites its indicator codes. They contain no statistics.</li>
+    <li><strong>Reference countries</strong> are computed in the browser from the data: the three countries with a higher, non-partial value in the same capacity within the same GCI tier and within the same continent.</li>
+    <li>This is <strong>general guidance, not advice</strong> or an assessment of any country.</li>
+  </ul>
+
+  <h3>5. Weight sensitivity (Monte Carlo)</h3>
+  <div data-l="en">
+  <p class="small">Capacity scores depend on a convention: weighing each source (GCI and NCSI) equally and each assigned indicator equally. To show how much a score depends on that convention, the browser runs a deterministic Monte Carlo exercise per country and capacity (300 draws, seeded with the country and capacity identifiers): the GCI weight is drawn uniformly in 0.35–0.65 and the indicators of each source receive Dirichlet(1) weights; the 5th and 95th percentiles of the resulting score are reported as a <strong>90 % weight-sensitivity interval</strong> (IC90). It is a sensitivity analysis, <strong>not</strong> a confidence interval of the measurement: the official sources publish no error. The panel shows ± half-width per capacity; table cells carry the interval in their tooltip, and <button type="button" class="sens-csv">Download CSV (sensitivity)</button> exports score, p05 and p95 for every country, capacity and lens.</p>
+  </div>
+  <h3>6. Sources</h3>
+  <ul class="small">
+    <li>NCSI: e-Governance Academy (Estonia), <a href="https://ncsi.ega.ee/ncsi-index/">ranking</a> and country profiles (12 indicators).</li>
+    <li>GCI 2024: ITU, 5th edition, data via <a href="https://data360.worldbank.org/en/int/dataset/ITU_GCI">World Bank Data360 (ITU_GCI)</a>, checked against the <a href="https://www.itu.int/dms_pub/itu-d/opb/hdb/D-HDB-GCI.01-2024-PDF-E.pdf">PDF report</a>. ITU publishes tiers, not a ranking, and does not endorse alternative rankings.</li>
+    <li>CISA KEV and Cloudflare Status (public). Borders: Natural Earth.</li>
+    <li>Economic complexity: <a href="https://atlas.hks.harvard.edu/">The Growth Lab at Harvard University, The Atlas of Economic Complexity</a> (public GraphQL API; trade data CC0 1.0 on Harvard Dataverse, citation requested). Secondary reference for cross-checking: <a href="https://oec.world/">OEC</a> (not used in the JSON).</li>
+    <li>Sector pressure: <a href="https://www.ibm.com/reports/threat-intelligence">IBM X-Force Threat Intelligence Index 2026</a>, <a href="https://www.verizon.com/business/resources/T26/reports/2026-dbir-data-breach-investigations-report.pdf">Verizon DBIR 2026</a> (Table 3), <a href="https://www.ransomware.live/stats/2025">ransomware.live 2025</a>.</li>
+    <li>The KCRCI and the capacities are exploratory indicators of the 0rnitorrinco AI Lab, not official metrics.</li>
+    <li>Data: published with this site (<a href="data/rankings.json">data/</a>). The source code is not public. © Freddy V. Grey, <a href="https://creativecommons.org/licenses/by-nc-nd/4.0/">CC BY-NC-ND 4.0</a>.</li>
+  </ul>
+  </div>
+  <div data-l="es" lang="es" hidden>
+  <p class="small notice"><strong>Limitaciones:</strong> exportaciones ≠ huella digital (un país puede exportar cobre y tener su riesgo cibernético en la banca local); las estadísticas sectoriales son <strong>globales</strong> y reflejan el sesgo de cada fuente (clientes de IBM, contribuyentes de Verizon, reclamos de grupos de ransomware), no la situación del país; muchos rubros de bienes caen en «manufactura» y comparten presión; el cruce Harvard → industria es aproximado; correlación no implica causalidad. Uso exploratorio, no para decisiones de inversión ni de riesgo país.</p>
+
+  <h3>4. Playbook de capacidades</h3>
+  <ul class="small">
+    <li><strong>Regla:</strong> una capacidad activa el playbook si es <strong>menor que 70</strong> o <strong>menor que la media de los países de su mismo nivel GCI 2024</strong> (países sin nivel: solo el umbral de 70). Las capacidades sin dato nunca lo activan.</li>
+    <li><strong>Contenido</strong> (<code>data/playbook.json</code>): qué significa un valor bajo en este atlas, los indicadores clave asignados a la capacidad (con los valores del país), tres recomendaciones y países de referencia.</li>
+    <li><strong>Las recomendaciones</strong> son buenas prácticas generales derivadas de las definiciones de los indicadores NCSI (<a href="https://ncsi.ega.ee/indicators/">Description of indicators</a>) y de los subindicadores GCI 2024; cada una cita sus códigos. No contienen estadísticas.</li>
+    <li><strong>Los países de referencia</strong> se calculan en el navegador a partir de los datos: los tres países con valor mayor y no parcial en la misma capacidad dentro del mismo nivel GCI y dentro del mismo continente.</li>
+    <li>Es <strong>orientación general, no asesoría</strong> ni una evaluación de ningún país.</li>
+  </ul>
+
+  <h3>5. Sensibilidad de ponderaciones (Monte Carlo)</h3>
+  <div data-l="es" lang="es" hidden>
+  <p class="small">El puntaje de las capacidades depende de una convención: pesar igual cada fuente (GCI y NCSI) y cada indicador asignado. Para mostrar cuánto depende el puntaje de esa convención, el navegador corre un ejercicio Monte Carlo determinista por país y capacidad (300 sorteos, con semilla tomada del país y la capacidad): el peso GCI se sortea uniforme en 0,35–0,65 y los indicadores de cada fuente reciben pesos Dirichlet(1); se informan los percentiles 5 y 95 del puntaje resultante como <strong>intervalo de sensibilidad de pesos al 90 %</strong> (IC90). Es un análisis de sensibilidad, <strong>no</strong> un intervalo de confianza de la medición: las fuentes oficiales no publican error. El panel muestra ± semiancho por capacidad; las celdas de la tabla llevan el intervalo en el tooltip y <button type="button" class="sens-csv">Descargar CSV (sensibilidad)</button> exporta puntaje, p05 y p95 por país, capacidad y lente.</p>
+  </div>
+  <h3>6. Fuentes</h3>
+  <ul class="small">
+    <li>NCSI: e-Governance Academy (Estonia), <a href="https://ncsi.ega.ee/ncsi-index/">ranking</a> y fichas por país (12 indicadores).</li>
+    <li>GCI 2024: ITU, 5.ª edición, datos vía <a href="https://data360.worldbank.org/en/int/dataset/ITU_GCI">Banco Mundial Data360 (ITU_GCI)</a>, verificados contra el <a href="https://www.itu.int/dms_pub/itu-d/opb/hdb/D-HDB-GCI.01-2024-PDF-E.pdf">informe PDF</a>. ITU publica niveles, no ranking, y no respalda rankings alternativos.</li>
+    <li>CISA KEV y Cloudflare Status (públicos). Fronteras: Natural Earth.</li>
+    <li>Complejidad económica: <a href="https://atlas.hks.harvard.edu/">The Growth Lab at Harvard University, The Atlas of Economic Complexity</a> (API GraphQL pública; datos comerciales CC0 1.0 en Harvard Dataverse, cita solicitada). Secundaria de referencia para contrastar: <a href="https://oec.world/">OEC</a> (no usada en el JSON).</li>
+    <li>Presión por rubro: <a href="https://www.ibm.com/reports/threat-intelligence">IBM X-Force Threat Intelligence Index 2026</a>, <a href="https://www.verizon.com/business/resources/T26/reports/2026-dbir-data-breach-investigations-report.pdf">Verizon DBIR 2026</a> (Tabla 3), <a href="https://www.ransomware.live/stats/2025">ransomware.live 2025</a>.</li>
+    <li>El KCRCI y las capacidades son indicadores exploratorios del Laboratorio 0rnitorrinco AI, no métricas oficiales.</li>
+    <li>Datos: publicados junto a este sitio (<a href="data/rankings.json">data/</a>). El código fuente no es público. © Freddy V. Grey, <a href="https://creativecommons.org/licenses/by-nc-nd/4.0/deed.es">CC BY-NC-ND 4.0</a>.</li>
+  </ul>
+  </div>
+  <h3 id="feeds-h" data-i18n="feeds.h">Feed registry and status</h3>
+  <div class="scroll">
+    <table class="maptable" id="feedstable">
+      <caption class="sr" data-i18n="feeds.cap">Sources registry: origin, cadence, licence, last update and use</caption>
+      <thead><tr>
+        <th scope="col" data-i18n="feeds.th.src">Source</th>
+        <th scope="col" data-i18n="feeds.th.cad">Cadence / mode</th>
+        <th scope="col" data-i18n="feeds.th.lic">Licence</th>
+        <th scope="col" data-i18n="feeds.th.upd">Last update</th>
+        <th scope="col" data-i18n="feeds.th.use">Used for</th>
+      </tr></thead>
+      <tbody></tbody>
+    </table>
+  </div>
+  <p class="small muted" data-i18n="feeds.note">Feed note.</p>
+  <p class="small muted" id="feedcand"></p>
+  <h3 id="met-threats" data-i18n="th.met.h">7. Threat context: DShield attack origin</h3>
+  <div data-l="en">
+  <p class="small">Source: SANS ISC / DShield API <code>https://isc.sans.edu/api/country/CL?json</code> (public, CORS *), snapshot <code>data/threats.json</code> refreshed by <code>scripts/update_threats.py</code> and stored daily in <code>data/threats-history.json</code> (top 30). For each country the Atlas computes <code>A = 100 · log10(1+sources)/log10(1+max sources)</code> (index 0–100) and <code>P_attacks = min(4, A/25)</code>. The layer <em>Attack origin (DShield)</em> colours countries by A and draws pulsing rings over the 14 countries with the most attacking source IPs. Limitations: honeypot-based (sampling bias towards internet-facing services); it counts <em>attacking</em> infrastructure hosted in a country, not attacks suffered; DShield fields are cumulative as served at query time.</p>
+  </div>
+  <div data-l="es" lang="es" hidden>
+  <p class="small">Fuente: API de SANS ISC / DShield <code>https://isc.sans.edu/api/country/CL?json</code> (pública, CORS *), instantánea <code>data/threats.json</code> actualizada por <code>scripts/update_threats.py</code> y serie diaria en <code>data/threats-history.json</code> (top 30). Por país el Atlas calcula <code>A = 100 · log10(1+sources)/log10(1+máx sources)</code> (índice 0–100) y <code>P_ataques = min(4, A/25)</code>. La capa <em>Origen de ataques (DShield)</em> colorea por A y dibuja anillos pulsantes sobre los 14 países con más IP fuente atacantes. Límites: basado en honeypots (sesgo hacia servicios expuestos a internet); cuenta infraestructura <em>atacante</em> alojada en el país, no ataques sufridos; los campos de DShield son acumulados al momento de la consulta.</p>
+  </div>
+  <h3 id="met-cables" data-i18n="cb.met.h">8. Submarine cables: connectivity redundancy (KCRCI v3)</h3>
+  <div data-l="en">
+  <p class="small">Source: © TeleGeography, <a href="https://www.submarinecablemap.com/">Submarine Cable Map</a> (public map API: cable list, cable details with landing points, cable geometry and landing-point geometry), snapshot <code>data/submarine-cables.json</code> and <code>data/cables-geo.json</code> refreshed by <code>scripts/update_submarine_cables.py</code>. <strong>Status: applied (KCRCI v3, 2026-12-24).</strong> Incorporation: landing stations are a country's physical door to the global internet; a country whose international connectivity rests on very few systems carries a continuity risk (Conservation) that NCSI/GCI do not capture. Proposal: C = number of cables landing in the country; <code>IRC = 100 · ln(1 + C) / ln(1 + C_max)</code>, C_max = maximum in the sample (123); <code>P_cables = min(2, 2 · (1 − IRC/100))</code>, applied only to countries with landing data; landlocked countries without data get P_cables = 0 (not penalised; documented limitation: their connectivity depends on terrestrial transit through neighbours). Impact preview (2026-12-23): 186 countries with data, median P_cables 1.26, range 0.00–1.71 (one cable: −1.71; USA: 0.00). The proposal keeps the Atlas structure (Base − penalties) and caps the new term at 2 points so it cannot dominate the index.</p>
+  </div>
+  <div data-l="es" lang="es" hidden>
+  <p class="small">Fuente: © TeleGeography, <a href="https://www.submarinecablemap.com/">Submarine Cable Map</a> (API pública del mapa: lista de cables, detalle con aterrizajes, geometría de cables y de puntos de aterrizaje), instantánea <code>data/submarine-cables.json</code> y <code>data/cables-geo.json</code> actualizada por <code>scripts/update_submarine_cables.py</code>. <strong>Estado: aplicado (KCRCI v3, 24-dic-2026).</strong> Incorporación: las estaciones de aterrizaje son la puerta física del país a internet global; un país cuya conectividad internacional descansa en muy pocos sistemas tiene un riesgo de continuidad (Conservación) que NCSI/GCI no capturan. Propuesta: C = número de cables con aterrizaje en el país; <code>IRC = 100 · ln(1 + C) / ln(1 + C_max)</code>, C_max = máximo de la muestra (123); <code>P_cables = min(2, 2 · (1 − IRC/100))</code>, aplicado solo a países con dato de aterrizaje; los países sin litoral y sin dato quedan con P_cables = 0 (no se penalizan; límite documentado: su conectividad depende del tránsito terrestre por vecinos). Vista previa del impacto (23-dic-2026): 186 países con dato, mediana de P_cables 1,26, rango 0,00–1,71 (país con un cable: −1,71; EE.UU.: 0,00). La propuesta conserva la estructura del Atlas (Base − penalizaciones) y acota el término nuevo a 2 puntos para que no domine el índice.</p>
+  </div>
+  <h3 id="met-wef" data-i18n="met.wef.h">9. WEF readings: what is used and what is not</h3>
+  <div data-l="en">
+  <p class="small">The World Economic Forum does not publish a country-level cyber resilience index. What exists and how it is used here: (a) the <strong>Global Cybersecurity Outlook</strong> (5th edition, January 2026, with Accenture) is an executive survey — 873 participants from 99 countries, 804 qualified from 92 — reported as global percentages and by region, industry and organisation size; its figures appear only as <em>context</em> in “WEF readings”, never as a country score or penalty. (b) The <strong>Cyber Resilience Compass</strong> (24 April 2025, with the University of Oxford) is a qualitative framework of seven pathways (leadership; governance, risk and compliance; people and culture; business processes; technical systems; crisis management; ecosystem engagement), used as a cross-reading in § “Alignment” and as front-line practices in the playbook. (c) The WEF's former <em>Networked Readiness Index</em> (with INSEAD) was discontinued; its successor is the Portulans Institute NRI, already a context layer of the Atlas. WEF texts are CC BY-NC-ND 4.0: quoted briefly with attribution, not adapted or translated. <code>data/wef.json</code> holds the paraphrased summary and the mappings.</p>
+  </div>
+  <div data-l="es" lang="es" hidden>
+  <p class="small">El Foro Económico Mundial no publica un índice país de resiliencia cibernética. Lo que existe y cómo se usa aquí: (a) el <strong>Global Cybersecurity Outlook</strong> (5.ª edición, enero 2026, con Accenture) es una encuesta a executives — 873 participantes de 99 países, 804 calificados de 92 — que se reporta como porcentajes globales y por región, industria y tamaño; sus cifras aparecen solo como <em>contexto</em> en «Lecturas WEF», nunca como puntaje ni penalización país. (b) El <strong>Cyber Resilience Compass</strong> (24 de abril de 2025, con la Universidad de Oxford) es un marco cualitativo de siete caminos (liderazgo; gobernanza, riesgo y cumplimiento; personas y cultura; procesos de negocio; sistemas técnicos; gestión de crisis; participación del ecosistema), usado como lectura transversal en «Alineación» y como prácticas de frontera en el playbook. (c) El antiguo <em>Networked Readiness Index</em> del WEF (con INSEAD) fue discontinuado; su continuador es el NRI de Portulans Institute, ya incorporado como capa de contexto del Atlas. Los textos del WEF son CC BY-NC-ND 4.0: se citan brevemente con atribución, sin adaptar ni traducir. <code>data/wef.json</code> guarda el resumen parafraseado y los mapeos.</p>
+  </div>
+  <h3 id="met-texp" data-i18n="met.texp.h">10. Technology exposure: KEV × EPSS × dominant software (KCRCI v4)</h3>
+  <div data-l="en">
+  <p class="small">Why: countries do not use the same software. If the exploitation pressure (CISA KEV, weighted by FIRST EPSS probability of exploitation) concentrates on Windows and the country mainly runs Windows, its exposure is higher than that of a country whose dominant stack is outside the recent KEV classes. Sources: <code>data/kev.json</code> (CISA KEV snapshot, 1,867 entries), FIRST EPSS daily scores (matched 1,867/1,867), <code>data/techuse.json</code> (StatCounter top-3 OS and browser shares per country), all combined by <code>scripts/update_techexposure.py</code> into <code>data/techexposure.json</code>. Weights (EPSS share of each family, 24-dic-2026): OS — Windows 83.6 %, Linux 9.3 %, iOS 5.1 %, macOS 2.0 %, Android 0 %, ChromeOS 0 %; browser — Firefox 49.0 %, Edge 28.6 %, Chrome 22.4 %, Safari 0 %. Exposure spans 2.4–41.2 (median 22.4) across 216 countries. <strong>Model:</strong> <code>P_tech = min(2, E/25)</code> is subtracted in the KCRCI (v4, 2026-12-24). Limits: KEV only includes CVEs known to be exploited and over-represents enterprise products; Apple browser flaws are filed under iOS/macOS so Safari has no own class; EPSS is a daily exploitation probability, not severity; shares are StatCounter estimates from page views.</p>
+  </div>
+  <div data-l="es" lang="es" hidden>
+  <p class="small">Por qué: los países no usan el mismo software. Si la presión de explotación (CISA KEV, ponderada por la probabilidad de explotación de FIRST EPSS) se concentra en Windows y el país usa mayoritariamente Windows, su exposición es mayor que la de un país cuyo stack dominante queda fuera de las clases recientes del KEV. Fuentes: <code>data/kev.json</code> (instantánea CISA KEV, 1.867 entradas), puntajes diarios de FIRST EPSS (emparejados 1.867/1.867), <code>data/techuse.json</code> (cuotas top 3 de SO y navegador por país de StatCounter), combinados por <code>scripts/update_techexposure.py</code> en <code>data/techexposure.json</code>. Pesos (participación de EPSS de cada familia, 24-dic-2026): SO — Windows 83,6 %, Linux 9,3 %, iOS 5,1 %, macOS 2,0 %, Android 0 %, ChromeOS 0 %; navegador — Firefox 49,0 %, Edge 28,6 %, Chrome 22,4 %, Safari 0 %. La exposición va de 2,4 a 41,2 (mediana 22,4) en 216 países. <strong>Modelo:</strong> se resta <code>P_tech = min(2, E/25)</code> en el KCRCI (v4, 24-dic-2026). Límites: KEV solo incluye CVE con explotación conocida y sobrerrepresenta productos corporativos; los fallos del navegador de Apple se archivan bajo iOS/macOS, por eso Safari no tiene clase propia; EPSS es una probabilidad diaria de explotación, no una severidad; las cuotas son estimaciones de StatCounter sobre vistas de página.</p>
+  </div>
+  <h3 id="met-osint" data-i18n="met.osint.h">11. OSINT penalties: P_net (OONI), P_ransom (ransomware.live), P_target (Cloudflare Radar) — KCRCI v5</h3>
+  <div data-l="en">
+  <p class="small"><strong>Status: applied (KCRCI v5, 2026-12-24).</strong> Three OSINT sources complete the picture without repeating existing penalties (P_threats = global exploitation, P_attacks = origin of attacks per DShield, P_tech = exposure of the dominant software stack, P_platform = Cloudflare dependency). They are combined as <code>P_osint = min(4, P_net + P_ransom + P_target)</code>. (1) <strong>OONI</strong> — network interference per country: <code>P_net = min(1, anomaly_rate_90d/10)</code>; <code>data/ooni.json</code> (194 countries, 154.67 M measurements in the 90 days to 2026-12-24; global rate 9.2 %; Chile 3.01 % → 0.30, Brazil 4.41 % → 0.44, Spain 7.99 % → 0.80, USA 2.46 % → 0.25). (2) <strong>ransomware.live PRO API</strong> — victims claimed per country in 90 days (monthly batches; <code>scripts/update_ransomware.py</code>; secret RANSOMWARE_LIVE_API_KEY): <code>R = 100·log10(1+v90)/log10(1+max v90)</code>; since R correlates 0.59 with the previous KCRCI (the most exposed countries also score higher), on approval the penalty was halved: <code>P_ransom = min(1, R/100)</code> instead of the proposed min(2, R/50). <code>data/ransomware.json</code> (140 countries, 3,488 victims in 90 days; USA 1,522 → 1.00, Brazil 89 → 0.61, Chile 12 → 0.35). (3) <strong>Cloudflare Radar</strong> — layer-7 attacks by target country over 90 days (<code>scripts/update_radar.py</code>; secret CLOUDFLARE_RADAR_TOKEN or ATLAS_K_RADAR): <code>P_target = min(2, share/50)</code>; <code>data/radar.json</code> (100 countries; USA 55.28 % → 1.11, Chile 0.22 % → 0.00). Guardrail check (n = 160 countries with KCRCI): correlation with the previous KCRCI — P_net 0.22, P_target 0.13, P_ransom 0.59; the 4-point joint ceiling keeps the Base dominant (maximum total penalty ~27 % of the Base). Impact of the approved scenario: Chile 62.46 → 61.81 (−0.65), Brazil 66.61 → 65.55, USA 73.42 → 71.06 (−2.36), Spain 79.41 → 78.02, Finland 83.42 → 82.64; Uruguay 71.79 (still 1st in South America). Limits: OONI anomalies are not always censorship; ransomware counts are claims, not payments; Radar covers only traffic behind Cloudflare; countries without data in a source get 0 for that term (not penalised).</p>
+  </div>
+  <div data-l="es" lang="es" hidden>
+  <p class="small"><strong>Estado: aplicado (KCRCI v5, 24-dic-2026).</strong> Tres fuentes OSINT completan el cuadro sin repetir las penalizaciones existentes (P_amenazas = explotación global, P_ataques = origen de ataques por DShield, P_tech = exposición del software dominante, P_plataforma = dependencia Cloudflare). Se combinan como <code>P_osint = min(4, P_net + P_ransom + P_target)</code>. (1) <strong>OONI</strong> — interferencia de red por país: <code>P_net = min(1, tasa_anomalías_90d/10)</code>; <code>data/ooni.json</code> (194 países, 154,67 M mediciones en los 90 días al 24-dic-2026; tasa global 9,2 %; Chile 3,01 % → 0,30, Brasil 4,41 % → 0,44, España 7,99 % → 0,80, EE.UU. 2,46 % → 0,25). (2) <strong>API PRO de ransomware.live</strong> — víctimas reclamadas por país en 90 días (lotes mensuales; <code>scripts/update_ransomware.py</code>; secreto RANSOMWARE_LIVE_API_KEY): <code>R = 100·log10(1+v90)/log10(1+máx v90)</code>; como R correlaciona 0,59 con el KCRCI anterior (los países más expuestos ya puntúan más alto), al aprobarse se redujo la penalización a la mitad: <code>P_ransom = min(1, R/100)</code> en lugar de la propuesta min(2, R/50). <code>data/ransomware.json</code> (140 países, 3.488 víctimas en 90 días; EE.UU. 1.522 → 1,00, Brasil 89 → 0,61, Chile 12 → 0,35). (3) <strong>Cloudflare Radar</strong> — ataques L7 por país objetivo en 90 días (<code>scripts/update_radar.py</code>; secreto CLOUDFLARE_RADAR_TOKEN o ATLAS_K_RADAR): <code>P_target = min(2, share/50)</code>; <code>data/radar.json</code> (100 países; EE.UU. 55,28 % → 1,11, Chile 0,22 % → 0,00). Control del guardarraíl (n = 160 países con KCRCI): correlación con el KCRCI anterior — P_net 0,22, P_target 0,13, P_ransom 0,59; el techo conjunto de 4 puntos mantiene dominante la Base (penalización máxima total ~27 % de la Base). Impacto del escenario aprobado: Chile 62,46 → 61,81 (−0,65), Brasil 66,61 → 65,55, EE.UU. 73,42 → 71,06 (−2,36), España 79,41 → 78,02, Finlandia 83,42 → 82,64; Uruguay 71,79 (sigue 1.º de Sudamérica). Límites: las anomalías de OONI no siempre son censura; los conteos de ransomware son reclamos, no pagos; Radar solo cubre tráfico detrás de Cloudflare; los países sin dato en una fuente quedan con 0 en ese término (no se penalizan).</p>
+  </div>
+  <h3 id="met-iso" data-i18n="met.iso.h">12. ISO certifications: adoption context (ISO Survey 2025)</h3>
+  <div data-l="en">
+  <p class="small">Source: <a href="https://www.iso.org/the-iso-survey.html">ISO Survey of Management System Standard Certifications 2025</a> — valid certificates and certified sites per country as of 31 December 2025, published by ISO (CASCO) and compiled since 2025 from IAF CertSearch (<a href="https://www.iafcertsearch.org/services/iso-survey">iafcertsearch.org</a>, free with registration); processed by <code>scripts/update_iso_certs.py</code> into <code>data/iso_certs.json</code> (the Excel is not stored in the repository, © ISO). Coverage: 18 standards, 251 countries and territories; ISO/IEC 27001: 125,622 certificates and 226,262 sites; ISO 22301: 6,282 / 15,466; ISO/IEC 42001: 271 / 572; ISO/IEC 20000-1: 29,629 / 47,099. <strong>Status: context layer only — not part of the KCRCI.</strong> Reasons: (a) certification is voluntary and firm-level, not a national capability; (b) the 27001 log index correlates 0.79 with the previous KCRCI (0.80 with the Base), so subtracting it would double-penalise already-strong countries (n = 195 countries in the Atlas with data); (c) the counts follow economy size — China 35,389, India 9,985, Japan 9,076, United Kingdom 7,929, USA 5,297; Chile 209, Argentina 78, Peru 359, Brazil 664. The map layer uses the logarithmic index <code>100·log10(1+c)/log10(1+max c)</code>; the section table shows raw counts for 27001, 22301, 42001 and 20000-1. Limitation: the Survey reports the country where the certificate holder is registered, not where the audited sites operate; the 2025 edition mixes 27001:2013 and 27001:2022.</p>
+  </div>
+  <div data-l="es" lang="es" hidden>
+  <p class="small">Fuente: <a href="https://www.iso.org/the-iso-survey.html">ISO Survey of Management System Standard Certifications 2025</a> — certificados válidos y sitios certificados por país a 31 de diciembre de 2025, publicado por ISO (CASCO) y compilado desde 2025 con IAF CertSearch (<a href="https://www.iafcertsearch.org/services/iso-survey">iafcertsearch.org</a>, gratuito con registro); procesado por <code>scripts/update_iso_certs.py</code> en <code>data/iso_certs.json</code> (el Excel no se guarda en el repositorio, © ISO). Cobertura: 18 estándares, 251 países y territorios; ISO/IEC 27001: 125.622 certificados y 226.262 sitios; ISO 22301: 6.282 / 15.466; ISO/IEC 42001: 271 / 572; ISO/IEC 20000-1: 29.629 / 47.099. <strong>Estado: solo capa de contexto — no entra al KCRCI.</strong> Motivos: (a) la certificación es voluntaria y de empresa, no una capacidad país; (b) el índice logarítmico 27001 correlaciona 0,79 con el KCRCI anterior (0,80 con la Base), así que restarlo penalizaría dos veces a países ya fuertes (n = 195 países del Atlas con dato); (c) los conteos siguen el tamaño de la economía — China 35.389, India 9.985, Japón 9.076, Reino Unido 7.929, EE.UU. 5.297; Chile 209, Argentina 78, Perú 359, Brasil 664. La capa del globo usa el índice logarítmico <code>100·log10(1+c)/log10(1+máx c)</code>; la tabla de la sección muestra los conteos crudos de 27001, 22301, 42001 y 20000-1. Límite: el Survey informa el país donde está registrado el titular del certificado, no donde operan los sitios auditados; la edición 2025 mezcla 27001:2013 y 27001:2022.</p>
+  </div>
+  <h3 id="met-ai" data-i18n="met.ai.h">13. AI maturity: government readiness, ecosystem and enterprise adoption (context)</h3>
+  <div data-l="en">
+  <p class="small">Sources: <a href="https://oxfordinsights.com/ai-readiness/government-ai-readiness-index-2026/">Oxford Insights Government AI Readiness Index 2026</a> (196 governments; total 0–100 and six pillars: policy capacity, AI infrastructure, governance, public-sector adoption, development &amp; diffusion, resilience; data published in the index page); <a href="https://hai.stanford.edu/ai-index/global-vibrancy-tool">Stanford HAI Global AI Vibrancy Tool</a> (2024 CSV: 36 core countries, 23 normalized indicators 0–100 in seven pillars; <code>vib</code> = simple mean of the seven pillar means, our own aggregate of the published indicators, not the official weighted ranking); Eurostat <code>isoc_eb_ai</code> (enterprises using AI, 2025, 33 countries; scaled ×2, capped at 100); ISO/IEC 42001 from the ISO Survey 2025 (271 certificates, 40 countries). Script <code>scripts/update_ai_maturity.py</code> → <code>data/ai_maturity.json</code>. <strong>Composite <code>m</code></strong> = weighted mean of available components (GARI 0.45 · Stanford 0.30 · Eurostat 0.25 · ISO/IEC 42001 0.15), computed only with ≥2 components: 195 countries (ISO/IEC 42001 has a record for almost every country, 0 when there are no certificates). <strong>Exposure <code>E_ia</code></strong> (196 countries, mean 40.1) = GARI diffusion (mean of public-sector adoption and development &amp; diffusion) 0.50 · Stanford 0.30 · Eurostat ×2 0.20. <strong>Status: context layer, not part of the KCRCI.</strong> Observations: GARI correlates 0.87 with KCRCI v5 (n = 195) — readiness follows capacity; Stanford −0.05 (n = 36); composite 0.83 (n = 195); enterprise adoption 0.26 (n = 33). Leading values: GARI United States 82.8, France 80.8, United Kingdom 79.6, Spain 74.5 (9th), China 75.3; composite United States 84.0, China 59.3, United Kingdom 56.8, South Korea 56.4, India 53.7, Denmark 53.4; Chile 45.7 (24th), Uruguay 45.0, Brazil 42.8, Peru 41.2, Argentina 36.9, Spain 44.2. ISO/IEC 42001: United States 100 certificates, India 25, South Korea 24, Turkey 19, United Kingdom 16, China 14; 40 countries with certificates.</p>
+  </div>
+  <div data-l="es" lang="es" hidden>
+  <p class="small">Fuentes: <a href="https://oxfordinsights.com/ai-readiness/government-ai-readiness-index-2026/">Oxford Insights Government AI Readiness Index 2026</a> (196 gobiernos; total 0–100 y seis pilares: capacidad de política, infraestructura de IA, gobernanza, adopción del sector público, desarrollo y difusión, resiliencia; datos publicados en la página del índice); <a href="https://hai.stanford.edu/ai-index/global-vibrancy-tool">Stanford HAI Global AI Vibrancy Tool</a> (CSV 2024: 36 países core, 23 indicadores normalizados 0–100 en siete pilares; <code>vib</code> = media simple de las medias de los siete pilares, agregado propio de los indicadores publicados, no el ranking oficial ponderado); Eurostat <code>isoc_eb_ai</code> (empresas que usan IA, 2025, 33 países; escala ×2, tope 100); ISO/IEC 42001 del ISO Survey 2025 (271 certificados, 40 países). Script <code>scripts/update_ai_maturity.py</code> → <code>data/ai_maturity.json</code>. <strong>Compuesto <code>m</code></strong> = media ponderada de componentes disponibles (GARI 0,45 · Stanford 0,30 · Eurostat 0,25 · ISO/IEC 42001 0,15), solo con ≥2 componentes: 195 países (ISO/IEC 42001 tiene registro para casi todos, con 0 si no hay certificados). <strong>Exposición <code>E_ia</code></strong> (196 países, media 40,1) = difusión GARI (media de adopción pública y desarrollo y difusión) 0,50 · Stanford 0,30 · Eurostat ×2 0,20. <strong>Estado: capa de contexto, no entra al KCRCI.</strong> Observaciones: GARI correlaciona 0,87 con KCRCI v5 (n = 195) — la preparación sigue a la capacidad; Stanford −0,05 (n = 36); compuesto 0,83 (n = 195); adopción empresarial 0,26 (n = 33). Valores destacados: GARI Estados Unidos 82,8, Francia 80,8, Reino Unido 79,6, España 74,5 (9.º), China 75,3; compuesto Estados Unidos 84,0, China 59,3, Reino Unido 56,8, Corea del Sur 56,4, India 53,7, Dinamarca 53,4; Chile 45,7 (24.º), Uruguay 45,0, Brasil 42,8, Perú 41,2, Argentina 36,9, España 44,2. ISO/IEC 42001: Estados Unidos 100 certificados, India 25, Corea del Sur 24, Turquía 19, Reino Unido 16, China 14; 40 países con certificados.</p>
+  </div>
+
+  <h3 id="met-pia" data-i18n="met.pia.h">14. AI penalty P_ia (KCRCI v6, applied 2026-12-25)</h3>
+  <div data-l="en">
+  <p class="small"><strong>Status: applied (KCRCI v6, 2026-12-25).</strong> Applied variant: <code>P_ia = min(1, E_ia/100)</code> (0–1 point, mean 0.40), subtracted per country; countries without E_ia (Vatican) get 0. Rationale: greater AI diffusion implies more AI-related attack surface, dependency on foreign models and compute, and AI-assisted fraud. <strong>Guardrail:</strong> correlation of E_ia with KCRCI v5 is 0.82 (n = 195) — high, so the full variant <code>min(2, E_ia/50)</code> (mean 0.80) was discarded and the penalty is applied at half scale, as with P_ransom. Effect: Chile 61.79 → 61.06 · Argentina 46.32 → 45.71 · Peru 63.17 → 62.54 · Brazil 65.53 → 64.99 · Uruguay 71.74 → 71.07 · United States 71.06 → 70.22 · Spain 78.02 → 77.47 · United Kingdom 73.01 → 72.43 · Finland 82.63 → 82.06 · Thailand 84.45 → 83.71. Top (complete countries): Finland 82.1, France 82.1, Jordan 81.4; partial countries (GCI only): Thailand 83.7, Vietnam 83.2. 39 countries change rank (largest: Eritrea 196 → 192, Palau 191 → 194, North Korea 192 → 195). Countries without E_ia are not marked partial.</p>
+  </div>
+  <div data-l="es" lang="es" hidden>
+  <p class="small"><strong>Estado: aplicada (KCRCI v6, 25-dic-2026).</strong> Variante aplicada: <code>P_ia = min(1, E_ia/100)</code> (0–1 punto, media 0,40), restada por país; los países sin E_ia (Vaticano) quedan en 0. Fundamento: mayor difusión de IA implica más superficie de ataque asociada, dependencia de modelos y cómputo extranjeros y fraude asistido por IA. <strong>Guardarraíl:</strong> la correlación de E_ia con el KCRCI v5 es 0,82 (n = 195) — alta, así que se descartó la variante completa <code>min(2, E_ia/50)</code> (media 0,80) y se aplica a la mitad, como con P_ransom. Efecto: Chile 61,79 → 61,06 · Argentina 46,32 → 45,71 · Perú 63,17 → 62,54 · Brasil 65,53 → 64,99 · Uruguay 71,74 → 71,07 · EE.UU. 71,06 → 70,22 · España 78,02 → 77,47 · Reino Unido 73,01 → 72,43 · Finlandia 82,63 → 82,06 · Tailandia 84,45 → 83,71. Top (países completos): Finlandia 82,1, Francia 82,1, Jordania 81,4; parciales (solo GCI): Tailandia 83,7, Vietnam 83,2. 39 países cambian de puesto (mayores: Eritrea 196 → 192, Palaos 191 → 194, Corea del Norte 192 → 195). Los países sin E_ia no se marcan parciales.</p>
+  </div>
+  <h3 id="met-ss" data-i18n="met.ss.h">15. Exposure and compromise: The Shadowserver Foundation dashboard (context layers)</h3>
+  <div data-l="en">
+  <p class="small"><strong>Source:</strong> public statistics of the <a href="https://dashboard.shadowserver.org/">Shadowserver dashboard</a> (data grouped from 100+ daily reports; the dashboard publishes anonymised country aggregates only). Script <code>scripts/update_shadowserver.py</code> → <code>data/shadowserver.json</code> (daily in the workflow; 16 datasets from the JSON endpoints used by the dashboard itself — not a documented API, so the script retries and keeps the previous dataset if a source fails). <strong>Unit:</strong> unique IPv4 addresses observed per country in the last day (snapshot date in the data file); IPv6 sources exist but are not used here. <strong>IoT device statistics</strong> come from device identification (web page content, TLS certificates, banners; vendor, model and device type): a population count with no vulnerability assessment. <strong>Index:</strong> i = 100·log10(1+c)/log10(1+max c) per dataset (0–100) for map colour; the table and the panel show raw counts and world share. <strong>Status: context layers, not part of the KCRCI.</strong> Coverage varies by dataset (71 countries for amplification DDoS, 165 for compromised IoT, 243 for exposed surface). Limitations: IP-level counting on IPv4 (NAT/CGNAT hides devices), last-day window, offline devices are not seen, detection depends on visible banners. Attribution: © The Shadowserver Foundation — public aggregates used for non-profit research with attribution; their terms ask for copyright notice, link and logo for public distribution.</p>
+  </div>
+  <div data-l="es" lang="es" hidden>
+  <p class="small"><strong>Fuente:</strong> estadísticas públicas del <a href="https://dashboard.shadowserver.org/">tablero de Shadowserver</a> (datos agrupados de 100+ reportes diarios; el tablero publica solo agregados anonimizados por país). Script <code>scripts/update_shadowserver.py</code> → <code>data/shadowserver.json</code> (diario en el workflow; 16 datasets tomados de los endpoints JSON que usa el propio tablero — no son una API documentada, por eso el script reintenta y, si una fuente falla, conserva el dataset anterior). <strong>Unidad:</strong> direcciones IPv4 únicas observadas por país en el último día (fecha de snapshot en el archivo de datos); las fuentes IPv6 existen pero no se usan aquí. <strong>Estadísticas de dispositivos IoT</strong>: identificación de dispositivos (contenido web, certificados TLS, banners; fabricante, modelo y tipo): conteo de población sin evaluación de vulnerabilidades. <strong>Índice:</strong> i = 100·log10(1+c)/log10(1+max c) por dataset (0–100) para el color del globo; la tabla y el panel muestran conteos crudos y la cuota mundial. <strong>Estado: capas de contexto, no entran al KCRCI.</strong> La cobertura varía por dataset (71 países en DDoS de amplificación, 165 en IoT comprometidos, 243 en superficie expuesta). Limitaciones: conteo por IP en IPv4 (NAT/CGNAT oculta dispositivos), ventana del último día, los dispositivos apagados no se ven, la detección depende de banners visibles. Atribución: © The Shadowserver Foundation — agregados públicos usados para investigación sin ánimo de lucro con atribución; sus términos piden aviso de copyright, enlace y logo para distribución pública.</p>
+  </div>
+  <h3 id="met-pcomp" data-i18n="met.pcomp.h">16. Confirmed-compromise penalty P_compromiso (KCRCI v7, applied 2026-12-26)</h3>
+  <div data-l="en">
+  <p class="small"><strong>Status: applied (KCRCI v7, 2026-12-26).</strong> Penalty for observed compromise: <code>P_compromiso = min(2, E_sink/50)</code>, where <code>E_sink = 100·log10(1 + r)/log10(1 + max r)</code> and <code>r</code> is the number of sinkhole infected hosts (dataset <code>sinkhole</code> of the Shadowserver snapshot, § 15) per 1000 Internet users (World Bank <code>IT.NET.USER.ZS</code> × <code>SP.POP.TOTL</code>, latest year). <strong>Volume threshold:</strong> only countries with ≥50 000 Internet users are eligible (195 in the snapshot, 183 with KCRCI); the rest get 0 and are not marked partial. <strong>Guardrail:</strong> correlation of E_sink with KCRCI v6 is −0.04 (n = 193), with the Base −0.02, with P_threats(tech) 0.27, with P_attacks 0.08 and with P_osint −0.11 → it measures something not counted before, so it is applied at full scale (mean P = 0.59). E_sink correlates 0.81 with compromised IoT, so <code>iotcomp</code> is deliberately not used to avoid double counting. Effect: Chile 61.00 → 60.06 (E 47.1 · r 1.6 ‰ · P 0.94) · Argentina 45.69 → 44.86 (0.83) · Peru 62.48 → 61.98 (0.50) · Brazil 64.98 → 63.36 (1.62) · Uruguay 70.96 → 69.68 (1.28) · United States 70.72 → 70.30 (0.42) · Spain 77.41 → 76.85 (0.56) · United Kingdom 72.44 → 72.04 (0.40) · Finland 82.03 → 81.82 (0.21) · Thailand 83.66 → 83.14 (0.52). Top v7: Finland 81.8, France 81.4, Jordan 80.9, Estonia 78.7, Denmark 78.6; 103 countries change rank (largest: Albania 9 → 14, Switzerland 43 → 38, Bhutan 95 → 91, Bangladesh 61 → 58, Brazil 54 → 57, Ecuador 91 → 94). The World Bank user counts and the E_sink/P_compromiso values are stored in <code>data/shadowserver.json → p_comp</code> (generated by <code>scripts/update_shadowserver.py</code>).</p>
+  </div>
+  <div data-l="es" lang="es" hidden>
+  <p class="small"><strong>Estado: aplicada (KCRCI v7, 26-dic-2026).</strong> Penalización por compromiso ya observado: <code>P_compromiso = min(2, E_sink/50)</code>, donde <code>E_sink = 100·log10(1 + r)/log10(1 + máx r)</code> y <code>r</code> son los hosts infectados (sinkhole) del snapshot de Shadowserver (§ 15) por 1000 usuarios de Internet (Banco Mundial <code>IT.NET.USER.ZS</code> × <code>SP.POP.TOTL</code>, último año). <strong>Umbral de volumen:</strong> solo países con ≥50 000 usuarios de Internet (195 en el snapshot, 183 con KCRCI); el resto queda en 0 y no se marca parcial. <strong>Guardarraíl:</strong> correlación de E_sink con el KCRCI v6 = −0,04 (n = 193), con la Base −0,02, con P_tech 0,27, con P_ataques 0,08 y con P_osint −0,11 → mide algo no contado antes, así que entra completa (media P = 0,59). E_sink correlaciona 0,81 con IoT comprometidos, por eso <code>iotcomp</code> no se usa (evitar doble conteo). Efecto: Chile 61,00 → 60,06 (E 47,1 · r 1,6 ‰ · P 0,94) · Argentina 45,69 → 44,86 (0,83) · Perú 62,48 → 61,98 (0,50) · Brasil 64,98 → 63,36 (1,62) · Uruguay 70,96 → 69,68 (1,28) · EE.UU. 70,72 → 70,30 (0,42) · España 77,41 → 76,85 (0,56) · Reino Unido 72,44 → 72,04 (0,40) · Finlandia 82,03 → 81,82 (0,21) · Tailandia 83,66 → 83,14 (0,52). Top v7: Finlandia 81,8, Francia 81,4, Jordania 80,9, Estonia 78,7, Dinamarca 78,6; 103 países cambian de puesto (mayores: Albania 9 → 14, Suiza 43 → 38, Bután 95 → 91, Bangladés 61 → 58, Brasil 54 → 57, Ecuador 91 → 94). Los usuarios del Banco Mundial y los valores E_sink/P_compromiso se guardan en <code>data/shadowserver.json → p_comp</code> (los genera <code>scripts/update_shadowserver.py</code>).</p>
+  </div>
+  <p class="small muted" id="stamps"></p>
+</section>
+
+<section id="ficha" class="method" hidden aria-labelledby="ficha-h">
+  <div class="ficha-tools noprint">
+    <button type="button" id="ficha-print" data-i18n="fi.print">Print / save PDF</button>
+    <button type="button" id="ficha-back" data-i18n="fi.back">Back to the Atlas</button>
+  </div>
+  <div id="fichabody"></div>
+</section>
+
+<footer class="foot small muted" data-i18n-html="foot">Kolm3na · <a href="https://fgreyv.github.io/mas-carbono-menos-silicio/en/">Más Carbono, Menos Silicio</a> · Freddy V. Grey · Globe: <a href="https://github.com/vasturiano/globe.gl">globe.gl</a> (MIT) · Borders: Natural Earth (public domain). The borders shown do not imply any position.</footer>
+
+<script src="vendor/globe.gl-2.46.2.min.js"></script>
+<script src="assets/i18n.js"></script>
+<script src="assets/app.js"></script>
+</body>
+</html>

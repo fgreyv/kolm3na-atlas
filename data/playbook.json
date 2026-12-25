@@ -1,0 +1,132 @@
+{
+  "version": "1.0",
+  "status": "Orientación general derivada de las definiciones de indicadores NCSI y GCI 2024; no es asesoría ni una evaluación del país. / General guidance derived from the NCSI and GCI 2024 indicator definitions; not advice or a country assessment.",
+  "rule": {
+    "threshold": 70,
+    "es": "Se activa si la capacidad es menor que 70 o menor que la media de los países de su mismo nivel GCI 2024 (sin nivel: solo el umbral de 70). Sin dato: no se activa.",
+    "en": "Triggered when the capacity is below 70 or below the mean of the countries in the same GCI 2024 tier (no tier: only the 70 threshold). No data: not triggered."
+  },
+  "sources": {
+    "ncsi": { "name": "NCSI — Description of indicators", "url": "https://ncsi.ega.ee/indicators/" },
+    "gci": { "name": "ITU Global Cybersecurity Index 2024", "url": "https://www.itu.int/dms_pub/itu-d/opb/hdb/D-HDB-GCI.01-2024-PDF-E.pdf" }
+  },
+  "ncsi_indicators": {
+    "1.1": "High-level cybersecurity leadership", "1.2": "Cybersecurity policy development", "1.3": "Cybersecurity policy coordination", "1.4": "National cybersecurity strategy", "1.5": "National cybersecurity strategy action plan",
+    "2.1": "Cyber diplomacy engagements", "2.2": "Commitment to international law in cyberspace", "2.3": "Contribution to international capacity building in cybersecurity",
+    "3.1": "Cyber safety competencies in primary education", "3.2": "Cyber safety competencies in secondary education", "3.3": "Undergraduate cybersecurity education", "3.4": "Graduate cybersecurity education", "3.5": "Association of cybersecurity professionals",
+    "4.1": "Cybersecurity research and development programmes", "4.2": "Cybersecurity doctoral studies",
+    "5.1": "Identification of critical information infrastructure", "5.2": "Cybersecurity requirements for operators of critical information infrastructure", "5.3": "Cybersecurity requirements for public sector organisations", "5.4": "Competent supervisory authority",
+    "6.1": "Secure electronic identification", "6.2": "Electronic signature", "6.3": "Trust services", "6.4": "Supervisory authority for trust services", "6.5": "Cybersecurity requirements for cloud services", "6.6": "Supply chain cybersecurity",
+    "7.1": "Cyber threat analysis", "7.2": "Public cyber threat reports", "7.3": "Public cybersecurity awareness resources", "7.4": "Cybersecurity awareness raising coordination",
+    "8.1": "Personal data protection legislation", "8.2": "Personal data protection authority",
+    "9.1": "National incident response capacity", "9.2": "Incident reporting obligations", "9.3": "Cyber incident reporting tool", "9.4": "Single point of contact for international cooperation", "9.5": "Participation in international incident response cooperation",
+    "10.1": "Cyber crisis management plan", "10.2": "National cyber crisis management exercises", "10.3": "Participation in international cyber crisis exercises", "10.4": "Operational crisis reserve",
+    "11.1": "Cybercrime offences in national law", "11.2": "Procedural law provisions", "11.3": "Ratification of or accession to the Convention on Cybercrime", "11.4": "Cybercrime investigation capacity", "11.5": "Digital forensics capacity", "11.6": "24/7 contact point for international cybercrime",
+    "12.1": "Military cyber defence capacity", "12.2": "Military cyber doctrine", "12.3": "Military cyber defence exercises"
+  },
+  "ncsi_category_prefix": { "policy": "1", "global_contribution": "2", "education": "3", "research": "4", "cii": "5", "digital_enablers": "6", "threat_analysis": "7", "personal_data": "8", "incident_response": "9", "crisis_management": "10", "cybercrime": "11", "military": "12" },
+  "capabilities": {
+    "rob": {
+      "meaning": {
+        "es": "Un valor bajo indica que el marco estatal que sostiene la resistencia inicial (estrategia, institucionalidad y base legal) aparece incompleto en las fuentes oficiales.",
+        "en": "A low value indicates that the state framework that sustains initial resistance (strategy, institutions and legal base) appears incomplete in the official sources."
+      },
+      "recommendations": [
+        { "refs": ["NCSI 1.4", "NCSI 1.5", "GCI OS1"],
+          "es": "Adoptar o actualizar una estrategia nacional de ciberseguridad aprobada al más alto nivel, con un plan de acción vigente que asigne responsables, recursos y plazos.",
+          "en": "Adopt or update a national cybersecurity strategy approved at the highest level, with a current action plan that assigns owners, resources and deadlines." },
+        { "refs": ["NCSI 1.1", "NCSI 1.2", "NCSI 1.3", "GCI OS2"],
+          "es": "Asignar formalmente el liderazgo político de la ciberseguridad y una entidad responsable de la política, con un mecanismo de coordinación permanente entre actores públicos y privados.",
+          "en": "Formally assign high-level political leadership for cybersecurity and an entity responsible for policy, with a permanent coordination mechanism between public and private actors." },
+        { "refs": ["NCSI 11.1", "NCSI 11.2", "NCSI 11.3", "NCSI 8.1", "NCSI 8.2", "NCSI 6.5", "NCSI 6.6", "GCI LS1", "GCI LS2", "GCI TS3"],
+          "es": "Completar la base normativa: delitos informáticos y normas procesales (incluida la adhesión al Convenio sobre la Ciberdelincuencia), protección de datos personales con autoridad de control, y requisitos y estándares nacionales para servicios en la nube y la cadena de suministro.",
+          "en": "Complete the legal base: cybercrime offences and procedural provisions (including accession to the Convention on Cybercrime), personal data protection with a supervisory authority, and national requirements and standards for cloud services and the supply chain." }
+      ]
+    },
+    "ada": {
+      "meaning": {
+        "es": "Un valor bajo indica capacidades limitadas para detectar, analizar y responder a cambios del entorno de amenazas y coordinar esa respuesta.",
+        "en": "A low value indicates limited capacities to detect, analyse and respond to changes in the threat environment and to coordinate that response."
+      },
+      "recommendations": [
+        { "refs": ["NCSI 9.1", "NCSI 9.2", "NCSI 9.3", "GCI TS1"],
+          "es": "Contar con un CSIRT/CERT nacional con mandato formal, obligaciones de notificación de incidentes y una herramienta de reporte disponible.",
+          "en": "Have a national CSIRT/CERT with a formal mandate, incident reporting obligations and an available reporting tool." },
+        { "refs": ["NCSI 7.1", "NCSI 7.2", "NCSI 7.3", "NCSI 7.4"],
+          "es": "Establecer una función de análisis de amenazas que publique informes periódicos y recursos de concienciación, con coordinación de las campañas.",
+          "en": "Establish a threat analysis function that publishes periodic reports and awareness resources, with coordinated awareness campaigns." },
+        { "refs": ["NCSI 9.4", "NCSI 9.5", "GCI CS2", "GCI CS4", "GCI CS5"],
+          "es": "Designar un punto único de contacto internacional, participar en redes internacionales de respuesta y formalizar la cooperación público-privada e interinstitucional.",
+          "en": "Designate a single point of contact for international cooperation, take part in international incident response networks, and formalise public-private and interagency cooperation." }
+      ]
+    },
+    "con": {
+      "meaning": {
+        "es": "Un valor bajo indica que la protección de las funciones esenciales (infraestructura crítica de información y gestión de crisis) aparece poco desarrollada.",
+        "en": "A low value indicates that the protection of essential functions (critical information infrastructure and crisis management) appears underdeveloped."
+      },
+      "recommendations": [
+        { "refs": ["NCSI 5.1", "NCSI 5.2", "NCSI 5.3", "NCSI 5.4", "GCI LS2"],
+          "es": "Identificar la infraestructura crítica de información y fijar requisitos de ciberseguridad para sus operadores y para el sector público, con una autoridad supervisora competente.",
+          "en": "Identify critical information infrastructure and set cybersecurity requirements for its operators and for the public sector, with a competent supervisory authority." },
+        { "refs": ["NCSI 10.1", "NCSI 10.2", "NCSI 10.3"],
+          "es": "Aprobar un plan nacional de gestión de crisis cibernéticas y ejercitarlo con regularidad, incluida la participación en ejercicios internacionales.",
+          "en": "Approve a national cyber crisis management plan and exercise it regularly, including participation in international exercises." },
+        { "refs": ["NCSI 10.4", "GCI TS2"],
+          "es": "Crear CSIRT sectoriales para los sectores esenciales y una reserva operativa para crisis que refuerce la continuidad.",
+          "en": "Create sectoral CSIRTs for essential sectors and an operational crisis reserve that reinforces continuity." }
+      ]
+    },
+    "ant": {
+      "meaning": {
+        "es": "Un valor bajo indica pocas fuentes de aprendizaje y mejora: formación, investigación, medición y cooperación que permiten salir fortalecido del estrés.",
+        "en": "A low value indicates few sources of learning and improvement: education, research, measurement and cooperation that allow coming out of stress stronger."
+      },
+      "recommendations": [
+        { "refs": ["NCSI 3.1", "NCSI 3.2", "NCSI 3.3", "NCSI 3.4", "NCSI 3.5", "GCI CDS1", "GCI CDS2", "GCI CDS3"],
+          "es": "Construir una trayectoria formativa completa: ciberseguridad en la educación primaria y secundaria, programas de pregrado y posgrado, campañas de concienciación y una asociación profesional activa.",
+          "en": "Build a complete education pathway: cyber safety in primary and secondary education, undergraduate and graduate programmes, awareness campaigns and an active professional association." },
+        { "refs": ["NCSI 4.1", "NCSI 4.2", "GCI CDS4", "GCI CDS5", "GCI CDS6"],
+          "es": "Financiar programas de I+D en ciberseguridad y estudios doctorales, con incentivos para una industria nacional del sector.",
+          "en": "Fund cybersecurity R&D programmes and doctoral studies, with incentives for a national cybersecurity industry." },
+        { "refs": ["GCI OS3", "NCSI 2.1", "NCSI 2.2", "NCSI 2.3", "GCI CS1", "GCI CS3"],
+          "es": "Medir el avance con métricas de ciberseguridad y aprender con otros: diplomacia cibernética, posición sobre el derecho internacional, contribución a la creación de capacidades y acuerdos bilaterales y multilaterales.",
+          "en": "Measure progress with cybersecurity metrics and learn with others: cyber diplomacy, a position on international law, contributions to capacity building, and bilateral and multilateral agreements." }
+      ]
+    },
+    "carbono": {
+      "meaning": {
+        "es": "Un valor bajo indica que el componente humano —conciencia, formación, investigación y redes de cooperación— está menos desarrollado que lo esperado.",
+        "en": "A low value indicates that the human component (awareness, education, research and cooperation networks) is less developed than expected."
+      },
+      "recommendations": [
+        { "refs": ["GCI CDS1", "NCSI 3.1", "NCSI 3.2"],
+          "es": "Sostener campañas de concienciación y la enseñanza de seguridad digital en la educación primaria y secundaria.",
+          "en": "Sustain awareness campaigns and cyber safety teaching in primary and secondary education." },
+        { "refs": ["GCI CDS2", "GCI CDS3", "NCSI 3.3", "NCSI 3.4", "NCSI 3.5", "NCSI 4.2"],
+          "es": "Formar profesionales: capacitación, programas de pregrado, posgrado y doctorado, y una asociación profesional que mantenga actualizadas las competencias.",
+          "en": "Develop professionals: training, undergraduate, graduate and doctoral programmes, and a professional association that keeps skills up to date." },
+        { "refs": ["GCI CS1", "GCI CS2", "GCI CS3", "GCI CS4", "GCI CS5", "NCSI 2.1", "NCSI 2.3"],
+          "es": "Tejer redes de cooperación: alianzas público-privadas, cooperación interinstitucional y acuerdos y mecanismos internacionales.",
+          "en": "Weave cooperation networks: public-private partnerships, interagency cooperation, and international agreements and mechanisms." }
+      ]
+    },
+    "silicio": {
+      "meaning": {
+        "es": "Un valor bajo indica que las capacidades técnicas (respuesta, habilitadores digitales y estándares) aparecen menos desarrolladas en las fuentes oficiales.",
+        "en": "A low value indicates that technical capacities (response, digital enablers and standards) appear less developed in the official sources."
+      },
+      "recommendations": [
+        { "refs": ["GCI TS1", "GCI TS2", "NCSI 9.1", "NCSI 9.3"],
+          "es": "Fortalecer la respuesta técnica: CSIRT nacional y sectoriales, con una herramienta de reporte de incidentes.",
+          "en": "Strengthen technical response: national and sectoral CSIRTs, with an incident reporting tool." },
+        { "refs": ["NCSI 6.1", "NCSI 6.2", "NCSI 6.3", "NCSI 6.4", "NCSI 6.5", "NCSI 6.6"],
+          "es": "Asegurar los habilitadores digitales: identificación electrónica, firma y servicios de confianza supervisados, requisitos para la nube y seguridad de la cadena de suministro.",
+          "en": "Secure digital enablers: electronic identification, supervised signature and trust services, requirements for cloud services and supply-chain security." },
+        { "refs": ["GCI TS3", "NCSI 5.2", "NCSI 5.3"],
+          "es": "Adoptar un marco nacional de estándares y exigirlo a los operadores de infraestructura crítica y al sector público.",
+          "en": "Adopt a national standards framework and require it from critical infrastructure operators and the public sector." }
+      ]
+    }
+  }
+}

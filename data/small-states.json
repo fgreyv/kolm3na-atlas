@@ -1,0 +1,176 @@
+{
+"VAT": {
+"lat": 41.9,
+"lng": 12.45,
+"name": "Vatican",
+"name_es": "Ciudad del Vaticano"
+},
+"FSM": {
+"lat": 6.89,
+"lng": 158.23,
+"name": "Micronesia",
+"name_es": "Estados Federados de Micronesia"
+},
+"MHL": {
+"lat": 7.08,
+"lng": 171.19,
+"name": "Marshall Is.",
+"name_es": "Islas Marshall"
+},
+"TON": {
+"lat": -21.21,
+"lng": -175.16,
+"name": "Tonga",
+"name_es": "Tonga"
+},
+"SGP": {
+"lat": 1.37,
+"lng": 103.82,
+"name": "Singapore",
+"name_es": "Singapur"
+},
+"SYC": {
+"lat": -4.68,
+"lng": 55.48,
+"name": "Seychelles",
+"name_es": "Seychelles"
+},
+"STP": {
+"lat": 0.97,
+"lng": 7.02,
+"name": "São Tomé and Principe",
+"name_es": "Santo Tomé y Príncipe"
+},
+"SMR": {
+"lat": 43.93,
+"lng": 12.44,
+"name": "San Marino",
+"name_es": "San Marino"
+},
+"WSM": {
+"lat": -13.64,
+"lng": -172.44,
+"name": "Samoa",
+"name_es": "Samoa"
+},
+"VCT": {
+"lat": 13.09,
+"lng": -61.34,
+"name": "St. Vin. and Gren.",
+"name_es": "San Vicente y las Granadinas"
+},
+"LCA": {
+"lat": 13.89,
+"lng": -60.98,
+"name": "Saint Lucia",
+"name_es": "Santa Lucía"
+},
+"KNA": {
+"lat": 17.34,
+"lng": -62.76,
+"name": "St. Kitts and Nevis",
+"name_es": "San Cristóbal y Nieves"
+},
+"PLW": {
+"lat": 7.52,
+"lng": 134.58,
+"name": "Palau",
+"name_es": "Palaos"
+},
+"NRU": {
+"lat": -0.52,
+"lng": 166.93,
+"name": "Nauru",
+"name_es": "Nauru"
+},
+"MCO": {
+"lat": 43.74,
+"lng": 7.4,
+"name": "Monaco",
+"name_es": "Mónaco"
+},
+"MUS": {
+"lat": -20.3,
+"lng": 57.57,
+"name": "Mauritius",
+"name_es": "Mauricio"
+},
+"MLT": {
+"lat": 35.89,
+"lng": 14.43,
+"name": "Malta",
+"name_es": "Malta"
+},
+"MDV": {
+"lat": 4.17,
+"lng": 73.51,
+"name": "Maldives",
+"name_es": "Maldivas"
+},
+"LIE": {
+"lat": 47.11,
+"lng": 9.56,
+"name": "Liechtenstein",
+"name_es": "Liechtenstein"
+},
+"KIR": {
+"lat": 1.82,
+"lng": -157.38,
+"name": "Kiribati",
+"name_es": "Kiribati"
+},
+"GRD": {
+"lat": 12.11,
+"lng": -61.68,
+"name": "Grenada",
+"name_es": "Granada"
+},
+"DMA": {
+"lat": 15.46,
+"lng": -61.34,
+"name": "Dominica",
+"name_es": "Dominica"
+},
+"COM": {
+"lat": -11.73,
+"lng": 43.32,
+"name": "Comoros",
+"name_es": "Comoras"
+},
+"CPV": {
+"lat": 15.07,
+"lng": -23.64,
+"name": "Cabo Verde",
+"name_es": "Cabo Verde"
+},
+"BRB": {
+"lat": 13.16,
+"lng": -59.57,
+"name": "Barbados",
+"name_es": "Barbados"
+},
+"BHR": {
+"lat": 26.06,
+"lng": 50.55,
+"name": "Bahrain",
+"name_es": "Baréin"
+},
+"ATG": {
+"lat": 17.35,
+"lng": -61.79,
+"name": "Antigua and Barb.",
+"name_es": "Antigua y Barbuda"
+},
+"AND": {
+"lat": 42.55,
+"lng": 1.54,
+"name": "Andorra",
+"name_es": "Andorra"
+},
+"TUV": {
+"lat": -8.51,
+"lng": 179.21,
+"name": "Tuvalu",
+"name_es": "Tuvalu"
+}
+}

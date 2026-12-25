@@ -1,0 +1,107 @@
+{
+ "version": 1,
+ "status": "Correspondencia propuesta por el Atlas K entre las siete fases del capítulo 4 y las capacidades del modelo. Las citas son literales del libro; la asignación de capacidades a cada fase es una lectura del atlas (se basa en la sección «Contribución a la Ciber Resiliencia» de cada fase), revisable.",
+ "status_en": "Mapping proposed by the K Atlas between the seven phases of chapter 4 and the model's capacities. Quotes are literal from the book; the assignment of capacities to each phase is the atlas's reading (based on each phase's «Contribution to Cyber Resilience» section), subject to review.",
+ "source": {
+  "es": "docs/04-modelo-kolm3na.md",
+  "en": "docs/en/04-kolm3na-model.md",
+  "url_es": "https://fgreyv.github.io/mas-carbono-menos-silicio/04-modelo-kolm3na/",
+  "url_en": "https://fgreyv.github.io/mas-carbono-menos-silicio/en/04-kolm3na-model/"
+ },
+ "phases": [
+  {
+   "id": 1,
+   "name_es": "Entendimiento del Negocio",
+   "name_en": "Understanding the Business",
+   "cmmi": "1",
+   "quote_es": "Alcanza un nivel de madurez CMMI 1 (reactivo), sentando las bases para las fases posteriores al definir lo que debe conservarse y robustecerse frente a un entorno de variedad limitada pero presente.",
+   "quote_en": "It reaches a CMMI 1 (reactive) maturity level, laying the foundations for the subsequent phases by defining what must be conserved and robustened in the face of an environment of limited but present variety.",
+   "capabilities": [
+    "rob",
+    "con"
+   ],
+   "lenses": []
+  },
+  {
+   "id": 2,
+   "name_es": "Análisis Dinámico del Riesgo",
+   "name_en": "Dynamic Risk Analysis",
+   "cmmi": "2",
+   "quote_es": "Con Monte Carlo, se potencia el robustecimiento y la adaptabilidad al modelar riesgos no lineales y escenarios extremos.",
+   "quote_en": "With Monte Carlo, robustening and adaptability are enhanced by modeling non-linear risks and extreme scenarios.",
+   "capabilities": [
+    "rob",
+    "ada"
+   ],
+   "lenses": []
+  },
+  {
+   "id": 3,
+   "name_es": "Definición del Ambiente de Control y Estructura de Gobierno",
+   "name_en": "Definition of the Control Environment and Governance Structure",
+   "cmmi": "3",
+   "quote_es": "Alcanza un nivel de madurez CMMI 3 (definido), consolidando el robustecimiento y la conservación mediante un marco estruturado que asegura la continuidad operativa y prepara a la organización para controles más avanzados en fases posteriores.",
+   "quote_en": "It reaches a CMMI 3 (defined) maturity level, consolidating robustening and conservation by means of a structured framework that ensures operational continuity and prepares the organization for more advanced controls in subsequent phases.",
+   "capabilities": [
+    "rob",
+    "con"
+   ],
+   "lenses": []
+  },
+  {
+   "id": 4,
+   "name_es": "Implementación de Controles Higiénicos",
+   "name_en": "Implementation of Hygienic Controls",
+   "cmmi": "3",
+   "quote_es": "Alcanza un nivel de madurez CMMI 3 (definido), potenciando el robustecimiento y la conservación al establecer una línea base de seguridad que protege activos críticos (ejemplo: CRM, servidores AWS), sentando las bases para controles más avanzados en fases posteriores.",
+   "quote_en": "It reaches a CMMI 3 (defined) maturity level, enhancing robustening and conservation by establishing a security baseline that protects critical assets (example: CRM, AWS servers), laying the foundations for more advanced controls in subsequent phases.",
+   "capabilities": [
+    "rob",
+    "con"
+   ],
+   "lenses": []
+  },
+  {
+   "id": 5,
+   "name_es": "Implementación de Controles Basales-Medios",
+   "name_en": "Implementation of Baseline-Intermediate Controls",
+   "cmmi": "4",
+   "quote_es": "Potencia la adaptabilidad al responder dinámicamente a amenazas moderadas y conserva la continuidad operativa, preparando a la organización para soportar ataques más complejos en fases posteriores.",
+   "quote_en": "It enhances adaptability by responding dynamically to moderate threats and conserves operational continuity, preparing the organization to withstand more complex attacks in subsequent phases.",
+   "capabilities": [
+    "ada",
+    "con"
+   ],
+   "lenses": []
+  },
+  {
+   "id": 6,
+   "name_es": "Implementación de Controles Avanzados-Ciber Resilientes",
+   "name_en": "Implementation of Advanced Cyber-Resilient Controls",
+   "cmmi": "5",
+   "quote_es": "Fortalece la adaptabilidad y antifragilidad al permitir a la organización no solo resistir, sino mejorar frente a ataques complejos (ejemplo: APTs), consolidando una postura resiliente capaz de soportar y aprender de eventos disruptivos.",
+   "quote_en": "It strengthens adaptability and antifragility by allowing the organization not only to resist, but to improve in the face of complex attacks (example: APTs), consolidating a resilient posture capable of withstanding and learning from disruptive events.",
+   "capabilities": [
+    "ada",
+    "ant"
+   ],
+   "lenses": []
+  },
+  {
+   "id": 7,
+   "name_es": "Transformando la Cultura de Ciberseguridad",
+   "name_en": "Transforming the Cybersecurity Culture",
+   "cmmi": "5",
+   "quote_es": "Potencia la adaptabilidad, conservación y antifragilidad al involucrar a todos los niveles organizacionales, transformando la cultura en un sistema resiliente que no solo resiste, sino que prospera frente a desafíos ciberseguridad de cualquier magnitud, incluyendo eventos caóticos (ejemplo: ataques zero-day).",
+   "quote_en": "It enhances adaptability, conservation, and antifragility by involving all organizational levels, transforming the culture into a resilient system that not only resists, but thrives in the face of cybersecurity challenges of any magnitude, including chaotic events (example: zero-day attacks).",
+   "capabilities": [
+    "ada",
+    "con",
+    "ant"
+   ],
+   "lenses": [
+    "carbono"
+   ]
+  }
+ ]
+}
