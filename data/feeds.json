@@ -330,6 +330,32 @@
    "license_en": "© The Shadowserver Foundation — public aggregates with attribution (non-profit research; copyright notice, link and logo)",
    "use_es": "16 capas de exposición y compromiso (contexto, no KCRCI) y sección #shadowserver",
    "use_en": "16 exposure and compromise layers (context, not KCRCI) and #shadowserver section"
+  },
+  {
+   "id": "csirt",
+   "name": "Capacidad de respuesta CSIRT — FIRST · CSIRTAmericas (OEA) · APCERT · CSIRTs Network (UE)",
+   "url": "https://www.first.org/members/teams/",
+   "snapshot": "data/csirt.json",
+   "live": false,
+   "cadence_es": "diaria (workflow)",
+   "cadence_en": "daily (workflow)",
+   "license": "Registros públicos con atribución (FIRST, CSIRTAmericas/OEA, APCERT, ENISA)",
+   "license_en": "Public registries with attribution (FIRST, CSIRTAmericas/OAS, APCERT, ENISA)",
+   "use_es": "2 capas de contexto (FIRST, Eurostat incidentes) y sección #csirt — no KCRCI",
+   "use_en": "2 context layers (FIRST, Eurostat incidents) and #csirt section — not KCRCI"
+  },
+  {
+   "id": "incidents",
+   "name": "Incidentes reportados — CERT.br · HKCERT · JPCERT/CC · Eurostat · IC3",
+   "url": "https://stats.cert.br/incidentes/",
+   "snapshot": "data/incidents.json",
+   "live": false,
+   "cadence_es": "diaria (workflow)",
+   "cadence_en": "daily (workflow)",
+   "license": "CERT.br/NIC.br CC BY-NC-ND 4.0 · HKCERT/data.gov.hk · JPCERT/CC · Eurostat · FBI IC3",
+   "license_en": "CERT.br/NIC.br CC BY-NC-ND 4.0 · HKCERT/data.gov.hk · JPCERT/CC · Eurostat · FBI IC3",
+   "use_es": "Series de incidentes y encuesta (contexto) — sección #csirt (incidentes), no KCRCI",
+   "use_en": "Incident series and survey (context) — #csirt section (incidents), not KCRCI"
   }
  ],
  "candidates": [

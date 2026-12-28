@@ -35,6 +35,7 @@
     <a href="#certificaciones" data-i18n="nav.iso">ISO certifications</a>
     <a href="#ia" data-i18n="nav.ai">AI maturity</a>
     <a href="#shadowserver" data-i18n="nav.ss">Shadowserver</a>
+    <a href="#csirt" data-i18n="nav.csirt">CSIRTs</a>
     <a href="#comparar" data-i18n="nav.compare">Compare</a>
     <a href="#economia" data-i18n="nav.econ">Economy</a>
     <a href="#amenazas" data-i18n="nav.threats">Threats</a>
@@ -114,6 +115,10 @@
           <option value="sshoneyd" data-i18n="layer.sshoneyd">Attacking devices (honeypot)</option>
           <option value="ssddos" data-i18n="layer.ssddos">Amplification DDoS</option>
           <option value="pcomp" data-i18n="layer.pcomp">P_compromiso (infected hosts, KCRCI v7, 0–2)</option>
+        </optgroup>
+        <optgroup label="Incident response (context)" data-i18n-attr="label:layer.g.csirt">
+          <option value="first" data-i18n="layer.first">FIRST teams by country (log index 0–100)</option>
+          <option value="euinc" data-i18n="layer.euinc">Enterprises with ICT incidents (Eurostat 2024, %)</option>
         </optgroup>
         <optgroup label="Submarine cables (TeleGeography)" data-i18n-attr="label:layer.g.cables">
           <option value="cables" data-i18n="layer.cables">Submarine cables (landings)</option>
@@ -615,6 +620,130 @@
   <p class="small muted" data-i18n-html="ss.note">Shadowserver note.</p>
 </section>
 
+<section id="csirt" class="method" aria-labelledby="cs-h">
+  <h2 id="cs-h" data-i18n="cs.h">Incident response (CSIRT): teams and networks by country (context)</h2>
+  <div data-l="en">
+  <p class="small">National computer emergency response teams (CSIRT/CERT) are the countries' fire brigades in cyberspace. This block shows <strong>response capacity</strong> with public registries: teams in the <a href="https://www.first.org/members/teams/">FIRST directory</a> (global; includes private SOCs and consultancies, so it measures ecosystem density), membership in the regional networks (CSIRTAmericas — OAS, APCERT for Asia-Pacific, EU CSIRTs Network) and the listed national CSIRT. It also gathers the <strong>reported incident series</strong> that some national CERTs publish openly: CERT.br (Brazil, monthly since 2016), HKCERT (Hong Kong, monthly since 2018) and JPCERT/CC (Japan, quarterly 2025–2026), plus the Eurostat survey on enterprises that experienced ICT incidents (EU, %) and the IC3 (FBI) complaints by country. <strong>Context: none of this enters the KCRCI</strong>; definitions are not comparable between countries (voluntary notifications, survey self-reports, complaints filed in another country).</p>
+  </div>
+  <div data-l="es" lang="es" hidden>
+  <p class="small">Los equipos nacionales de respuesta a incidentes (CSIRT/CERT) son el cuerpo de bomberos de cada país en el ciberespacio. Este bloque muestra la <strong>capacidad de respuesta</strong> con registros públicos: equipos en el <a href="https://www.first.org/members/teams/">directorio de FIRST</a> (global; incluye SOC y consultoras privadas, así que mide densidad del ecosistema), pertenencia a las redes regionales (CSIRTAmericas — OEA, APCERT para Asia-Pacífico, CSIRTs Network de la UE) y el CSIRT nacional listado. Además reúne las <strong>series de incidentes reportados</strong> que algunos CERT nacionales publican abiertamente: CERT.br (Brasil, mensual desde 2016), HKCERT (Hong Kong, mensual desde 2018) y JPCERT/CC (Japón, trimestral 2025–2026), más la encuesta de Eurostat sobre empresas que sufrieron incidentes TIC (UE, %) y las quejas por país de IC3 (FBI). <strong>Contexto: nada de esto entra al KCRCI</strong>; las definiciones no son comparables entre países (notificaciones voluntarias, autorreportes de encuestas, quejas presentadas en otro país).</p>
+  </div>
+  <p class="small muted" id="csirtsummary"></p>
+  <div class="scroll">
+    <table class="maptable" id="csirttable">
+      <caption class="sr" data-i18n="cs.cap">Incident response capacity: FIRST teams, regional networks and national CSIRT</caption>
+      <thead><tr>
+        <th scope="col" data-i18n="cs.th.rank">#</th>
+        <th scope="col" data-i18n="cs.th.country">Country</th>
+        <th scope="col" data-i18n="cs.th.first">FIRST teams</th>
+        <th scope="col" data-i18n="cs.th.nets">Regional networks</th>
+        <th scope="col" data-i18n="cs.th.nat">National CSIRT</th>
+      </tr></thead>
+      <tbody></tbody>
+    </table>
+  </div>
+  <p class="small muted" data-i18n-html="cs.note">CSIRT note.</p>
+
+  <h3 id="incidentes" data-i18n="inc.h">Reported incidents: CERT.br, HKCERT and JPCERT/CC (context)</h3>
+  <p class="small muted" id="incsummary"></p>
+
+  <h4 data-i18n="inc.br.h">Brazil — CERT.br (incident notifications, voluntary)</h4>
+  <div class="scroll">
+    <table class="maptable" id="brtable">
+      <caption class="sr" data-i18n="inc.br.cap">Brazil — CERT.br notifications by year and type</caption>
+      <thead><tr>
+        <th scope="col" data-i18n="inc.th.year">Year</th>
+        <th scope="col" data-i18n="inc.th.months">Months</th>
+        <th scope="col" data-i18n="inc.th.total">Total</th>
+        <th scope="col" data-i18n="inc.br.dos">DoS</th>
+        <th scope="col" data-i18n="inc.br.fraude">Fraud</th>
+        <th scope="col" data-i18n="inc.br.invasao">Intrusion</th>
+        <th scope="col" data-i18n="inc.br.scan">Scan</th>
+        <th scope="col" data-i18n="inc.br.web">Web</th>
+        <th scope="col" data-i18n="inc.br.outros">Others</th>
+      </tr></thead>
+      <tbody></tbody>
+    </table>
+  </div>
+  <p class="small muted" id="brports"></p>
+
+  <h4 data-i18n="inc.hk.h">Hong Kong — HKCERT (incident reports, data.gov.hk)</h4>
+  <div class="scroll">
+    <table class="maptable" id="hktable">
+      <caption class="sr" data-i18n="inc.hk.cap">Hong Kong — HKCERT incident reports by year and category</caption>
+      <thead><tr>
+        <th scope="col" data-i18n="inc.th.year">Year</th>
+        <th scope="col" data-i18n="inc.th.months">Months</th>
+        <th scope="col" data-i18n="inc.th.total">Total</th>
+        <th scope="col" data-i18n="inc.hk.botnet">Botnet</th>
+        <th scope="col" data-i18n="inc.hk.ddos">DDoS</th>
+        <th scope="col" data-i18n="inc.hk.malware">Malware</th>
+        <th scope="col" data-i18n="inc.hk.phishing">Phishing</th>
+        <th scope="col" data-i18n="inc.hk.web">Web defacement</th>
+        <th scope="col" data-i18n="inc.hk.others">Others</th>
+      </tr></thead>
+      <tbody></tbody>
+    </table>
+  </div>
+
+  <h4 data-i18n="inc.jp.h">Japan — JPCERT/CC (quarterly incident reports)</h4>
+  <div class="scroll">
+    <table class="maptable" id="jptable">
+      <caption class="sr" data-i18n="inc.jp.cap">Japan — JPCERT/CC quarterly reports, incidents and coordinated cases</caption>
+      <thead><tr>
+        <th scope="col" data-i18n="inc.th.quarter">Quarter</th>
+        <th scope="col" data-i18n="inc.jp.reports">Reports</th>
+        <th scope="col" data-i18n="inc.jp.incidents">Incidents</th>
+        <th scope="col" data-i18n="inc.jp.cases">Coordinated cases</th>
+        <th scope="col" data-i18n="inc.jp.phishing">Phishing</th>
+        <th scope="col" data-i18n="inc.jp.deface">Defacement</th>
+        <th scope="col" data-i18n="inc.jp.malware">Malware</th>
+        <th scope="col" data-i18n="inc.jp.scan">Scan</th>
+        <th scope="col" data-i18n="inc.jp.other">Other</th>
+      </tr></thead>
+      <tbody></tbody>
+    </table>
+  </div>
+
+  <h4 data-i18n="inc.eu.h">European Union — enterprises that experienced ICT security incidents (Eurostat, %)</h4>
+  <div class="scroll">
+    <table class="maptable" id="eutable">
+      <caption class="sr" data-i18n="inc.eu.cap">European Union — share of enterprises (10+ employees) that experienced any ICT security incident (Eurostat survey)</caption>
+      <thead><tr>
+        <th scope="col" data-i18n="cs.th.country">Country</th>
+        <th scope="col" data-i18n="inc.eu.y24">2024 (%)</th>
+        <th scope="col" data-i18n="inc.eu.y22">2022 (%)</th>
+      </tr></thead>
+      <tbody></tbody>
+    </table>
+  </div>
+
+  <h4 data-i18n="inc.ic3.h">United States — IC3 complaints by foreign country (top 20, 2024)</h4>
+  <div class="scroll">
+    <table class="maptable" id="ic3table">
+      <caption class="sr" data-i18n="inc.ic3.cap">FBI IC3 2024 — complaints received from citizens of foreign countries (top 20)</caption>
+      <thead><tr>
+        <th scope="col" data-i18n="cs.th.rank">#</th>
+        <th scope="col" data-i18n="cs.th.country">Country</th>
+        <th scope="col" data-i18n="inc.ic3.complaints">Complaints</th>
+      </tr></thead>
+      <tbody></tbody>
+    </table>
+  </div>
+  <div class="scroll">
+    <table class="maptable" id="ic3wiretable">
+      <caption class="sr" data-i18n="inc.ic3w.cap">FBI IC3 2024 — top international destinations of fraudulent wire transfers</caption>
+      <thead><tr>
+        <th scope="col" data-i18n="cs.th.rank">#</th>
+        <th scope="col" data-i18n="cs.th.country">Country</th>
+        <th scope="col" data-i18n="inc.ic3.complaints">Complaints</th>
+      </tr></thead>
+      <tbody></tbody>
+    </table>
+  </div>
+  <p class="small muted" data-i18n-html="inc.note">Incidents note.</p>
+</section>
+
 <section id="alineacion" class="method" aria-labelledby="al-h">
   <h2 id="al-h" data-i18n="al.h">Alignment with the Kolm3na model and the book</h2>
   <div data-l="en">
@@ -964,6 +1093,20 @@ Lectura: ECI por tercios del ranking oficial (alta/media/baja) · exposición po
   </div>
   <div data-l="es" lang="es" hidden>
   <p class="small"><strong>Estado: aplicada (KCRCI v7, 26-dic-2026).</strong> Penalización por compromiso ya observado: <code>P_compromiso = min(2, E_sink/50)</code>, donde <code>E_sink = 100·log10(1 + r)/log10(1 + máx r)</code> y <code>r</code> son los hosts infectados (sinkhole) del snapshot de Shadowserver (§ 15) por 1000 usuarios de Internet (Banco Mundial <code>IT.NET.USER.ZS</code> × <code>SP.POP.TOTL</code>, último año). <strong>Umbral de volumen:</strong> solo países con ≥50 000 usuarios de Internet (195 en el snapshot, 183 con KCRCI); el resto queda en 0 y no se marca parcial. <strong>Guardarraíl:</strong> correlación de E_sink con el KCRCI v6 = −0,04 (n = 193), con la Base −0,02, con P_tech 0,27, con P_ataques 0,08 y con P_osint −0,11 → mide algo no contado antes, así que entra completa (media P = 0,59). E_sink correlaciona 0,81 con IoT comprometidos, por eso <code>iotcomp</code> no se usa (evitar doble conteo). Efecto: Chile 61,00 → 60,06 (E 47,1 · r 1,6 ‰ · P 0,94) · Argentina 45,69 → 44,86 (0,83) · Perú 62,48 → 61,98 (0,50) · Brasil 64,98 → 63,36 (1,62) · Uruguay 70,96 → 69,68 (1,28) · EE.UU. 70,72 → 70,30 (0,42) · España 77,41 → 76,85 (0,56) · Reino Unido 72,44 → 72,04 (0,40) · Finlandia 82,03 → 81,82 (0,21) · Tailandia 83,66 → 83,14 (0,52). Top v7: Finlandia 81,8, Francia 81,4, Jordania 80,9, Estonia 78,7, Dinamarca 78,6; 103 países cambian de puesto (mayores: Albania 9 → 14, Suiza 43 → 38, Bután 95 → 91, Bangladés 61 → 58, Brasil 54 → 57, Ecuador 91 → 94). Los usuarios del Banco Mundial y los valores E_sink/P_compromiso se guardan en <code>data/shadowserver.json → p_comp</code> (los genera <code>scripts/update_shadowserver.py</code>).</p>
+  </div>
+  <h3 id="met-csirt" data-i18n="met.csirt.h">17. Incident response capacity: FIRST and regional CSIRT networks (context)</h3>
+  <div data-l="en">
+  <p class="small"><strong>Status: context, not part of the KCRCI.</strong> Sources: FIRST public team directory (first.org/members/teams; {ft} teams in {fc} countries at the snapshot; counts teams of any kind — including private SOCs and consultancies — so the log index 0–100 <code>100·log10(1+n)/log10(1+max n)</code> measures ecosystem density, not public capacity); CSIRTAmericas member teams (OAS; list per country with type, national or governmental); APCERT operational members (Asia-Pacific economies); EU CSIRTs Network (one appointed CSIRT per Member State + CERT-EU). Limitations: membership is declared and self-reported, not audited effectiveness; national CERTs in other networks (e.g. TF-CSIRT, AfricaCERT) are not included in this first version; the lists change over time. Script <code>scripts/update_csirt.py</code> → <code>data/csirt.json</code> (daily in the workflow, keeps the previous section if a source fails).</p>
+  </div>
+  <div data-l="es" lang="es" hidden>
+  <p class="small"><strong>Estado: contexto, no entra al KCRCI.</strong> Fuentes: directorio público de FIRST (first.org/members/teams; {ft} equipos en {fc} países en el snapshot; cuenta equipos de todo tipo —incluye SOC y consultoras privadas—, así que el índice log 0–100 <code>100·log10(1+n)/log10(1+máx n)</code> mide densidad del ecosistema, no capacidad pública); equipos miembros de CSIRTAmericas (OEA; lista por país con tipo, nacional o gubernamental); miembros operativos de APCERT (economías de Asia-Pacífico); CSIRTs Network de la UE (un CSIRT designado por Estado miembro + CERT-EU). Limitaciones: la membresía es declarativa y autorreportada, no eficacia auditada; CSIRT nacionales de otras redes (p. ej. TF-CSIRT, AfricaCERT) no están incluidos en esta primera versión; las listas cambian con el tiempo. Script <code>scripts/update_csirt.py</code> → <code>data/csirt.json</code> (diario en el workflow; si una fuente falla conserva la sección anterior).</p>
+  </div>
+  <h3 id="met-inc" data-i18n="met.inc.h">18. Reported incidents and surveys: CERT.br, HKCERT, JPCERT/CC, Eurostat and IC3 (context)</h3>
+  <div data-l="en">
+  <p class="small"><strong>Status: context, not part of the KCRCI.</strong> There is no global registry of incidents: reporting to a national CERT is voluntary and confidential, so only a few publish series. <strong>CERT.br (Brazil):</strong> monthly notifications received voluntarily (not the country total; scans are ~70–85 % of the total), by type, fraud (phishing/malware) and top ports, 2016–present, from stats.cert.br text files, CC BY-NC-ND 4.0 with attribution to CERT.br/NIC.br. <strong>HKCERT (Hong Kong):</strong> monthly incident reports by category, 2018–present, official JSON via data.gov.hk. <strong>JPCERT/CC (Japan):</strong> quarterly reports, incidents and coordinated cases by category from the quarterly PDFs (2025Q1 onward; before 2025Q3 the "number of incidents" was not published in the table). <strong>Eurostat <code>isoc_cisce_ic</code> (E_SEC2IANY):</strong> % of enterprises (10+ employees) that experienced any ICT security incident in the survey year (2022, 2024); 37 countries (EU27, UK, NO, candidate countries); self-reported survey, not victim reports. <strong>IC3 (FBI) 2024:</strong> complaints filed with IC3 (US) by citizens of foreign countries (top 20) and top destinations of fraudulent wire transfers; US-centric. Definitions are not comparable between countries; the series are shown as published. Script <code>scripts/update_incidents.py</code> → <code>data/incidents.json</code> (daily; pypdf for the JPCERT PDFs; keeps the previous section if a source fails). Internet-user counts (World Bank) in <code>users</code> allow per-1000-users rates.</p>
+  </div>
+  <div data-l="es" lang="es" hidden>
+  <p class="small"><strong>Estado: contexto, no entra al KCRCI.</strong> No existe un registro mundial de incidentes: reportar a un CERT nacional es voluntario y confidencial, por eso solo unos pocos publican series. <strong>CERT.br (Brasil):</strong> notificaciones mensuales recibidas voluntariamente (no es el total del país; los escaneos son ~70–85 % del total), por tipo, fraude (phishing/malware) y top de puertos, 2016–presente, desde archivos de texto de stats.cert.br, CC BY-NC-ND 4.0 con atribución a CERT.br/NIC.br. <strong>HKCERT (Hong Kong):</strong> reportes mensuales por categoría, 2018–presente, JSON oficial vía data.gov.hk. <strong>JPCERT/CC (Japón):</strong> reportes, incidentes y casos coordinados por trimestre y categoría desde los PDF trimestrales (desde 2025Q1; antes de 2025Q3 no se publicaba el "número de incidentes" en la tabla). <strong>Eurostat <code>isoc_cisce_ic</code> (E_SEC2IANY):</strong> % de empresas (10+ empleados) que sufrieron cualquier incidente de seguridad TIC en el año de la encuesta (2022, 2024); 37 países (UE27, R.U., Noruega, candidatos); encuesta autorreportada, no víctimas reportadas. <strong>IC3 (FBI) 2024:</strong> quejas presentadas a IC3 (EE.UU.) por ciudadanos de países extranjeros (top 20) y principales destinos de transferencias fraudulentas; sesgo estadounidense. Las definiciones no son comparables entre países; las series se muestran tal como se publican. Script <code>scripts/update_incidents.py</code> → <code>data/incidents.json</code> (diario; pypdf para los PDF de JPCERT; si una fuente falla conserva la sección anterior). Los usuarios de Internet (Banco Mundial) en <code>users</code> permiten tasas por 1000 usuarios.</p>
   </div>
   <p class="small muted" id="stamps"></p>
 </section>
