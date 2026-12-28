@@ -148,6 +148,7 @@
       <button type="button" id="btn-world" aria-pressed="false" data-i18n="region.world">World</button>
       <button type="button" id="btn-rotate" aria-pressed="true" data-i18n="rotate">Rotation</button>
       <label class="tgl-chk" for="chk-cables"><input type="checkbox" id="chk-cables" checked> <span data-i18n="layer.chk">Cables</span></label>
+      <label class="tgl-chk" for="chk-rings"><input type="checkbox" id="chk-rings" checked> <span data-i18n="layer.chk.rings">Rings</span></label>
     </div>
   </section>
 
@@ -208,6 +209,17 @@
   </div>
   <ul id="cmp-chips" class="chips" aria-label="Countries being compared" data-i18n-attr="aria-label:cmp.chips"></ul>
   <p id="cmp-msg" class="small cmp-msg" role="status" aria-live="polite"></p>
+  <div class="cmp-ctrl">
+    <div class="cmp-pick">
+      <label class="lbl" for="cmp-ind" data-i18n="cmp.ind.lbl">Indicator to compare</label>
+      <select id="cmp-ind"></select>
+    </div>
+    <p class="small muted cmp-indsrc" id="cmp-indsrc"></p>
+  </div>
+  <div class="cmp-grid">
+    <div class="cmp-fig" id="cmp-bars"></div>
+    <div class="cmp-fig" id="cmp-rank"></div>
+  </div>
   <div class="cmp-grid">
     <div class="cmp-fig" id="cmp-radar"></div>
     <div>
