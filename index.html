@@ -41,6 +41,7 @@
       <a href="#csirt" data-i18n="nav.csirt">CSIRTs</a>
       <a href="#comparar" data-i18n="nav.compare">Compare</a>
       <a href="#economia" data-i18n="nav.econ">Economy</a>
+      <a href="#innovacion" data-i18n="nav.innov">R&amp;D and innovation</a>
       <a href="#amenazas" data-i18n="nav.threats">Threats</a>
       <a href="#cables" data-i18n="nav.cables">Submarine cables</a>
       <a href="#aeropuertos" data-i18n="nav.air">Airports</a>
@@ -84,6 +85,11 @@
           <option value="eci" data-i18n="layer.eci">ECI · economic complexity (Harvard)</option>
           <option value="exposicion" data-i18n="layer.exposicion">Sector threat exposure</option>
           <option value="brecha" data-i18n="layer.brecha">KCRCI gap vs ECI expectation (context)</option>
+        </optgroup>
+        <optgroup label="Research and innovation (context)" data-i18n-attr="label:layer.g.innov">
+          <option value="rnd" data-i18n="layer.rnd">R&amp;D expenditure (% of GDP, context)</option>
+          <option value="researchers" data-i18n="layer.researchers">Researchers per million (context)</option>
+          <option value="articles" data-i18n="layer.articles">Scientific articles per million (context)</option>
         </optgroup>
         <optgroup label="Threat context (DShield)" data-i18n-attr="label:layer.g.threat">
           <option value="ataques" data-i18n="layer.ataques">Attack origin (DShield)</option>
@@ -497,6 +503,31 @@
     </table>
   </div>
   <p class="small muted" data-i18n="ec.note">Economy note.</p>
+</section>
+
+<section id="innovacion" class="method" aria-labelledby="in-h">
+  <h2 id="in-h" data-i18n="in.h">Research and innovation investment (context)</h2>
+  <div data-l="en">
+  <p class="small"><strong>Context layer, not part of the KCRCI.</strong> World Bank <em>World Development Indicators</em> (underlying data from UNESCO UIS and partners): <strong>R&amp;D expenditure (% of GDP)</strong> (SDG 9.5.1), <strong>researchers per million people</strong> (SDG 9.5.2) and <strong>scientific and technical articles per million people</strong> (articles from IP.JRN.ARTC.SC divided by population of the same year). Latest non-null value per country (2015–2026); nothing is imputed. R&amp;D is filtered to 0–10 % of GDP (the World Bank series carries an anomalous Venezuela 2015-16 value). Raw correlations with the KCRCI are moderate to high (R&amp;D r = 0.54, ρ = 0.77; researchers per million r = 0.72 log, ρ = 0.73; articles per million r = 0.74 log, ρ = 0.76) but they collapse once NCSI + GCI are controlled (partial r ≈ 0; R² gain &lt; 0.001), so they are reading context, not an index component. See <a href="#met-innov">methodology § 22</a>.</p>
+  </div>
+  <div data-l="es" lang="es" hidden>
+  <p class="small"><strong>Capa de contexto, no entra al KCRCI.</strong> Banco Mundial <em>World Development Indicators</em> (datos de UNESCO UIS y socios): <strong>gasto en I+D (% del PIB)</strong> (ODS 9.5.1), <strong>investigadores por millón de habitantes</strong> (ODS 9.5.2) y <strong>artículos científicos y técnicos por millón</strong> (artículos de IP.JRN.ARTC.SC divididos por la población del mismo año). Último valor no nulo por país (2015–2026); no se imputa nada. El I+D se filtra a 0–10 % del PIB (la serie del Banco Mundial trae un valor anómalo de Venezuela 2015-16). Las correlaciones brutas con el KCRCI son moderadas a altas (I+D r = 0,54, ρ = 0,77; investigadores por millón r = 0,72 log, ρ = 0,73; artículos por millón r = 0,74 log, ρ = 0,76) pero caen al controlar NCSI + GCI (r parcial ≈ 0; ganancia de R² &lt; 0,001), así que son lectura de contexto, no componente del índice. Ver <a href="#met-innov">metodología § 22</a>.</p>
+  </div>
+  <p class="small muted" id="innovsum"></p>
+  <div class="scroll">
+    <table class="maptable" id="innovtable">
+      <caption class="sr" data-i18n="in.cap">R&amp;D expenditure (% of GDP), researchers and scientific articles per million by country (World Bank / UNESCO UIS)</caption>
+      <thead><tr>
+        <th scope="col" data-i18n="in.th.rank">#</th>
+        <th scope="col" data-i18n="in.th.country">Country</th>
+        <th scope="col" data-i18n="in.th.rd">R&amp;D (% of GDP)</th>
+        <th scope="col" data-i18n="in.th.res">Researchers per million</th>
+        <th scope="col" data-i18n="in.th.art">Articles per million</th>
+      </tr></thead>
+      <tbody></tbody>
+    </table>
+  </div>
+  <p class="small muted" data-i18n-html="in.note">Innovation note.</p>
 </section>
 
 <section id="ooni" class="method" aria-labelledby="oo-h">
@@ -1197,6 +1228,13 @@ Lectura: ECI por tercios del ranking oficial (alta/media/baja) · exposición po
   </div>
   <div data-l="es" lang="es" hidden>
   <p class="small"><strong>Estado: lectura exploratoria, no modifica el KCRCI.</strong> El corte transversal bruto muestra una asociación lineal positiva entre el ECI (Harvard Growth Lab, 2024) y el KCRCI v7, pero moderada: <code>KCRCI = 52,2 + 13,3 · ECI</code> con r = 0,61, R² = 0,38, n = 129 países con ECI y KCRCI completo (Spearman 0,70; RMSE 18,1 puntos). Al controlar la base NCSI + GCI el ECI no aporta señal independiente (r parcial = −0,13; coeficiente −0,20 en la regresión múltiple; ΔR² ≈ 0,0001), por eso no se suma al índice. El Atlas usa la relación como ayuda de lectura: la línea ámbar de la matriz ECI–KCRCI es el ajuste OLS; el panel y la ficha muestran <em>KCRCI esperado por ECI</em> y la <em>brecha</em> (observado − esperado; positivo = por encima de lo que predeciría su complejidad económica). La capa <code>brecha</code> (contexto) colorea los países por esa brecha (±50). Cobertura del ECI: 129 de 165 países con KCRCI completo; los 36 restantes (p. ej. LUX, ISL, MNE) no tienen brecha y nunca se imputan. El ECI es un indicador anual de Harvard Growth Lab (CC0 1.0 en Harvard Dataverse; citar Growth Lab at Harvard University, The Atlas of Economic Complexity). No cambia ningún índice, ranking ni penalización: el KCRCI sigue en v7.</p>
+  </div>
+  <h3 id="met-innov" data-i18n="met.innov.h">22. R&amp;D and innovation: context indicators (World Bank / UNESCO UIS)</h3>
+  <div data-l="en">
+  <p class="small"><strong>Status: context, not part of the KCRCI.</strong> Three World Bank WDI indicators (underlying data UNESCO UIS): R&amp;D expenditure (% of GDP, GB.XPD.RSDV.GD.ZS, SDG 9.5.1), researchers per million people (SP.POP.SCIE.RD.P6, SDG 9.5.2) and scientific and technical articles per million people (IP.JRN.ARTC.SC divided by SP.POP.TOTL of the same year or nearest available year, recorded as articles_pop_y). Script <code>scripts/update_innovation.py</code> → <code>data/innovation.json</code> (daily workflow; latest non-null value per country 2015–2026; no imputation; R&amp;D restricted to 0–10 % of GDP; validation: ≥ 100 countries with R&amp;D, ≥ 90 with researchers, ≥ 140 with articles; otherwise the previous file is kept). Coverage among the 165 complete KCRCI countries: R&amp;D 117, researchers 110, articles 164; the rest show «no data». Correlation with the KCRCI: R&amp;D r = 0.54 (ρ = 0.77), researchers per million r = 0.72 in log (ρ = 0.73), articles per million r = 0.74 in log (ρ = 0.76). After controlling the NCSI + GCI base the partial correlations are 0.06, −0.01 and 0.02 respectively and the R² gain is &lt; 0.001 (from 0.9962 to 0.9962/0.9963), the same redundancy found for the ECI: the indicators track economic and institutional development already measured by NCSI/GCI. They are shown as context layers (rnd, researchers, articles), a table and a panel/ficha line; the KCRCI stays v7. Source: World Bank WDI, CC BY 4.0; cite UNESCO Institute for Statistics via World Bank. Limits: input (R&amp;D, researchers) and output (articles) indicators are not the same thing; years differ by country; coverage is uneven; R&amp;D does not measure quality or security of research; no causal claim.</p>
+  </div>
+  <div data-l="es" lang="es" hidden>
+  <p class="small"><strong>Estado: contexto, no entra al KCRCI.</strong> Tres indicadores del Banco Mundial WDI (datos subyacentes de UNESCO UIS): gasto en I+D (% del PIB, GB.XPD.RSDV.GD.ZS, ODS 9.5.1), investigadores por millón de habitantes (SP.POP.SCIE.RD.P6, ODS 9.5.2) y artículos científicos y técnicos por millón (IP.JRN.ARTC.SC dividido por SP.POP.TOTL del mismo año o año más cercano disponible, registrado en articles_pop_y). Script <code>scripts/update_innovation.py</code> → <code>data/innovation.json</code> (workflow diario; último valor no nulo por país 2015–2026; sin imputación; I+D restringido a 0–10 % del PIB; validación: ≥ 100 países con I+D, ≥ 90 con investigadores, ≥ 140 con artículos; si no, conserva el archivo anterior). Cobertura entre los 165 países con KCRCI completo: I+D 117, investigadores 110, artículos 164; el resto muestra «sin dato». Correlación con el KCRCI: I+D r = 0,54 (ρ = 0,77), investigadores por millón r = 0,72 en log (ρ = 0,73), artículos por millón r = 0,74 en log (ρ = 0,76). Al controlar la base NCSI + GCI las correlaciones parciales son 0,06, −0,01 y 0,02 y la ganancia de R² es &lt; 0,001 (de 0,9962 a 0,9962/0,9963), la misma redundancia del ECI: los indicadores siguen el desarrollo económico e institucional ya medido por NCSI/GCI. Se muestran como capas de contexto (rnd, researchers, articles), tabla y línea en panel/ficha; el KCRCI sigue en v7. Fuente: Banco Mundial WDI, CC BY 4.0; citar UNESCO Institute for Statistics vía World Bank. Límites: insumo (I+D, investigadores) y producto (artículos) no son lo mismo; los años difieren por país; cobertura desigual; el I+D no mide calidad ni seguridad de la investigación; no hay causalidad.</p>
   </div>
   <p class="small muted" id="stamps"></p>
 </section>

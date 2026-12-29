@@ -382,6 +382,19 @@
    "license_en": "© ENISA — reproduction authorised with source acknowledgement (Legal Notice 1.2)",
    "use_es": "contexto en la sección CSIRT (#ncss) y fila en panel/ficha — fuera del KCRCI",
    "use_en": "context in the CSIRT section (#ncss) and panel/ficha row — outside the KCRCI"
+  },
+  {
+   "id": "innovation",
+   "name": "I+D e innovación — Banco Mundial WDI (UNESCO UIS)",
+   "url": "https://api.worldbank.org/v2/country/all/indicator/",
+   "snapshot": "data/innovation.json",
+   "live": false,
+   "cadence_es": "diaria (workflow)",
+   "cadence_en": "daily (workflow)",
+   "license": "CC BY 4.0 (Banco Mundial; datos subyacentes UNESCO UIS)",
+   "license_en": "CC BY 4.0 (World Bank; underlying data UNESCO UIS)",
+   "use_es": "3 capas de contexto (I+D % PIB, investigadores/millón, artículos/millón) y tabla #innovacion; fuera del KCRCI",
+   "use_en": "3 context layers (R&D % GDP, researchers/million, articles/million) and #innovacion table; outside the KCRCI"
   }
  ],
  "candidates": [
