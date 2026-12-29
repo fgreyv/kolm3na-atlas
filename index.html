@@ -42,6 +42,7 @@
       <a href="#comparar" data-i18n="nav.compare">Compare</a>
       <a href="#economia" data-i18n="nav.econ">Economy</a>
       <a href="#innovacion" data-i18n="nav.innov">R&amp;D and innovation</a>
+      <a href="#leyes" data-i18n="nav.legal">Legal framework</a>
       <a href="#amenazas" data-i18n="nav.threats">Threats</a>
       <a href="#cables" data-i18n="nav.cables">Submarine cables</a>
       <a href="#aeropuertos" data-i18n="nav.air">Airports</a>
@@ -528,6 +529,50 @@
     </table>
   </div>
   <p class="small muted" data-i18n-html="in.note">Innovation note.</p>
+</section>
+
+<section id="leyes" class="method" aria-labelledby="lg-h">
+  <h2 id="lg-h" data-i18n="lg.h">Legal framework: cybersecurity and AI (context)</h2>
+  <div data-l="en">
+  <p class="small"><strong>Context only, not part of the KCRCI.</strong> Two readings of the legal and policy framework. <strong>(1) Cybersecurity law components already inside the base:</strong> NCSI categories <code>cybercrime</code>, <code>personal_data</code> and <code>policy</code> (0–100) and the ITU GCI 2024 <strong>legal measures pillar</strong> (0–20). They are part of NCSI and GCI, so they are already counted in the KCRCI base; this table exposes them for reading. Their raw correlation with the KCRCI is high (GCI legal pillar r = 0.81; NCSI cybercrime r = 0.72; NCSI policy r = 0.76) but controlling NCSI + GCI the partial correlation collapses (GCI legal −0.20; cybercrime 0.03; policy 0.06), i.e. no independent signal. <strong>(2) AI policies and instruments:</strong> OECD.AI <em>National AI policies and initiatives</em> (public API; 2,830 initiatives in 94 countries recorded, 93 in the Atlas; 159 binding; 479 regulations/guidelines; 102 national strategies). Coverage is partial: 87 of the 165 countries with complete KCRCI; total initiatives (log) correlate r = 0.64 with the KCRCI but the partial correlation is −0.16, and the binding indicator r = 0.31 (partial −0.11). UNCTAD Global Cyberlaw Tracker (4 law areas, ~190 countries) was not added: its site blocks automated access and the legal signal is already covered by NCSI/GCI. See <a href="#met-legal">methodology § 23</a>.</p>
+  </div>
+  <div data-l="es" lang="es" hidden>
+  <p class="small"><strong>Solo contexto, no entra al KCRCI.</strong> Dos lecturas del marco legal y de políticas. <strong>(1) Componentes legales de ciberseguridad que ya están en la base:</strong> categorías de NCSI <code>cybercrime</code>, <code>personal_data</code> y <code>policy</code> (0–100) y el <strong>pilar de medidas legales</strong> del GCI 2024 de la UIT (0–20). Son parte de NCSI y GCI, así que ya están contados en la base del KCRCI; esta tabla los muestra para lectura. Su correlación bruta con el KCRCI es alta (pilar legal GCI r = 0,81; NCSI ciberdelito r = 0,72; NCSI política r = 0,76) pero al controlar NCSI + GCI la correlación parcial cae (GCI legal −0,20; ciberdelito 0,03; política 0,06), es decir, no aportan señal independiente. <strong>(2) Políticas e instrumentos de IA:</strong> OECD.AI <em>National AI policies and initiatives</em> (API pública; 2.830 iniciativas en 94 países registrados, 93 en el Atlas; 159 vinculantes; 479 regulaciones/guías; 102 estrategias nacionales). La cobertura es parcial: 87 de los 165 países con KCRCI completo; el total de iniciativas (log) correlaciona r = 0,64 con el KCRCI pero la parcial es −0,16, y el indicador de vinculantes r = 0,31 (parcial −0,11). No se añadió el UNCTAD Global Cyberlaw Tracker (4 áreas legales, ~190 países): su web bloquea el acceso automatizado y la señal legal ya está cubierta por NCSI/GCI. Ver <a href="#met-legal">metodología § 23</a>.</p>
+  </div>
+  <h3 id="lg-cyber" data-i18n="lg.cyber.h">Cybersecurity law components already in the base (NCSI · GCI)</h3>
+  <p class="small muted" id="legalsum"></p>
+  <div class="scroll">
+    <table class="maptable" id="legaltable">
+      <caption class="sr" data-i18n="lg.cyber.cap">Cybersecurity legal components: NCSI cybercrime, personal data and policy scores; ITU GCI 2024 legal measures pillar (0–20)</caption>
+      <thead><tr>
+        <th scope="col" data-i18n="lg.th.country">Country</th>
+        <th scope="col" data-i18n="lg.th.cyber">NCSI cybercrime</th>
+        <th scope="col" data-i18n="lg.th.data">NCSI personal data</th>
+        <th scope="col" data-i18n="lg.th.policy">NCSI cyber policy</th>
+        <th scope="col" data-i18n="lg.th.gci">GCI legal pillar (0–20)</th>
+      </tr></thead>
+      <tbody></tbody>
+    </table>
+  </div>
+  <p class="small muted" data-i18n-html="lg.cyber.note">Legal cyber note.</p>
+
+  <h3 id="lg-ai" data-i18n="lg.ai.h">AI policies and instruments (OECD.AI, context)</h3>
+  <p class="small muted" id="aipolsum"></p>
+  <div class="scroll">
+    <table class="maptable" id="aipoltable">
+      <caption class="sr" data-i18n="lg.ai.cap">AI policy initiatives by country (OECD.AI): total, binding, regulations and guidelines, national strategies and governance bodies</caption>
+      <thead><tr>
+        <th scope="col" data-i18n="lg.th.country">Country</th>
+        <th scope="col" data-i18n="lg.th.total">Initiatives</th>
+        <th scope="col" data-i18n="lg.th.bind">Binding</th>
+        <th scope="col" data-i18n="lg.th.reg">Regulations/guidelines</th>
+        <th scope="col" data-i18n="lg.th.strat">National strategies</th>
+        <th scope="col" data-i18n="lg.th.gov">Governance bodies</th>
+      </tr></thead>
+      <tbody></tbody>
+    </table>
+  </div>
+  <p class="small muted" data-i18n-html="lg.ai.note">AI policy note.</p>
 </section>
 
 <section id="ooni" class="method" aria-labelledby="oo-h">
@@ -1235,6 +1280,13 @@ Lectura: ECI por tercios del ranking oficial (alta/media/baja) · exposición po
   </div>
   <div data-l="es" lang="es" hidden>
   <p class="small"><strong>Estado: contexto, no entra al KCRCI.</strong> Tres indicadores del Banco Mundial WDI (datos subyacentes de UNESCO UIS): gasto en I+D (% del PIB, GB.XPD.RSDV.GD.ZS, ODS 9.5.1), investigadores por millón de habitantes (SP.POP.SCIE.RD.P6, ODS 9.5.2) y artículos científicos y técnicos por millón (IP.JRN.ARTC.SC dividido por SP.POP.TOTL del mismo año o año más cercano disponible, registrado en articles_pop_y). Script <code>scripts/update_innovation.py</code> → <code>data/innovation.json</code> (workflow diario; último valor no nulo por país 2015–2026; sin imputación; I+D restringido a 0–10 % del PIB; validación: ≥ 100 países con I+D, ≥ 90 con investigadores, ≥ 140 con artículos; si no, conserva el archivo anterior). Cobertura entre los 165 países con KCRCI completo: I+D 117, investigadores 110, artículos 164; el resto muestra «sin dato». Correlación con el KCRCI: I+D r = 0,54 (ρ = 0,77), investigadores por millón r = 0,72 en log (ρ = 0,73), artículos por millón r = 0,74 en log (ρ = 0,76). Al controlar la base NCSI + GCI las correlaciones parciales son 0,06, −0,01 y 0,02 y la ganancia de R² es &lt; 0,001 (de 0,9962 a 0,9962/0,9963), la misma redundancia del ECI: los indicadores siguen el desarrollo económico e institucional ya medido por NCSI/GCI. Se muestran como capas de contexto (rnd, researchers, articles), tabla y línea en panel/ficha; el KCRCI sigue en v7. Fuente: Banco Mundial WDI, CC BY 4.0; citar UNESCO Institute for Statistics vía World Bank. Límites: insumo (I+D, investigadores) y producto (artículos) no son lo mismo; los años difieren por país; cobertura desigual; el I+D no mide calidad ni seguridad de la investigación; no hay causalidad.</p>
+  </div>
+  <h3 id="met-legal" data-i18n="met.legal.h">23. Legal framework: cybersecurity law components (NCSI · GCI) and AI policies (OECD.AI)</h3>
+  <div data-l="en">
+  <p class="small"><strong>Status: context, not part of the KCRCI.</strong> The cybersecurity part uses data already in <code>data/rankings.json</code>: NCSI categories <code>cybercrime</code>, <code>personal_data</code> and <code>policy</code> (0–100) and the ITU GCI 2024 <code>legal</code> measures pillar (0–20; 194 countries; NCSI 167). Because they are components of NCSI/GCI they are already inside the KCRCI base; the table in <code>#leyes</code> and the panel/ficha lines expose them without changing the index. Correlations with the KCRCI: GCI legal pillar r = 0.81 (partial −0.20 after NCSI+GCI); NCSI cybercrime r = 0.72 (partial 0.03); NCSI policy r = 0.76 (partial 0.06); NCSI personal data r = 0.57 (partial 0.03). The AI part uses <code>scripts/update_ai_policy.py</code> → <code>data/ai_policy.json</code> from the public OECD.AI API (2,830 initiatives, 94 countries, 159 binding, 479 regulations/guidelines, 102 national strategies; daily workflow; validation ≥ 85 countries, ≥ 2,000 initiatives; if it fails the previous file is kept). Coverage is partial: 87 of the 165 complete KCRCI countries; missing 78, including Jordan (80.7), Georgia, Moldova, Montenegro, Bangladesh, Bahrain, North Macedonia, Qatar and Oman. Correlations: total initiatives (log) r = 0.64 (partial −0.16); binding indicator r = 0.31 (partial −0.11); regulations/guidelines (log) r = 0.45 (partial −0.26). UNCTAD Global Cyberlaw Tracker (cybercrime, data protection, e-transactions, consumer protection; ~190 countries) is the standard global source but its site blocks automated access (Cloudflare) and the legal signal is already in NCSI/GCI; it is not integrated. Limits: NCSI/GCI are assessments, not the text of laws; OECD.AI counts policy initiatives and programmes, not only laws, and is biased towards OECD countries; a binding initiative count is not law quality or enforcement; no causal claim. The KCRCI stays v7.</p>
+  </div>
+  <div data-l="es" lang="es" hidden>
+  <p class="small"><strong>Estado: contexto, no entra al KCRCI.</strong> La parte de ciberseguridad usa datos que ya están en <code>data/rankings.json</code>: categorías de NCSI <code>cybercrime</code>, <code>personal_data</code> y <code>policy</code> (0–100) y el pilar de medidas <code>legal</code> del GCI 2024 de la UIT (0–20; 194 países; NCSI 167). Como son componentes de NCSI/GCI ya están dentro de la base del KCRCI; la tabla de <code>#leyes</code> y las líneas de panel/ficha los exponen sin cambiar el índice. Correlaciones con el KCRCI: pilar legal GCI r = 0,81 (parcial −0,20 tras NCSI+GCI); NCSI ciberdelito r = 0,72 (parcial 0,03); NCSI política r = 0,76 (parcial 0,06); NCSI datos personales r = 0,57 (parcial 0,03). La parte de IA usa <code>scripts/update_ai_policy.py</code> → <code>data/ai_policy.json</code> desde la API pública de OECD.AI (2.830 iniciativas, 94 países, 159 vinculantes, 479 regulaciones/guías, 102 estrategias nacionales; workflow diario; validación ≥ 85 países, ≥ 2.000 iniciativas; si falla, conserva el archivo anterior). La cobertura es parcial: 87 de los 165 países con KCRCI completo; faltan 78, entre ellos Jordania (80,7), Georgia, Moldavia, Montenegro, Bangladés, Baréin, Macedonia del Norte, Catar y Omán. Correlaciones: total de iniciativas (log) r = 0,64 (parcial −0,16); indicador de vinculantes r = 0,31 (parcial −0,11); regulaciones/guías (log) r = 0,45 (parcial −0,26). El UNCTAD Global Cyberlaw Tracker (ciberdelito, protección de datos, comercio electrónico, protección al consumidor; ~190 países) es la fuente global estándar pero su web bloquea el acceso automatizado (Cloudflare) y la señal legal ya está en NCSI/GCI; no se integra. Límites: NCSI/GCI son evaluaciones, no el texto de las leyes; OECD.AI cuenta iniciativas y programas de política, no solo leyes, y está sesgado hacia países OCDE; contar iniciativas vinculantes no mide calidad ni cumplimiento; no hay causalidad. El KCRCI sigue en v7.</p>
   </div>
   <p class="small muted" id="stamps"></p>
 </section>

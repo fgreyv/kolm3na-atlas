@@ -395,6 +395,20 @@
    "license_en": "CC BY 4.0 (World Bank; underlying data UNESCO UIS)",
    "use_es": "3 capas de contexto (I+D % PIB, investigadores/millón, artículos/millón) y tabla #innovacion; fuera del KCRCI",
    "use_en": "3 context layers (R&D % GDP, researchers/million, articles/million) and #innovacion table; outside the KCRCI"
+  },
+  {
+   "id": "ai-policy",
+   "name": "Políticas de IA — OECD.AI National AI policies and initiatives",
+   "url": "https://oecd.ai/en/dashboards/policy-initiatives",
+   "api": "https://api.oecd.ai/policy-initiatives/public",
+   "snapshot": "data/ai_policy.json",
+   "live": false,
+   "cadence_es": "diaria (workflow)",
+   "cadence_en": "daily (workflow)",
+   "license": "© OECD / OECD.AI — uso con atribución",
+   "license_en": "© OECD / OECD.AI — use with attribution",
+   "use_es": "tabla de políticas de IA (#leyes) y línea en panel/ficha; cobertura parcial; fuera del KCRCI",
+   "use_en": "AI policy table (#leyes) and panel/ficha line; partial coverage; outside the KCRCI"
   }
  ],
  "candidates": [
