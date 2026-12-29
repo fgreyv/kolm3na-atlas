@@ -691,6 +691,22 @@
   </div>
   <p class="small muted" data-i18n-html="cs.note">CSIRT note.</p>
 
+  <h3 id="ncss" data-i18n="ncss.h">National cybersecurity strategies (ENISA NCSS, context)</h3>
+  <p class="small muted" id="ncssum"></p>
+  <div class="scroll">
+    <table class="maptable" id="ncsstable">
+      <caption class="sr" data-i18n="ncss.cap">ENISA NCSS map: latest national cybersecurity strategy year and number of objectives</caption>
+      <thead><tr>
+        <th scope="col" data-i18n="ncss.th.rank">#</th>
+        <th scope="col" data-i18n="ncss.th.country">Country</th>
+        <th scope="col" data-i18n="ncss.th.year">Latest strategy</th>
+        <th scope="col" data-i18n="ncss.th.obj">Objectives</th>
+      </tr></thead>
+      <tbody></tbody>
+    </table>
+  </div>
+  <p class="small muted" data-i18n-html="ncss.note">NCSS note.</p>
+
   <h3 id="incidentes" data-i18n="inc.h">Reported incidents: CERT.br, HKCERT and JPCERT/CC (context)</h3>
   <p class="small muted" id="incsummary"></p>
 
@@ -1161,6 +1177,13 @@ Lectura: ECI por tercios del ranking oficial (alta/media/baja) · exposición po
   </div>
   <div data-l="es" lang="es" hidden>
   <p class="small"><strong>Estado: capa de contexto + penalización candidata, NO aplicada.</strong> El KCRCI sigue en v7. Fuentes: <strong>Banco Mundial WDI</strong> vía API (EG.ELC.ACCS.ZS acceso a electricidad % de la población; EG.ELC.LOSS.ZS pérdidas de transmisión y distribución % de la producción; EG.USE.ELEC.KH.PC consumo eléctrico per cápita kWh; último valor disponible 2010–2026 por país; CC BY 4.0) y <strong>WRI Global Power Plant Database v1.3.0</strong> (34.936 centrales en 167 países, 5.707 GW; CC BY 4.0; congelada en 2022, comisionamiento hasta 2020; centrales ≥ 10 MW en <code>data/powerplants.json</code>). Scripts <code>scripts/update_power.py</code> → <code>data/powergrid.json</code> (diario, workflow). <strong>Déficit:</strong> A = 100 − acceso (%); L = min(100, pérdidas/20 × 100) (pérdidas ≥ 20 % de la producción = 100); E_red = media(A, L) (un solo componente disponible se marca *); P_red = min(2, E_red/50). Cobertura: 260 países con algún indicador de red, 164 de los 165 países con KCRCI completo; media de P_red candidata 0,58, máximo 1,87 (Chad), ejemplos Chile 0,32 (acceso 99 %, pérdidas 6,2 %), Argentina 1,02 (98,4 %, 21,5 %), Finlandia 0,19 (100 %, 3,8 %). <strong>Guardarraíl:</strong> correlación de P_red con el KCRCI v7 = −0,16 (n = 164), con la Base −0,16 y con P_compromiso −0,15 → no duplica lo ya contado; si se aprobara entraría completa. <strong>No aplicada</strong>: los valores del KCRCI v7 no cambian; P_red se muestra como propuesta en el panel, la ficha, el comparador, la capa del globo y la tabla (#redelectrica) con un KCRCI − P_red simulado. No existe una serie global armonizada de SAIDI/SAIFI (solo ENTSO-E/CEER en Europa y EIA en EE.UU., por estado); la serie del Banco Mundial «empresas con cortes eléctricos» se descartó porque sus valores recientes son inconsistentes. Aplicar P_red requiere aprobación explícita y crearía el KCRCI v8.</p>
+  </div>
+  <h3 id="met-ncss" data-i18n="met.ncss.h">20. National cybersecurity strategies (ENISA NCSS, context)</h3>
+  <div data-l="en">
+  <p class="small"><strong>Status: context, not part of the KCRCI.</strong> The ENISA <em>National Cyber Security Strategies Interactive Map</em> (public page) tracks the latest national cybersecurity strategy published by each of the 31 European countries covered (EU27 + Iceland, Liechtenstein, Norway, Switzerland), its release year (timeline 2015–2026; 12 countries with a strategy since 2024) and the number of objectives (15–20). The Atlas shows the country, year of the latest strategy and number of objectives in the CSIRT section (#ncss) and in the country panel and ficha for those 31 countries. Script <code>scripts/update_ncss.py</code> → <code>data/ncss.json</code> (daily; parses the public timeline and objectives popups; if ENISA changes the page or fewer than 25 countries parse, the previous file is kept). Source: ENISA, © ENISA; reproduction authorised with source acknowledgement (Legal Notice 1.2). Limits: European coverage only, declarative policy information, not an assessment of implementation or effectiveness; not comparable with NCSI/GCI. It does not change the KCRCI.</p>
+  </div>
+  <div data-l="es" lang="es" hidden>
+  <p class="small"><strong>Estado: contexto, no entra al KCRCI.</strong> El <em>National Cyber Security Strategies Interactive Map</em> de ENISA (página pública) registra la última estrategia nacional de ciberseguridad publicada por cada uno de los 31 países europeos cubiertos (UE27 + Islandia, Liechtenstein, Noruega, Suiza), su año de publicación (línea de tiempo 2015–2026; 12 países con estrategia desde 2024) y el número de objetivos (15–20). El Atlas muestra país, año de la última estrategia y número de objetivos en la sección CSIRT (#ncss) y en el panel y la ficha del país para esos 31 países. Script <code>scripts/update_ncss.py</code> → <code>data/ncss.json</code> (diario; parsea la línea de tiempo y los popups de objetivos; si ENISA cambia la página o se parsean menos de 25 países, conserva el archivo anterior). Fuente: ENISA, © ENISA; reproducción autorizada citando la fuente (Legal Notice 1.2). Límites: solo cobertura europea, información declarativa de política, no evalúa implementación ni eficacia; no es comparable con NCSI/GCI. No modifica el KCRCI.</p>
   </div>
   <p class="small muted" id="stamps"></p>
 </section>

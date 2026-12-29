@@ -369,6 +369,19 @@
    "license_en": "CC BY 4.0 (World Bank; WRI)",
    "use_es": "2 capas de contexto (déficit de red, capacidad instalada) y P_red candidata (no aplicada) — fuera del KCRCI",
    "use_en": "2 context layers (grid deficit, installed capacity) and candidate P_red (not applied) — outside the KCRCI"
+  },
+  {
+   "id": "ncss",
+   "name": "Estrategias nacionales de ciberseguridad — ENISA NCSS Interactive Map",
+   "url": "https://www.enisa.europa.eu/topics/national-cyber-security-strategies/ncss-map/national-cyber-security-strategies-interactive-map/strategies",
+   "snapshot": "data/ncss.json",
+   "live": false,
+   "cadence_es": "diaria (workflow)",
+   "cadence_en": "daily (workflow)",
+   "license": "© ENISA — reproducción autorizada citando la fuente (Legal Notice 1.2)",
+   "license_en": "© ENISA — reproduction authorised with source acknowledgement (Legal Notice 1.2)",
+   "use_es": "contexto en la sección CSIRT (#ncss) y fila en panel/ficha — fuera del KCRCI",
+   "use_en": "context in the CSIRT section (#ncss) and panel/ficha row — outside the KCRCI"
   }
  ],
  "candidates": [
