@@ -356,6 +356,19 @@
    "license_en": "CERT.br/NIC.br CC BY-NC-ND 4.0 · HKCERT/data.gov.hk · JPCERT/CC · Eurostat · FBI IC3",
    "use_es": "Series de incidentes y encuesta (contexto) — sección #csirt (incidentes), no KCRCI",
    "use_en": "Incident series and survey (context) — #csirt section (incidents), not KCRCI"
+  },
+  {
+   "id": "power",
+   "name": "Red eléctrica — Banco Mundial WDI · WRI Global Power Plant Database",
+   "url": "https://api.worldbank.org/v2/country/all/indicator/",
+   "snapshot": "data/powergrid.json · data/powerplants.json",
+   "live": false,
+   "cadence_es": "diaria (workflow)",
+   "cadence_en": "daily (workflow)",
+   "license": "CC BY 4.0 (Banco Mundial; WRI)",
+   "license_en": "CC BY 4.0 (World Bank; WRI)",
+   "use_es": "2 capas de contexto (déficit de red, capacidad instalada) y P_red candidata (no aplicada) — fuera del KCRCI",
+   "use_en": "2 context layers (grid deficit, installed capacity) and candidate P_red (not applied) — outside the KCRCI"
   }
  ],
  "candidates": [

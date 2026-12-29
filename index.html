@@ -42,6 +42,7 @@
     <a href="#cables" data-i18n="nav.cables">Submarine cables</a>
     <a href="#aeropuertos" data-i18n="nav.air">Airports</a>
     <a href="#puertos" data-i18n="nav.port">Seaports</a>
+    <a href="#redelectrica" data-i18n="nav.power">Power grid</a>
     <a href="#digitalizacion" data-i18n="nav.dig">Digitalisation</a>
     <a href="#tecnologia" data-i18n="nav.tec">Technology</a>
     <a id="lnk-org" href="organizaciones.html" data-i18n="nav.org">For organizations</a>
@@ -129,6 +130,11 @@
         </optgroup>
         <optgroup label="Critical infrastructure (Natural Earth ports)" data-i18n-attr="label:layer.g.port">
           <option value="ports" data-i18n="layer.ports">Seaports (Natural Earth)</option>
+        </optgroup>
+        <optgroup label="Power grid (World Bank · WRI)" data-i18n-attr="label:layer.g.power">
+          <option value="power" data-i18n="layer.power">Electric grid deficit (World Bank, context, 0–100)</option>
+          <option value="pred" data-i18n="layer.pred">P_red (candidate penalty, not applied, 0–2)</option>
+          <option value="plants" data-i18n="layer.plants">Installed power capacity (WRI, GW)</option>
         </optgroup>
         <optgroup label="Critical infrastructure (PeeringDB)" data-i18n-attr="label:layer.g.dc">
           <option value="datacenters" data-i18n="layer.datacenters">Data centres (PeeringDB)</option>
@@ -335,6 +341,35 @@
     </table>
   </div>
   <p class="small muted" data-i18n-html="pt.note">Ports note.</p>
+</section>
+
+<section id="redelectrica" class="method" aria-labelledby="pw-h">
+  <h2 id="pw-h" data-i18n="pw.h">Power grid: quality of supply and plants (context · candidate penalty P_red)</h2>
+  <div data-l="en">
+  <p class="small">The <strong>electric grid</strong> is the physical substrate of every digital service, and its quality varies enormously between countries. This block adds two complementary readings. <strong>(1) Quality of supply</strong> from the World Bank WDI (API, CC BY 4.0): access to electricity (% of population), transmission &amp; distribution losses (% of output) and electricity consumption per capita (kWh), latest available year 2010–2026. From access and losses the Atlas derives an exploratory <strong>grid deficit</strong> <code>E_red = mean(100 − access, min(100, losses/20 × 100))</code> (0 = no deficit; 100 = worst) and a <strong>candidate penalty</strong> <code>P_red = min(2, E_red/50)</code>. <strong>(2) Physical plants</strong> from the WRI Global Power Plant Database v1.3.0 (34,936 plants in 167 countries, 5,707 GW; CC BY 4.0, frozen in 2022): installed capacity per country (GW) and, on the globe, plants ≥ 10 MW as coral dots. <strong>Context layer: neither enters the KCRCI.</strong> P_red is a <strong>proposal</strong>: it is shown in the panel, the comparator and the table below (with the simulated KCRCI − P_red), but it is <strong>not applied</strong> — the published KCRCI remains v7. Correlation of P_red with KCRCI v7 is −0.16 (n = 164) and with P_compromiso −0.15, so it measures something not counted before; applying it requires explicit approval (methodology § 19).</p>
+  </div>
+  <div data-l="es" lang="es" hidden>
+  <p class="small">La <strong>red eléctrica</strong> es el sustrato físico de todo servicio digital, y su calidad varía enormemente entre países. Este bloque añade dos lecturas complementarias. <strong>(1) Calidad de suministro</strong> del Banco Mundial WDI (API, CC BY 4.0): acceso a electricidad (% de la población), pérdidas de transmisión y distribución (% de la producción) y consumo eléctrico per cápita (kWh), último año disponible 2010–2026. Con acceso y pérdidas el Atlas deriva un <strong>déficit de red</strong> exploratorio <code>E_red = media(100 − acceso, min(100, pérdidas/20 × 100))</code> (0 = sin déficit; 100 = peor) y una <strong>penalización candidata</strong> <code>P_red = min(2, E_red/50)</code>. <strong>(2) Centrales físicas</strong> de WRI Global Power Plant Database v1.3.0 (34.936 centrales en 167 países, 5.707 GW; CC BY 4.0, congelada en 2022): capacidad instalada por país (GW) y, en el globo, centrales ≥ 10 MW como puntos coral. <strong>Capa de contexto: nada de esto entra al KCRCI.</strong> P_red es una <strong>propuesta</strong>: se muestra en el panel, el comparador y la tabla de abajo (con el KCRCI − P_red simulado), pero <strong>no está aplicada</strong> — el KCRCI publicado sigue en v7. La correlación de P_red con el KCRCI v7 es −0,16 (n = 164) y con P_compromiso −0,15, así que mide algo no contado antes; aplicarla requiere aprobación explícita (metodología § 19).</p>
+  </div>
+  <p class="small muted" id="powersum"></p>
+  <div class="scroll">
+    <table class="maptable" id="powertable">
+      <caption class="sr" data-i18n="pw.cap">Power grid by country: access, T&amp;D losses, consumption, E_red, candidate P_red, KCRCI and simulated KCRCI</caption>
+      <thead><tr>
+        <th scope="col" data-i18n="pw.th.rank">#</th>
+        <th scope="col" data-i18n="pw.th.country">Country</th>
+        <th scope="col" data-i18n="pw.th.access">Access %</th>
+        <th scope="col" data-i18n="pw.th.losses">T&amp;D losses %</th>
+        <th scope="col" data-i18n="pw.th.use">kWh per capita</th>
+        <th scope="col" data-i18n="pw.th.ered">E_red (0–100)</th>
+        <th scope="col" data-i18n="pw.th.pred">P_red (proposed)</th>
+        <th scope="col" data-i18n="pw.th.kcrci">KCRCI v7</th>
+        <th scope="col" data-i18n="pw.th.sim">KCRCI − P_red (sim.)</th>
+      </tr></thead>
+      <tbody></tbody>
+    </table>
+  </div>
+  <p class="small muted" data-i18n-html="pw.note">Power grid note.</p>
 </section>
 
 <section id="digitalizacion" class="method" aria-labelledby="dg-h">
@@ -1119,6 +1154,13 @@ Lectura: ECI por tercios del ranking oficial (alta/media/baja) · exposición po
   </div>
   <div data-l="es" lang="es" hidden>
   <p class="small"><strong>Estado: contexto, no entra al KCRCI.</strong> No existe un registro mundial de incidentes: reportar a un CERT nacional es voluntario y confidencial, por eso solo unos pocos publican series. <strong>CERT.br (Brasil):</strong> notificaciones mensuales recibidas voluntariamente (no es el total del país; los escaneos son ~70–85 % del total), por tipo, fraude (phishing/malware) y top de puertos, 2016–presente, desde archivos de texto de stats.cert.br, CC BY-NC-ND 4.0 con atribución a CERT.br/NIC.br. <strong>HKCERT (Hong Kong):</strong> reportes mensuales por categoría, 2018–presente, JSON oficial vía data.gov.hk. <strong>JPCERT/CC (Japón):</strong> reportes, incidentes y casos coordinados por trimestre y categoría desde los PDF trimestrales (desde 2025Q1; antes de 2025Q3 no se publicaba el "número de incidentes" en la tabla). <strong>Eurostat <code>isoc_cisce_ic</code> (E_SEC2IANY):</strong> % de empresas (10+ empleados) que sufrieron cualquier incidente de seguridad TIC en el año de la encuesta (2022, 2024); 37 países (UE27, R.U., Noruega, candidatos); encuesta autorreportada, no víctimas reportadas. <strong>IC3 (FBI) 2024:</strong> quejas presentadas a IC3 (EE.UU.) por ciudadanos de países extranjeros (top 20) y principales destinos de transferencias fraudulentas; sesgo estadounidense. Las definiciones no son comparables entre países; las series se muestran tal como se publican. Script <code>scripts/update_incidents.py</code> → <code>data/incidents.json</code> (diario; pypdf para los PDF de JPCERT; si una fuente falla conserva la sección anterior). Los usuarios de Internet (Banco Mundial) en <code>users</code> permiten tasas por 1000 usuarios.</p>
+  </div>
+  <h3 id="met-pred" data-i18n="met.pred.h">19. Power grid: context layer and candidate penalty P_red (proposed, not applied)</h3>
+  <div data-l="en">
+  <p class="small"><strong>Status: context layer + candidate penalty, NOT applied.</strong> The KCRCI remains v7. Sources: <strong>World Bank WDI</strong> via API (EG.ELC.ACCS.ZS access to electricity % of population; EG.ELC.LOSS.ZS electric power transmission and distribution losses % of output; EG.USE.ELEC.KH.PC electric power consumption per capita kWh; latest available value 2010–2026 per country; CC BY 4.0) and <strong>WRI Global Power Plant Database v1.3.0</strong> (34,936 plants in 167 countries, 5,707 GW; CC BY 4.0; frozen in 2022, commissioning year up to 2020; plants ≥ 10 MW stored in <code>data/powerplants.json</code>). Scripts <code>scripts/update_power.py</code> → <code>data/powergrid.json</code> (daily, workflow). <strong>Deficit:</strong> A = 100 − access (%); L = min(100, losses/20 × 100) (losses ≥ 20 % of output = 100); E_red = mean(A, L) (single available component marked *); P_red = min(2, E_red/50). Coverage: 260 countries with any grid indicator, 164 of the 165 countries with a complete KCRCI; mean candidate P_red 0.58, maximum 1.87 (Chad), examples Chile 0.32 (access 99 %, losses 6.2 %), Argentina 1.02 (98.4 %, 21.5 %), Finland 0.19 (100 %, 3.8 %). <strong>Guardrail:</strong> correlation of P_red with KCRCI v7 is −0.16 (n = 164), with the Base −0.16 and with P_compromiso −0.15 → it is not double counting; it would enter at full scale if approved. <strong>Not applied</strong>: the KCRCI v7 values stay unchanged; P_red is displayed as a proposal in the panel, ficha, comparator, map layer and the table (#redelectrica) with a simulated KCRCI − P_red. No global harmonised SAIDI/SAIFI series exists (only ENTSO-E/CEER in Europe and EIA in the US, state-level); the World Bank «firms experiencing electrical outages» series was excluded because its recent values are inconsistent. Applying P_red requires explicit approval and would create KCRCI v8.</p>
+  </div>
+  <div data-l="es" lang="es" hidden>
+  <p class="small"><strong>Estado: capa de contexto + penalización candidata, NO aplicada.</strong> El KCRCI sigue en v7. Fuentes: <strong>Banco Mundial WDI</strong> vía API (EG.ELC.ACCS.ZS acceso a electricidad % de la población; EG.ELC.LOSS.ZS pérdidas de transmisión y distribución % de la producción; EG.USE.ELEC.KH.PC consumo eléctrico per cápita kWh; último valor disponible 2010–2026 por país; CC BY 4.0) y <strong>WRI Global Power Plant Database v1.3.0</strong> (34.936 centrales en 167 países, 5.707 GW; CC BY 4.0; congelada en 2022, comisionamiento hasta 2020; centrales ≥ 10 MW en <code>data/powerplants.json</code>). Scripts <code>scripts/update_power.py</code> → <code>data/powergrid.json</code> (diario, workflow). <strong>Déficit:</strong> A = 100 − acceso (%); L = min(100, pérdidas/20 × 100) (pérdidas ≥ 20 % de la producción = 100); E_red = media(A, L) (un solo componente disponible se marca *); P_red = min(2, E_red/50). Cobertura: 260 países con algún indicador de red, 164 de los 165 países con KCRCI completo; media de P_red candidata 0,58, máximo 1,87 (Chad), ejemplos Chile 0,32 (acceso 99 %, pérdidas 6,2 %), Argentina 1,02 (98,4 %, 21,5 %), Finlandia 0,19 (100 %, 3,8 %). <strong>Guardarraíl:</strong> correlación de P_red con el KCRCI v7 = −0,16 (n = 164), con la Base −0,16 y con P_compromiso −0,15 → no duplica lo ya contado; si se aprobara entraría completa. <strong>No aplicada</strong>: los valores del KCRCI v7 no cambian; P_red se muestra como propuesta en el panel, la ficha, el comparador, la capa del globo y la tabla (#redelectrica) con un KCRCI − P_red simulado. No existe una serie global armonizada de SAIDI/SAIFI (solo ENTSO-E/CEER en Europa y EIA en EE.UU., por estado); la serie del Banco Mundial «empresas con cortes eléctricos» se descartó porque sus valores recientes son inconsistentes. Aplicar P_red requiere aprobación explícita y crearía el KCRCI v8.</p>
   </div>
   <p class="small muted" id="stamps"></p>
 </section>
